@@ -1,0 +1,465 @@
+JDT MODIFIER DECLARATION CONTEXT TEST
+========================================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+Compiler: javax.tools.JavaCompiler
+Compiler Target: --release 7
+JAVA VERSION: 11.0.8
+JAVA HOME: C:\Users\DarBandSari\AppData\Local\Programs\AdoptOpenJDK
+
+PURPOSE
+-------
+Test modifier compatibility across
+different Java declaration types.
+Declarations:
+- Class
+- Nested Class
+- Field
+- Method
+- Constructor
+
+Each source is parsed and compiled
+independently.
+
+COMPILER CLASS: com.sun.tools.javac.api.JavacTool
+
+----------------------------------------
+TEST: 1 - CLASS PUBLIC
+----------------------------------------
+SOURCE:
+public class Sample {}
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 2 - CLASS ABSTRACT
+----------------------------------------
+SOURCE:
+abstract class Sample {}
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 3 - CLASS FINAL
+----------------------------------------
+SOURCE:
+final class Sample {}
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 4 - CLASS STRICTFP
+----------------------------------------
+SOURCE:
+strictfp class Sample {}
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 5 - TOP LEVEL CLASS PRIVATE
+----------------------------------------
+SOURCE:
+private class Sample {}
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: modifier private not allowed here
+LINE: 1
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 6 - TOP LEVEL CLASS PROTECTED
+----------------------------------------
+SOURCE:
+protected class Sample {}
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: modifier protected not allowed here
+LINE: 1
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 7 - TOP LEVEL CLASS STATIC
+----------------------------------------
+SOURCE:
+static class Sample {}
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: modifier static not allowed here
+LINE: 1
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 8 - NESTED CLASS STATIC
+----------------------------------------
+SOURCE:
+class Sample { static class Inner {} }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 9 - FIELD PUBLIC
+----------------------------------------
+SOURCE:
+class Sample { public int value; }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 10 - FIELD PROTECTED
+----------------------------------------
+SOURCE:
+class Sample { protected int value; }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 11 - FIELD PRIVATE
+----------------------------------------
+SOURCE:
+class Sample { private int value; }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 12 - FIELD STATIC
+----------------------------------------
+SOURCE:
+class Sample { static int value; }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 13 - FIELD FINAL
+----------------------------------------
+SOURCE:
+class Sample { final int value = 10; }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 14 - FIELD TRANSIENT
+----------------------------------------
+SOURCE:
+class Sample { transient int value; }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 15 - FIELD VOLATILE
+----------------------------------------
+SOURCE:
+class Sample { volatile int value; }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 16 - FIELD ABSTRACT
+----------------------------------------
+SOURCE:
+class Sample { abstract int value; }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: modifier abstract not allowed here
+LINE: 1
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 17 - METHOD PUBLIC
+----------------------------------------
+SOURCE:
+class Sample { public void test() {} }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 18 - METHOD PROTECTED
+----------------------------------------
+SOURCE:
+class Sample { protected void test() {} }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 19 - METHOD PRIVATE
+----------------------------------------
+SOURCE:
+class Sample { private void test() {} }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 20 - METHOD STATIC
+----------------------------------------
+SOURCE:
+class Sample { static void test() {} }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 21 - METHOD FINAL
+----------------------------------------
+SOURCE:
+class Sample { final void test() {} }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 22 - METHOD SYNCHRONIZED
+----------------------------------------
+SOURCE:
+class Sample { synchronized void test() {} }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 23 - METHOD NATIVE
+----------------------------------------
+SOURCE:
+class Sample { native void test(); }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 24 - METHOD ABSTRACT
+----------------------------------------
+SOURCE:
+abstract class Sample { abstract void test(); }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 25 - METHOD STRICTFP
+----------------------------------------
+SOURCE:
+class Sample { strictfp void test() {} }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 26 - METHOD TRANSIENT
+----------------------------------------
+SOURCE:
+class Sample { transient void test() {} }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: modifier transient not allowed here
+LINE: 1
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 27 - METHOD VOLATILE
+----------------------------------------
+SOURCE:
+class Sample { volatile void test() {} }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: modifier volatile not allowed here
+LINE: 1
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 28 - CONSTRUCTOR PUBLIC
+----------------------------------------
+SOURCE:
+class Sample { public Sample() {} }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 29 - CONSTRUCTOR PROTECTED
+----------------------------------------
+SOURCE:
+class Sample { protected Sample() {} }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 30 - CONSTRUCTOR PRIVATE
+----------------------------------------
+SOURCE:
+class Sample { private Sample() {} }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 31 - CONSTRUCTOR STATIC
+----------------------------------------
+SOURCE:
+class Sample { static Sample() {} }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: modifier static not allowed here
+LINE: 1
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 32 - CONSTRUCTOR FINAL
+----------------------------------------
+SOURCE:
+class Sample { final Sample() {} }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: modifier final not allowed here
+LINE: 1
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 33 - CONSTRUCTOR ABSTRACT
+----------------------------------------
+SOURCE:
+class Sample { abstract Sample(); }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: modifier abstract not allowed here
+LINE: 1
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+========================================
+FINAL SUMMARY
+========================================
+Total Tests: 33
+
+PARSER
+Accepted: 33
+Rejected: 0
+Total Errors: 33
+
+COMPILER
+Accepted: 24
+Rejected: 9
+Execution Failed: 0
+
+VALIDATION NOTES
+----------------
+Parser acceptance does not prove
+Java compilation validity.
+Compiler results describe the tested
+modifier and declaration combinations.
+Results apply to Java 7 target.
+
+END OF REPORT

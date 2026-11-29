@@ -1,0 +1,636 @@
+JDT SIMPLE PROPERTY DOMAIN SUMMARY
+==================================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+PURPOSE
+-------
+1. Discover all AST Nodes supported by JLS4.
+2. Extract all Structural Properties.
+3. Collect all Simple Property metadata.
+4. Classify all Simple Property value domains.
+5. Record default values.
+6. Record Type-Safe Constant candidates.
+7. Integrate compatibility results from tests 7-B and 7-D.
+8. Validate all summary counts.
+
+IMPORTANT
+---------
+This report does not execute parser compatibility tests again.
+Compatibility results are based on tests 7-B and 7-D.
+Candidate constants are not automatically complete domains.
+Default values are not allowed-value domains.
+Parser compatibility does not prove complete semantic correctness.
+
+NODE DISCOVERY
+--------------
+INTEGER CONSTANTS EXAMINED: 96
+DISCOVERED NODE CLASSES: 92
+REJECTED CONSTANTS: 4
+DUPLICATE NODE IDS: 0
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.Assignment
+NODE TYPE ID: 7
+PROPERTY ID: operator
+KIND: SIMPLE
+VALUE TYPE: org.eclipse.jdt.core.dom.Assignment$Operator
+MANDATORY: true
+DEFAULT VALUE: = [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: org.eclipse.jdt.core.dom.Assignment$Operator
+DOMAIN KIND: TYPE-SAFE CONSTANT CANDIDATES
+CONSTANT COUNT: 12
+COMPLETENESS: NOT ASSUMED
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.ASSIGN
+CONSTANT VALUE: = [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.BIT_AND_ASSIGN
+CONSTANT VALUE: &= [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.BIT_OR_ASSIGN
+CONSTANT VALUE: |= [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.BIT_XOR_ASSIGN
+CONSTANT VALUE: ^= [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.DIVIDE_ASSIGN
+CONSTANT VALUE: /= [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.LEFT_SHIFT_ASSIGN
+CONSTANT VALUE: <<= [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.MINUS_ASSIGN
+CONSTANT VALUE: -= [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.PLUS_ASSIGN
+CONSTANT VALUE: += [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.REMAINDER_ASSIGN
+CONSTANT VALUE: %= [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.RIGHT_SHIFT_SIGNED_ASSIGN
+CONSTANT VALUE: >>= [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.RIGHT_SHIFT_UNSIGNED_ASSIGN
+CONSTANT VALUE: >>>= [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.TIMES_ASSIGN
+CONSTANT VALUE: *= [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+TESTED CONSTANTS: 12
+COMPATIBLE CONSTANTS: 12
+INCOMPATIBLE CONSTANTS: 0
+DOMAIN STATUS: CANDIDATE
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.BooleanLiteral
+NODE TYPE ID: 9
+PROPERTY ID: booleanValue
+KIND: SIMPLE
+VALUE TYPE: boolean
+MANDATORY: true
+DEFAULT VALUE: false [CLASS: java.lang.Boolean]
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: boolean
+DOMAIN KIND: FINITE BOOLEAN
+DOMAIN VALUES: true, false
+DOMAIN COUNT: 2
+DOMAIN STATUS: COMPLETE
+JAVA 7 COMPATIBILITY: BOOLEAN VALUES
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.CharacterLiteral
+NODE TYPE ID: 13
+PROPERTY ID: escapedValue
+KIND: SIMPLE
+VALUE TYPE: java.lang.String
+MANDATORY: true
+DEFAULT VALUE: 'X' [CLASS: java.lang.String]
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: java.lang.String
+DOMAIN KIND: UNENUMERATED STRING
+DOMAIN VALUES: NOT ENUMERATED
+DOMAIN STATUS: UNENUMERATED
+JAVA 7 COMPATIBILITY: NOT APPLICABLE
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.ImportDeclaration
+NODE TYPE ID: 26
+PROPERTY ID: static
+KIND: SIMPLE
+VALUE TYPE: boolean
+MANDATORY: true
+DEFAULT VALUE: false [CLASS: java.lang.Boolean]
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: boolean
+DOMAIN KIND: FINITE BOOLEAN
+DOMAIN VALUES: true, false
+DOMAIN COUNT: 2
+DOMAIN STATUS: COMPLETE
+JAVA 7 COMPATIBILITY: BOOLEAN VALUES
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.ImportDeclaration
+NODE TYPE ID: 26
+PROPERTY ID: onDemand
+KIND: SIMPLE
+VALUE TYPE: boolean
+MANDATORY: true
+DEFAULT VALUE: false [CLASS: java.lang.Boolean]
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: boolean
+DOMAIN KIND: FINITE BOOLEAN
+DOMAIN VALUES: true, false
+DOMAIN COUNT: 2
+DOMAIN STATUS: COMPLETE
+JAVA 7 COMPATIBILITY: BOOLEAN VALUES
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.InfixExpression
+NODE TYPE ID: 27
+PROPERTY ID: operator
+KIND: SIMPLE
+VALUE TYPE: org.eclipse.jdt.core.dom.InfixExpression$Operator
+MANDATORY: true
+DEFAULT VALUE: + [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: org.eclipse.jdt.core.dom.InfixExpression$Operator
+DOMAIN KIND: TYPE-SAFE CONSTANT CANDIDATES
+CONSTANT COUNT: 19
+COMPLETENESS: NOT ASSUMED
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.AND
+CONSTANT VALUE: & [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.CONDITIONAL_AND
+CONSTANT VALUE: && [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.CONDITIONAL_OR
+CONSTANT VALUE: || [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.DIVIDE
+CONSTANT VALUE: / [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.EQUALS
+CONSTANT VALUE: == [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.GREATER
+CONSTANT VALUE: > [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.GREATER_EQUALS
+CONSTANT VALUE: >= [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.LEFT_SHIFT
+CONSTANT VALUE: << [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.LESS
+CONSTANT VALUE: < [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.LESS_EQUALS
+CONSTANT VALUE: <= [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.MINUS
+CONSTANT VALUE: - [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.NOT_EQUALS
+CONSTANT VALUE: != [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.OR
+CONSTANT VALUE: | [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.PLUS
+CONSTANT VALUE: + [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.REMAINDER
+CONSTANT VALUE: % [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.RIGHT_SHIFT_SIGNED
+CONSTANT VALUE: >> [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.RIGHT_SHIFT_UNSIGNED
+CONSTANT VALUE: >>> [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.TIMES
+CONSTANT VALUE: * [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.XOR
+CONSTANT VALUE: ^ [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+TESTED CONSTANTS: 19
+COMPATIBLE CONSTANTS: 19
+INCOMPATIBLE CONSTANTS: 0
+DOMAIN STATUS: CANDIDATE
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+NODE TYPE ID: 31
+PROPERTY ID: constructor
+KIND: SIMPLE
+VALUE TYPE: boolean
+MANDATORY: true
+DEFAULT VALUE: false [CLASS: java.lang.Boolean]
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: boolean
+DOMAIN KIND: FINITE BOOLEAN
+DOMAIN VALUES: true, false
+DOMAIN COUNT: 2
+DOMAIN STATUS: COMPLETE
+JAVA 7 COMPATIBILITY: BOOLEAN VALUES
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+NODE TYPE ID: 31
+PROPERTY ID: extraDimensions
+KIND: SIMPLE
+VALUE TYPE: int
+MANDATORY: true
+DEFAULT VALUE: 0 [CLASS: java.lang.Integer]
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: int
+DOMAIN KIND: UNENUMERATED NUMERIC
+DOMAIN VALUES: NOT ENUMERATED
+DOMAIN STATUS: UNENUMERATED
+JAVA 7 COMPATIBILITY: NOT ENUMERATED
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.NumberLiteral
+NODE TYPE ID: 34
+PROPERTY ID: token
+KIND: SIMPLE
+VALUE TYPE: java.lang.String
+MANDATORY: true
+DEFAULT VALUE: 0 [CLASS: java.lang.String]
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: java.lang.String
+DOMAIN KIND: UNENUMERATED STRING
+DOMAIN VALUES: NOT ENUMERATED
+DOMAIN STATUS: UNENUMERATED
+JAVA 7 COMPATIBILITY: NOT APPLICABLE
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.PostfixExpression
+NODE TYPE ID: 37
+PROPERTY ID: operator
+KIND: SIMPLE
+VALUE TYPE: org.eclipse.jdt.core.dom.PostfixExpression$Operator
+MANDATORY: true
+DEFAULT VALUE: ++ [CLASS: org.eclipse.jdt.core.dom.PostfixExpression$Operator]
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: org.eclipse.jdt.core.dom.PostfixExpression$Operator
+DOMAIN KIND: TYPE-SAFE CONSTANT CANDIDATES
+CONSTANT COUNT: 2
+COMPLETENESS: NOT ASSUMED
+CONSTANT: org.eclipse.jdt.core.dom.PostfixExpression$Operator.DECREMENT
+CONSTANT VALUE: -- [CLASS: org.eclipse.jdt.core.dom.PostfixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.PostfixExpression$Operator.INCREMENT
+CONSTANT VALUE: ++ [CLASS: org.eclipse.jdt.core.dom.PostfixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+TESTED CONSTANTS: 2
+COMPATIBLE CONSTANTS: 2
+INCOMPATIBLE CONSTANTS: 0
+DOMAIN STATUS: CANDIDATE
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.PrefixExpression
+NODE TYPE ID: 38
+PROPERTY ID: operator
+KIND: SIMPLE
+VALUE TYPE: org.eclipse.jdt.core.dom.PrefixExpression$Operator
+MANDATORY: true
+DEFAULT VALUE: + [CLASS: org.eclipse.jdt.core.dom.PrefixExpression$Operator]
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: org.eclipse.jdt.core.dom.PrefixExpression$Operator
+DOMAIN KIND: TYPE-SAFE CONSTANT CANDIDATES
+CONSTANT COUNT: 6
+COMPLETENESS: NOT ASSUMED
+CONSTANT: org.eclipse.jdt.core.dom.PrefixExpression$Operator.COMPLEMENT
+CONSTANT VALUE: ~ [CLASS: org.eclipse.jdt.core.dom.PrefixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.PrefixExpression$Operator.DECREMENT
+CONSTANT VALUE: -- [CLASS: org.eclipse.jdt.core.dom.PrefixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.PrefixExpression$Operator.INCREMENT
+CONSTANT VALUE: ++ [CLASS: org.eclipse.jdt.core.dom.PrefixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.PrefixExpression$Operator.MINUS
+CONSTANT VALUE: - [CLASS: org.eclipse.jdt.core.dom.PrefixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.PrefixExpression$Operator.NOT
+CONSTANT VALUE: ! [CLASS: org.eclipse.jdt.core.dom.PrefixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.PrefixExpression$Operator.PLUS
+CONSTANT VALUE: + [CLASS: org.eclipse.jdt.core.dom.PrefixExpression$Operator]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+TESTED CONSTANTS: 6
+COMPATIBLE CONSTANTS: 6
+INCOMPATIBLE CONSTANTS: 0
+DOMAIN STATUS: CANDIDATE
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.PrimitiveType
+NODE TYPE ID: 39
+PROPERTY ID: primitiveTypeCode
+KIND: SIMPLE
+VALUE TYPE: org.eclipse.jdt.core.dom.PrimitiveType$Code
+MANDATORY: true
+DEFAULT VALUE: int [CLASS: org.eclipse.jdt.core.dom.PrimitiveType$Code]
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: org.eclipse.jdt.core.dom.PrimitiveType$Code
+DOMAIN KIND: TYPE-SAFE CONSTANT CANDIDATES
+CONSTANT COUNT: 9
+COMPLETENESS: NOT ASSUMED
+CONSTANT: org.eclipse.jdt.core.dom.PrimitiveType.BOOLEAN
+CONSTANT VALUE: boolean [CLASS: org.eclipse.jdt.core.dom.PrimitiveType$Code]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.PrimitiveType.BYTE
+CONSTANT VALUE: byte [CLASS: org.eclipse.jdt.core.dom.PrimitiveType$Code]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.PrimitiveType.CHAR
+CONSTANT VALUE: char [CLASS: org.eclipse.jdt.core.dom.PrimitiveType$Code]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.PrimitiveType.DOUBLE
+CONSTANT VALUE: double [CLASS: org.eclipse.jdt.core.dom.PrimitiveType$Code]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.PrimitiveType.FLOAT
+CONSTANT VALUE: float [CLASS: org.eclipse.jdt.core.dom.PrimitiveType$Code]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.PrimitiveType.INT
+CONSTANT VALUE: int [CLASS: org.eclipse.jdt.core.dom.PrimitiveType$Code]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.PrimitiveType.LONG
+CONSTANT VALUE: long [CLASS: org.eclipse.jdt.core.dom.PrimitiveType$Code]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.PrimitiveType.SHORT
+CONSTANT VALUE: short [CLASS: org.eclipse.jdt.core.dom.PrimitiveType$Code]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.PrimitiveType.VOID
+CONSTANT VALUE: void [CLASS: org.eclipse.jdt.core.dom.PrimitiveType$Code]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+TESTED CONSTANTS: 9
+COMPATIBLE CONSTANTS: 9
+INCOMPATIBLE CONSTANTS: 0
+DOMAIN STATUS: CANDIDATE
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.SimpleName
+NODE TYPE ID: 42
+PROPERTY ID: identifier
+KIND: SIMPLE
+VALUE TYPE: java.lang.String
+MANDATORY: true
+DEFAULT VALUE: MISSING [CLASS: java.lang.String]
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: java.lang.String
+DOMAIN KIND: UNENUMERATED STRING
+DOMAIN VALUES: NOT ENUMERATED
+DOMAIN STATUS: UNENUMERATED
+JAVA 7 COMPATIBILITY: NOT APPLICABLE
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+NODE TYPE ID: 44
+PROPERTY ID: varargs
+KIND: SIMPLE
+VALUE TYPE: boolean
+MANDATORY: true
+DEFAULT VALUE: false [CLASS: java.lang.Boolean]
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: boolean
+DOMAIN KIND: FINITE BOOLEAN
+DOMAIN VALUES: true, false
+DOMAIN COUNT: 2
+DOMAIN STATUS: COMPLETE
+JAVA 7 COMPATIBILITY: BOOLEAN VALUES
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+NODE TYPE ID: 44
+PROPERTY ID: extraDimensions
+KIND: SIMPLE
+VALUE TYPE: int
+MANDATORY: true
+DEFAULT VALUE: 0 [CLASS: java.lang.Integer]
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: int
+DOMAIN KIND: UNENUMERATED NUMERIC
+DOMAIN VALUES: NOT ENUMERATED
+DOMAIN STATUS: UNENUMERATED
+JAVA 7 COMPATIBILITY: NOT ENUMERATED
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.StringLiteral
+NODE TYPE ID: 45
+PROPERTY ID: escapedValue
+KIND: SIMPLE
+VALUE TYPE: java.lang.String
+MANDATORY: true
+DEFAULT VALUE: "" [CLASS: java.lang.String]
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: java.lang.String
+DOMAIN KIND: UNENUMERATED STRING
+DOMAIN VALUES: NOT ENUMERATED
+DOMAIN STATUS: UNENUMERATED
+JAVA 7 COMPATIBILITY: NOT APPLICABLE
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+NODE TYPE ID: 55
+PROPERTY ID: interface
+KIND: SIMPLE
+VALUE TYPE: boolean
+MANDATORY: true
+DEFAULT VALUE: false [CLASS: java.lang.Boolean]
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: boolean
+DOMAIN KIND: FINITE BOOLEAN
+DOMAIN VALUES: true, false
+DOMAIN COUNT: 2
+DOMAIN STATUS: COMPLETE
+JAVA 7 COMPATIBILITY: BOOLEAN VALUES
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.VariableDeclarationFragment
+NODE TYPE ID: 59
+PROPERTY ID: extraDimensions
+KIND: SIMPLE
+VALUE TYPE: int
+MANDATORY: true
+DEFAULT VALUE: 0 [CLASS: java.lang.Integer]
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: int
+DOMAIN KIND: UNENUMERATED NUMERIC
+DOMAIN VALUES: NOT ENUMERATED
+DOMAIN STATUS: UNENUMERATED
+JAVA 7 COMPATIBILITY: NOT ENUMERATED
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.TagElement
+NODE TYPE ID: 65
+PROPERTY ID: tagName
+KIND: SIMPLE
+VALUE TYPE: java.lang.String
+MANDATORY: false
+DEFAULT VALUE: null
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: java.lang.String
+DOMAIN KIND: UNENUMERATED STRING
+DOMAIN VALUES: NOT ENUMERATED
+DOMAIN STATUS: UNENUMERATED
+JAVA 7 COMPATIBILITY: NOT APPLICABLE
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.TextElement
+NODE TYPE ID: 66
+PROPERTY ID: text
+KIND: SIMPLE
+VALUE TYPE: java.lang.String
+MANDATORY: true
+DEFAULT VALUE:  [CLASS: java.lang.String]
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: java.lang.String
+DOMAIN KIND: UNENUMERATED STRING
+DOMAIN VALUES: NOT ENUMERATED
+DOMAIN STATUS: UNENUMERATED
+JAVA 7 COMPATIBILITY: NOT APPLICABLE
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.MethodRefParameter
+NODE TYPE ID: 69
+PROPERTY ID: varargs
+KIND: SIMPLE
+VALUE TYPE: boolean
+MANDATORY: true
+DEFAULT VALUE: false [CLASS: java.lang.Boolean]
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: boolean
+DOMAIN KIND: FINITE BOOLEAN
+DOMAIN VALUES: true, false
+DOMAIN COUNT: 2
+DOMAIN STATUS: COMPLETE
+JAVA 7 COMPATIBILITY: BOOLEAN VALUES
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.WildcardType
+NODE TYPE ID: 76
+PROPERTY ID: upperBound
+KIND: SIMPLE
+VALUE TYPE: boolean
+MANDATORY: true
+DEFAULT VALUE: true [CLASS: java.lang.Boolean]
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: boolean
+DOMAIN KIND: FINITE BOOLEAN
+DOMAIN VALUES: true, false
+DOMAIN COUNT: 2
+DOMAIN STATUS: COMPLETE
+JAVA 7 COMPATIBILITY: BOOLEAN VALUES
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.Modifier
+NODE TYPE ID: 83
+PROPERTY ID: keyword
+KIND: SIMPLE
+VALUE TYPE: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword
+MANDATORY: true
+DEFAULT VALUE: public [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+DOMAIN ANALYSIS:
+DOMAIN VALUE TYPE: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword
+DOMAIN KIND: TYPE-SAFE CONSTANT CANDIDATES
+CONSTANT COUNT: 12
+COMPLETENESS: NOT ASSUMED
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.ABSTRACT_KEYWORD
+CONSTANT VALUE: abstract [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.DEFAULT_KEYWORD
+CONSTANT VALUE: default [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+JAVA 7 COMPATIBILITY: INCOMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.FINAL_KEYWORD
+CONSTANT VALUE: final [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.NATIVE_KEYWORD
+CONSTANT VALUE: native [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.PRIVATE_KEYWORD
+CONSTANT VALUE: private [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.PROTECTED_KEYWORD
+CONSTANT VALUE: protected [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.PUBLIC_KEYWORD
+CONSTANT VALUE: public [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.STATIC_KEYWORD
+CONSTANT VALUE: static [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.STRICTFP_KEYWORD
+CONSTANT VALUE: strictfp [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.SYNCHRONIZED_KEYWORD
+CONSTANT VALUE: synchronized [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.TRANSIENT_KEYWORD
+CONSTANT VALUE: transient [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.VOLATILE_KEYWORD
+CONSTANT VALUE: volatile [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+JAVA 7 COMPATIBILITY: COMPATIBLE
+TESTED CONSTANTS: 12
+COMPATIBLE CONSTANTS: 11
+INCOMPATIBLE CONSTANTS: 1
+DOMAIN STATUS: CANDIDATE
+
+
+========================================
+FINAL SUMMARY
+========================================
+DISCOVERED NODE CLASSES: 92
+SUPPORTED NODES: 84
+UNSUPPORTED NODES: 8
+FAILED NODES: 0
+
+TOTAL PROPERTY OCCURRENCES: 194
+SIMPLE PROPERTIES: 23
+CHILD PROPERTIES: 116
+CHILD LIST PROPERTIES: 55
+
+DEFAULT VALUES READ: 194
+PROPERTY ERRORS: 0
+
+DOMAIN SUMMARY
+--------------
+DOMAIN ANALYSES: 23
+FINITE DOMAINS: 8
+CANDIDATE DOMAINS: 6
+UNENUMERATED DOMAINS: 9
+DISCOVERED DOMAIN CONSTANTS: 60
+CONSTANT READ ERRORS: 0
+
+JAVA 7 COMPATIBILITY SUMMARY
+----------------------------
+TESTED DOMAIN CONSTANTS: 60
+COMPATIBLE CONSTANTS: 59
+INCOMPATIBLE CONSTANTS: 1
+
+CONSISTENCY CHECKS
+------------------
+NODE DISCOVERY CHECK: PASS
+PROPERTY COUNT CHECK: PASS
+DEFAULT VALUE COUNT CHECK: PASS
+DOMAIN ANALYSIS COUNT CHECK: PASS
+DOMAIN CATEGORY COUNT CHECK: PASS
+EXPECTED NODE COUNT CHECK (84): PASS
+EXPECTED SIMPLE PROPERTY COUNT (23): PASS
+EXPECTED TOTAL PROPERTY COUNT (194): PASS
+EXPECTED FINITE DOMAIN COUNT (8): PASS
+EXPECTED CANDIDATE DOMAIN COUNT (6): PASS
+EXPECTED UNENUMERATED DOMAIN COUNT (9): PASS
+EXPECTED CONSTANT COUNT (60): PASS
+EXPECTED TESTED CONSTANT COUNT (60): PASS
+EXPECTED COMPATIBLE CONSTANT COUNT (59): PASS
+EXPECTED INCOMPATIBLE CONSTANT COUNT (1): PASS
+PROPERTY EXTRACTION STATUS: PASS
+CONSTANT EXTRACTION STATUS: PASS
+========================================

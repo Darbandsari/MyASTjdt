@@ -1,0 +1,72 @@
+JDT UNICODE TRANSLATION AUDIT
+================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+TEST 1 - UNICODE ESCAPES IN KEYWORD AND IDENTIFIER
+--------------------------------------------------
+SOURCE:
+cl\u0061ss Sample { int v\u0061lue;}
+PARSER DIAGNOSTICS: NO DIAGNOSTICS
+CLASS FOUND: true
+FIELD FOUND: true
+RESULT: PASS
+
+TEST 2 - UNICODE ESCAPE AS LINE TERMINATOR
+------------------------------------------
+SOURCE:
+class Sample { // hidden\u000a int value;}
+PARSER DIAGNOSTICS: NO DIAGNOSTICS
+FIELD FOUND AFTER COMMENT: true
+RESULT: PASS
+
+TEST 3 - MULTIPLE UNICODE MARKERS
+---------------------------------
+SOURCE:
+cl\uuuu0061ss Sample { int value;}
+PARSER DIAGNOSTICS: NO DIAGNOSTICS
+CLASS FOUND: true
+FIELD FOUND: true
+RESULT: PASS
+
+TEST 4 - BACKSLASH ELIGIBILITY
+------------------------------
+SOURCE:
+class Sample { String text = "\\u0061";}
+PARSER DIAGNOSTICS: NO DIAGNOSTICS
+STRING VALUE MATCHES: true
+EXPECTED VALUE: \u0061
+RESULT: PASS
+
+TEST 5 - THREE CONSECUTIVE BACKSLASHES
+---------------------------------------
+SOURCE:
+class Sample { String text = "\\\u0061";}
+PARSER DIAGNOSTICS: NO DIAGNOSTICS
+STRING VALUE MATCHES: true
+EXPECTED VALUE: \a
+RESULT: PASS
+
+TEST 6 - NON-RECURSIVE UNICODE TRANSLATION
+------------------------------------------
+SOURCE:
+class Sample { // comment \u005cu000a
+ int value;}
+PARSER DIAGNOSTICS: NO DIAGNOSTICS
+FIELD FOUND AFTER RAW LINE TERMINATOR: true
+RESULT: PASS
+
+TEST 7 - UNICODE ESCAPES CREATE COMMENT DELIMITER
+-------------------------------------------------
+SOURCE:
+class Sample { int before; \u002f\u002f hidden comment
+ int after;}
+PARSER DIAGNOSTICS: NO DIAGNOSTICS
+FIELD BEFORE COMMENT: true
+FIELD AFTER COMMENT: true
+RESULT: PASS
+
+
+================================
+AUDIT FINISHED

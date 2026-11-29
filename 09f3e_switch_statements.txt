@@ -1,0 +1,453 @@
+JDT SWITCH STATEMENTS TEST
+========================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+
+========================================
+TEST 1 - BASIC SWITCH
+========================================
+SOURCE:
+class Sample {  void test(int value) {    switch (value) {      case 1: break;      default: break;    }  }}
+
+PARSER DIAGNOSTICS
+NO DIAGNOSTICS
+
+SWITCH STRUCTURE DETAILS
+----------------------------------------
+NODE CLASS: SwitchStatement
+TEXT: switch (value) {
+case 1:
+  break;
+default :
+break;
+}
+
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: value
+DIRECT STATEMENT COUNT: 4
+  STATEMENT #1: SwitchCase
+  STATEMENT #2: BreakStatement
+  STATEMENT #3: SwitchCase
+  STATEMENT #4: BreakStatement
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+NODE CLASS: SwitchCase
+TEXT: case 1:
+
+EXPRESSION CLASS: NumberLiteral
+EXPRESSION TEXT: 1
+IS DEFAULT: false
+PARENT CLASS: SwitchStatement
+PARENT PROPERTY: statements
+----------------------------------------
+NODE CLASS: SwitchCase
+TEXT: default :
+
+EXPRESSION CLASS: null
+EXPRESSION TEXT: null
+IS DEFAULT: true
+PARENT CLASS: SwitchStatement
+PARENT PROPERTY: statements
+
+SWITCH DIRECT STATEMENT LISTS
+----------------------------------------
+SWITCH #1
+#1 SwitchCase | case 1:
+#2 BreakStatement | break;
+#3 SwitchCase | default :
+#4 BreakStatement | break;
+
+TEST NODE COUNTS
+SwitchStatement EXPECTED: 1 | ACTUAL: 1
+SwitchCase EXPECTED: 2 | ACTUAL: 2
+BreakStatement EXPECTED: 2 | ACTUAL: 2
+Block EXPECTED: 1 | ACTUAL: 1
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+TEST 2 - MULTIPLE AND CONSECUTIVE CASES
+========================================
+SOURCE:
+class Sample {  void test(int value) {    switch (value) {      case 1:      case 2:      case 3:        work();        break;      case 4:        work();        break;      default:        work();    }  }  void work() {}}
+
+PARSER DIAGNOSTICS
+NO DIAGNOSTICS
+
+SWITCH STRUCTURE DETAILS
+----------------------------------------
+NODE CLASS: SwitchStatement
+TEXT: switch (value) {
+case 1:
+case 2:
+case 3:
+  work();
+break;
+case 4:
+work();
+break;
+default :
+work();
+}
+
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: value
+DIRECT STATEMENT COUNT: 10
+  STATEMENT #1: SwitchCase
+  STATEMENT #2: SwitchCase
+  STATEMENT #3: SwitchCase
+  STATEMENT #4: ExpressionStatement
+  STATEMENT #5: BreakStatement
+  STATEMENT #6: SwitchCase
+  STATEMENT #7: ExpressionStatement
+  STATEMENT #8: BreakStatement
+  STATEMENT #9: SwitchCase
+  STATEMENT #10: ExpressionStatement
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+NODE CLASS: SwitchCase
+TEXT: case 1:
+
+EXPRESSION CLASS: NumberLiteral
+EXPRESSION TEXT: 1
+IS DEFAULT: false
+PARENT CLASS: SwitchStatement
+PARENT PROPERTY: statements
+----------------------------------------
+NODE CLASS: SwitchCase
+TEXT: case 2:
+
+EXPRESSION CLASS: NumberLiteral
+EXPRESSION TEXT: 2
+IS DEFAULT: false
+PARENT CLASS: SwitchStatement
+PARENT PROPERTY: statements
+----------------------------------------
+NODE CLASS: SwitchCase
+TEXT: case 3:
+
+EXPRESSION CLASS: NumberLiteral
+EXPRESSION TEXT: 3
+IS DEFAULT: false
+PARENT CLASS: SwitchStatement
+PARENT PROPERTY: statements
+----------------------------------------
+NODE CLASS: SwitchCase
+TEXT: case 4:
+
+EXPRESSION CLASS: NumberLiteral
+EXPRESSION TEXT: 4
+IS DEFAULT: false
+PARENT CLASS: SwitchStatement
+PARENT PROPERTY: statements
+----------------------------------------
+NODE CLASS: SwitchCase
+TEXT: default :
+
+EXPRESSION CLASS: null
+EXPRESSION TEXT: null
+IS DEFAULT: true
+PARENT CLASS: SwitchStatement
+PARENT PROPERTY: statements
+
+SWITCH DIRECT STATEMENT LISTS
+----------------------------------------
+SWITCH #1
+#1 SwitchCase | case 1:
+#2 SwitchCase | case 2:
+#3 SwitchCase | case 3:
+#4 ExpressionStatement | work();
+#5 BreakStatement | break;
+#6 SwitchCase | case 4:
+#7 ExpressionStatement | work();
+#8 BreakStatement | break;
+#9 SwitchCase | default :
+#10 ExpressionStatement | work();
+
+TEST NODE COUNTS
+SwitchStatement EXPECTED: 1 | ACTUAL: 1
+SwitchCase EXPECTED: 5 | ACTUAL: 5
+ExpressionStatement EXPECTED: 3 | ACTUAL: 3
+BreakStatement EXPECTED: 2 | ACTUAL: 2
+Block EXPECTED: 2 | ACTUAL: 2
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+TEST 3 - RETURN INSIDE SWITCH
+========================================
+SOURCE:
+class Sample {  int test(int value) {    switch (value) {      case 1:        return 10;      case 2:        return 20;      default:        return 0;    }  }}
+
+PARSER DIAGNOSTICS
+NO DIAGNOSTICS
+
+SWITCH STRUCTURE DETAILS
+----------------------------------------
+NODE CLASS: SwitchStatement
+TEXT: switch (value) {
+case 1:
+  return 10;
+case 2:
+return 20;
+default :
+return 0;
+}
+
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: value
+DIRECT STATEMENT COUNT: 6
+  STATEMENT #1: SwitchCase
+  STATEMENT #2: ReturnStatement
+  STATEMENT #3: SwitchCase
+  STATEMENT #4: ReturnStatement
+  STATEMENT #5: SwitchCase
+  STATEMENT #6: ReturnStatement
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+NODE CLASS: SwitchCase
+TEXT: case 1:
+
+EXPRESSION CLASS: NumberLiteral
+EXPRESSION TEXT: 1
+IS DEFAULT: false
+PARENT CLASS: SwitchStatement
+PARENT PROPERTY: statements
+----------------------------------------
+NODE CLASS: SwitchCase
+TEXT: case 2:
+
+EXPRESSION CLASS: NumberLiteral
+EXPRESSION TEXT: 2
+IS DEFAULT: false
+PARENT CLASS: SwitchStatement
+PARENT PROPERTY: statements
+----------------------------------------
+NODE CLASS: SwitchCase
+TEXT: default :
+
+EXPRESSION CLASS: null
+EXPRESSION TEXT: null
+IS DEFAULT: true
+PARENT CLASS: SwitchStatement
+PARENT PROPERTY: statements
+
+SWITCH DIRECT STATEMENT LISTS
+----------------------------------------
+SWITCH #1
+#1 SwitchCase | case 1:
+#2 ReturnStatement | return 10;
+#3 SwitchCase | case 2:
+#4 ReturnStatement | return 20;
+#5 SwitchCase | default :
+#6 ReturnStatement | return 0;
+
+TEST NODE COUNTS
+SwitchStatement EXPECTED: 1 | ACTUAL: 1
+SwitchCase EXPECTED: 3 | ACTUAL: 3
+ReturnStatement EXPECTED: 3 | ACTUAL: 3
+Block EXPECTED: 1 | ACTUAL: 1
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+TEST 4 - NESTED SWITCH
+========================================
+SOURCE:
+class Sample {  void test(int first, int second) {    switch (first) {      case 1:        switch (second) {          case 10: break;          default: break;        }        break;      default:        break;    }  }}
+
+PARSER DIAGNOSTICS
+NO DIAGNOSTICS
+
+SWITCH STRUCTURE DETAILS
+----------------------------------------
+NODE CLASS: SwitchStatement
+TEXT: switch (first) {
+case 1:
+switch (second) {
+case 10:
+    break;
+default :
+  break;
+}
+break;
+default :
+break;
+}
+
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: first
+DIRECT STATEMENT COUNT: 5
+  STATEMENT #1: SwitchCase
+  STATEMENT #2: SwitchStatement
+  STATEMENT #3: BreakStatement
+  STATEMENT #4: SwitchCase
+  STATEMENT #5: BreakStatement
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+NODE CLASS: SwitchCase
+TEXT: case 1:
+
+EXPRESSION CLASS: NumberLiteral
+EXPRESSION TEXT: 1
+IS DEFAULT: false
+PARENT CLASS: SwitchStatement
+PARENT PROPERTY: statements
+----------------------------------------
+NODE CLASS: SwitchStatement
+TEXT: switch (second) {
+case 10:
+  break;
+default :
+break;
+}
+
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: second
+DIRECT STATEMENT COUNT: 4
+  STATEMENT #1: SwitchCase
+  STATEMENT #2: BreakStatement
+  STATEMENT #3: SwitchCase
+  STATEMENT #4: BreakStatement
+PARENT CLASS: SwitchStatement
+PARENT PROPERTY: statements
+----------------------------------------
+NODE CLASS: SwitchCase
+TEXT: case 10:
+
+EXPRESSION CLASS: NumberLiteral
+EXPRESSION TEXT: 10
+IS DEFAULT: false
+PARENT CLASS: SwitchStatement
+PARENT PROPERTY: statements
+----------------------------------------
+NODE CLASS: SwitchCase
+TEXT: default :
+
+EXPRESSION CLASS: null
+EXPRESSION TEXT: null
+IS DEFAULT: true
+PARENT CLASS: SwitchStatement
+PARENT PROPERTY: statements
+----------------------------------------
+NODE CLASS: SwitchCase
+TEXT: default :
+
+EXPRESSION CLASS: null
+EXPRESSION TEXT: null
+IS DEFAULT: true
+PARENT CLASS: SwitchStatement
+PARENT PROPERTY: statements
+
+SWITCH DIRECT STATEMENT LISTS
+----------------------------------------
+SWITCH #1
+#1 SwitchCase | case 1:
+#2 SwitchStatement | switch (second) {
+case 10:
+  break;
+default :
+break;
+}
+#3 BreakStatement | break;
+#4 SwitchCase | default :
+#5 BreakStatement | break;
+----------------------------------------
+SWITCH #2
+#1 SwitchCase | case 10:
+#2 BreakStatement | break;
+#3 SwitchCase | default :
+#4 BreakStatement | break;
+
+TEST NODE COUNTS
+SwitchStatement EXPECTED: 2 | ACTUAL: 2
+SwitchCase EXPECTED: 4 | ACTUAL: 4
+BreakStatement EXPECTED: 4 | ACTUAL: 4
+Block EXPECTED: 1 | ACTUAL: 1
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+TEST 5 - CASE AND DEFAULT EXPRESSION
+========================================
+SOURCE:
+class Sample {  void test(int value) {    switch (value) {      case 1:      default:        break;    }  }}
+
+PARSER DIAGNOSTICS
+NO DIAGNOSTICS
+
+SWITCH STRUCTURE DETAILS
+----------------------------------------
+NODE CLASS: SwitchStatement
+TEXT: switch (value) {
+case 1:
+default :
+  break;
+}
+
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: value
+DIRECT STATEMENT COUNT: 3
+  STATEMENT #1: SwitchCase
+  STATEMENT #2: SwitchCase
+  STATEMENT #3: BreakStatement
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+NODE CLASS: SwitchCase
+TEXT: case 1:
+
+EXPRESSION CLASS: NumberLiteral
+EXPRESSION TEXT: 1
+IS DEFAULT: false
+PARENT CLASS: SwitchStatement
+PARENT PROPERTY: statements
+----------------------------------------
+NODE CLASS: SwitchCase
+TEXT: default :
+
+EXPRESSION CLASS: null
+EXPRESSION TEXT: null
+IS DEFAULT: true
+PARENT CLASS: SwitchStatement
+PARENT PROPERTY: statements
+
+SWITCH DIRECT STATEMENT LISTS
+----------------------------------------
+SWITCH #1
+#1 SwitchCase | case 1:
+#2 SwitchCase | default :
+#3 BreakStatement | break;
+
+TEST NODE COUNTS
+SwitchStatement EXPECTED: 1 | ACTUAL: 1
+SwitchCase EXPECTED: 2 | ACTUAL: 2
+BreakStatement EXPECTED: 1 | ACTUAL: 1
+Block EXPECTED: 1 | ACTUAL: 1
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+FINAL SUMMARY
+========================================
+PASSED: 5
+FAILED: 0
+TOTAL: 5
+
+FINAL RESULT: PASS

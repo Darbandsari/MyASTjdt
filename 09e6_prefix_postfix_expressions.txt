@@ -1,0 +1,1170 @@
+========================================
+JDT PREFIX AND POSTFIX EXPRESSIONS TEST
+========================================
+JDT AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+PURPOSE:
+1. Inspect PrefixExpression and PostfixExpression nodes.
+2. Inspect their structural properties.
+3. Inspect operators and operand node types.
+4. Inspect nested and combined expressions.
+5. Inspect parent positions and source ranges.
+
+========================================
+----------------------------------------
+========================================
+TEST 1: PREFIX - INCREMENT
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = 1; ++a; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PrefixExpression
+TEXT: ++a
+SOURCE START: 40
+SOURCE LENGTH: 3
+FAMILY: PREFIX
+OPERATOR: ++
+OPERAND CLASS: SimpleName
+OPERAND TEXT: a
+PARENT CLASS: ExpressionStatement
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: ++
+
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+
+
+PREFIX NODES IN TEST: 1
+POSTFIX NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 2: PREFIX - DECREMENT
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = 1; --a; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PrefixExpression
+TEXT: --a
+SOURCE START: 40
+SOURCE LENGTH: 3
+FAMILY: PREFIX
+OPERATOR: --
+OPERAND CLASS: SimpleName
+OPERAND TEXT: a
+PARENT CLASS: ExpressionStatement
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: --
+
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+
+
+PREFIX NODES IN TEST: 1
+POSTFIX NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 3: PREFIX - UNARY PLUS
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = +10; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PrefixExpression
+TEXT: +10
+SOURCE START: 37
+SOURCE LENGTH: 3
+FAMILY: PREFIX
+OPERATOR: +
+OPERAND CLASS: NumberLiteral
+OPERAND TEXT: 10
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: +
+
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [10]
+
+
+
+PREFIX NODES IN TEST: 1
+POSTFIX NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 4: PREFIX - UNARY MINUS
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = -10; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PrefixExpression
+TEXT: -10
+SOURCE START: 37
+SOURCE LENGTH: 3
+FAMILY: PREFIX
+OPERATOR: -
+OPERAND CLASS: NumberLiteral
+OPERAND TEXT: 10
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: -
+
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [10]
+
+
+
+PREFIX NODES IN TEST: 1
+POSTFIX NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 5: PREFIX - LOGICAL NOT
+----------------------------------------
+SOURCE:
+class Sample { void test() { boolean a = !true; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PrefixExpression
+TEXT: !true
+SOURCE START: 41
+SOURCE LENGTH: 5
+FAMILY: PREFIX
+OPERATOR: !
+OPERAND CLASS: BooleanLiteral
+OPERAND TEXT: true
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: !
+
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: BooleanLiteral [true]
+
+
+
+PREFIX NODES IN TEST: 1
+POSTFIX NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 6: PREFIX - BITWISE COMPLEMENT
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = ~10; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PrefixExpression
+TEXT: ~10
+SOURCE START: 37
+SOURCE LENGTH: 3
+FAMILY: PREFIX
+OPERATOR: ~
+OPERAND CLASS: NumberLiteral
+OPERAND TEXT: 10
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: ~
+
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [10]
+
+
+
+PREFIX NODES IN TEST: 1
+POSTFIX NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 7: POSTFIX - INCREMENT
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = 1; a++; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PostfixExpression
+TEXT: a++
+SOURCE START: 40
+SOURCE LENGTH: 3
+FAMILY: POSTFIX
+OPERATOR: ++
+OPERAND CLASS: SimpleName
+OPERAND TEXT: a
+PARENT CLASS: ExpressionStatement
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: ++
+
+
+
+PREFIX NODES IN TEST: 0
+POSTFIX NODES IN TEST: 1
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 8: POSTFIX - DECREMENT
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = 1; a--; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PostfixExpression
+TEXT: a--
+SOURCE START: 40
+SOURCE LENGTH: 3
+FAMILY: POSTFIX
+OPERATOR: --
+OPERAND CLASS: SimpleName
+OPERAND TEXT: a
+PARENT CLASS: ExpressionStatement
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: --
+
+
+
+PREFIX NODES IN TEST: 0
+POSTFIX NODES IN TEST: 1
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 9: PREFIX - FIELD ACCESS OPERAND
+----------------------------------------
+SOURCE:
+class Sample { int value; void test() { ++this.value; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PrefixExpression
+TEXT: ++this.value
+SOURCE START: 40
+SOURCE LENGTH: 12
+FAMILY: PREFIX
+OPERATOR: ++
+OPERAND CLASS: FieldAccess
+OPERAND TEXT: this.value
+PARENT CLASS: ExpressionStatement
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: ++
+
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: FieldAccess [this.value]
+
+
+
+PREFIX NODES IN TEST: 1
+POSTFIX NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 10: POSTFIX - FIELD ACCESS OPERAND
+----------------------------------------
+SOURCE:
+class Sample { int value; void test() { this.value++; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PostfixExpression
+TEXT: this.value++
+SOURCE START: 40
+SOURCE LENGTH: 12
+FAMILY: POSTFIX
+OPERATOR: ++
+OPERAND CLASS: FieldAccess
+OPERAND TEXT: this.value
+PARENT CLASS: ExpressionStatement
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: FieldAccess [this.value]
+
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: ++
+
+
+
+PREFIX NODES IN TEST: 0
+POSTFIX NODES IN TEST: 1
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 11: PREFIX - ARRAY ACCESS OPERAND
+----------------------------------------
+SOURCE:
+class Sample { void test() { int[] a = new int[2]; ++a[0]; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PrefixExpression
+TEXT: ++a[0]
+SOURCE START: 51
+SOURCE LENGTH: 6
+FAMILY: PREFIX
+OPERATOR: ++
+OPERAND CLASS: ArrayAccess
+OPERAND TEXT: a[0]
+PARENT CLASS: ExpressionStatement
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: ++
+
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: ArrayAccess [a[0]]
+
+
+
+PREFIX NODES IN TEST: 1
+POSTFIX NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 12: POSTFIX - ARRAY ACCESS OPERAND
+----------------------------------------
+SOURCE:
+class Sample { void test() { int[] a = new int[2]; a[0]++; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PostfixExpression
+TEXT: a[0]++
+SOURCE START: 51
+SOURCE LENGTH: 6
+FAMILY: POSTFIX
+OPERATOR: ++
+OPERAND CLASS: ArrayAccess
+OPERAND TEXT: a[0]
+PARENT CLASS: ExpressionStatement
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: ArrayAccess [a[0]]
+
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: ++
+
+
+
+PREFIX NODES IN TEST: 0
+POSTFIX NODES IN TEST: 1
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 13: NESTED PREFIX EXPRESSIONS
+----------------------------------------
+SOURCE:
+class Sample { void test() { boolean a = !!true; int b = -~10; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PrefixExpression
+TEXT: !!true
+SOURCE START: 41
+SOURCE LENGTH: 6
+FAMILY: PREFIX
+OPERATOR: !
+OPERAND CLASS: PrefixExpression
+OPERAND TEXT: !true
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: !
+
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: PrefixExpression [!true]
+
+
+----------------------------------------
+EXPRESSION NODE #2
+----------------------------------------
+NODE CLASS: PrefixExpression
+TEXT: !true
+SOURCE START: 42
+SOURCE LENGTH: 5
+FAMILY: PREFIX
+OPERATOR: !
+OPERAND CLASS: BooleanLiteral
+OPERAND TEXT: true
+PARENT CLASS: PrefixExpression
+PARENT PROPERTY: operand
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: !
+
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: BooleanLiteral [true]
+
+
+----------------------------------------
+EXPRESSION NODE #3
+----------------------------------------
+NODE CLASS: PrefixExpression
+TEXT: -~10
+SOURCE START: 57
+SOURCE LENGTH: 4
+FAMILY: PREFIX
+OPERATOR: -
+OPERAND CLASS: PrefixExpression
+OPERAND TEXT: ~10
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: -
+
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: PrefixExpression [~10]
+
+
+----------------------------------------
+EXPRESSION NODE #4
+----------------------------------------
+NODE CLASS: PrefixExpression
+TEXT: ~10
+SOURCE START: 58
+SOURCE LENGTH: 3
+FAMILY: PREFIX
+OPERATOR: ~
+OPERAND CLASS: NumberLiteral
+OPERAND TEXT: 10
+PARENT CLASS: PrefixExpression
+PARENT PROPERTY: operand
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: ~
+
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [10]
+
+
+
+PREFIX NODES IN TEST: 4
+POSTFIX NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 14: PREFIX WITH INFIX EXPRESSION
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = -(10 * 20); } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PrefixExpression
+TEXT: -(10 * 20)
+SOURCE START: 37
+SOURCE LENGTH: 10
+FAMILY: PREFIX
+OPERATOR: -
+OPERAND CLASS: ParenthesizedExpression
+OPERAND TEXT: (10 * 20)
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: -
+
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: ParenthesizedExpression [(10 * 20)]
+
+
+
+PREFIX NODES IN TEST: 1
+POSTFIX NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 15: PREFIX AND POSTFIX IN INFIX
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = 1; int b = 2; int c = a++ + --b; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PostfixExpression
+TEXT: a++
+SOURCE START: 59
+SOURCE LENGTH: 3
+FAMILY: POSTFIX
+OPERATOR: ++
+OPERAND CLASS: SimpleName
+OPERAND TEXT: a
+PARENT CLASS: InfixExpression
+PARENT PROPERTY: leftOperand
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: ++
+
+
+----------------------------------------
+EXPRESSION NODE #2
+----------------------------------------
+NODE CLASS: PrefixExpression
+TEXT: --b
+SOURCE START: 65
+SOURCE LENGTH: 3
+FAMILY: PREFIX
+OPERATOR: --
+OPERAND CLASS: SimpleName
+OPERAND TEXT: b
+PARENT CLASS: InfixExpression
+PARENT PROPERTY: rightOperand
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: --
+
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [b]
+
+
+
+PREFIX NODES IN TEST: 1
+POSTFIX NODES IN TEST: 1
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 16: PREFIX AS METHOD ARGUMENT
+----------------------------------------
+SOURCE:
+class Sample { void call(int x) {} void test() { int a = 1; call(-a); } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PrefixExpression
+TEXT: -a
+SOURCE START: 65
+SOURCE LENGTH: 2
+FAMILY: PREFIX
+OPERATOR: -
+OPERAND CLASS: SimpleName
+OPERAND TEXT: a
+PARENT CLASS: MethodInvocation
+PARENT PROPERTY: arguments
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: -
+
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+
+
+PREFIX NODES IN TEST: 1
+POSTFIX NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 17: POSTFIX AS METHOD ARGUMENT
+----------------------------------------
+SOURCE:
+class Sample { void call(int x) {} void test() { int a = 1; call(a++); } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PostfixExpression
+TEXT: a++
+SOURCE START: 65
+SOURCE LENGTH: 3
+FAMILY: POSTFIX
+OPERATOR: ++
+OPERAND CLASS: SimpleName
+OPERAND TEXT: a
+PARENT CLASS: MethodInvocation
+PARENT PROPERTY: arguments
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: ++
+
+
+
+PREFIX NODES IN TEST: 0
+POSTFIX NODES IN TEST: 1
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 18: PREFIX IN IF CONDITION
+----------------------------------------
+SOURCE:
+class Sample { void test() { boolean a = true; if (!a) {} } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PrefixExpression
+TEXT: !a
+SOURCE START: 51
+SOURCE LENGTH: 2
+FAMILY: PREFIX
+OPERATOR: !
+OPERAND CLASS: SimpleName
+OPERAND TEXT: a
+PARENT CLASS: IfStatement
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: !
+
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+
+
+PREFIX NODES IN TEST: 1
+POSTFIX NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 19: PREFIX IN RETURN EXPRESSION
+----------------------------------------
+SOURCE:
+class Sample { int test() { int a = 1; return -a; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PrefixExpression
+TEXT: -a
+SOURCE START: 46
+SOURCE LENGTH: 2
+FAMILY: PREFIX
+OPERATOR: -
+OPERAND CLASS: SimpleName
+OPERAND TEXT: a
+PARENT CLASS: ReturnStatement
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: -
+
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+
+
+PREFIX NODES IN TEST: 1
+POSTFIX NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 20: POSTFIX IN FOR UPDATER
+----------------------------------------
+SOURCE:
+class Sample { void test() { for (int i = 0; i < 3; i++) {} } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PostfixExpression
+TEXT: i++
+SOURCE START: 52
+SOURCE LENGTH: 3
+FAMILY: POSTFIX
+OPERATOR: ++
+OPERAND CLASS: SimpleName
+OPERAND TEXT: i
+PARENT CLASS: ForStatement
+PARENT PROPERTY: updaters
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [i]
+
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: ++
+
+
+
+PREFIX NODES IN TEST: 0
+POSTFIX NODES IN TEST: 1
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 21: PREFIX IN FOR UPDATER
+----------------------------------------
+SOURCE:
+class Sample { void test() { for (int i = 0; i < 3; ++i) {} } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PrefixExpression
+TEXT: ++i
+SOURCE START: 52
+SOURCE LENGTH: 3
+FAMILY: PREFIX
+OPERATOR: ++
+OPERAND CLASS: SimpleName
+OPERAND TEXT: i
+PARENT CLASS: ForStatement
+PARENT PROPERTY: updaters
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: ++
+
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [i]
+
+
+
+PREFIX NODES IN TEST: 1
+POSTFIX NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 22: PREFIX IN PARENTHESIZED EXPRESSION
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = 1; int b = (++a); } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PrefixExpression
+TEXT: ++a
+SOURCE START: 49
+SOURCE LENGTH: 3
+FAMILY: PREFIX
+OPERATOR: ++
+OPERAND CLASS: SimpleName
+OPERAND TEXT: a
+PARENT CLASS: ParenthesizedExpression
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: ++
+
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+
+
+PREFIX NODES IN TEST: 1
+POSTFIX NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 23: POSTFIX IN PARENTHESIZED EXPRESSION
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = 1; int b = (a++); } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PostfixExpression
+TEXT: a++
+SOURCE START: 49
+SOURCE LENGTH: 3
+FAMILY: POSTFIX
+OPERATOR: ++
+OPERAND CLASS: SimpleName
+OPERAND TEXT: a
+PARENT CLASS: ParenthesizedExpression
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: ++
+
+
+
+PREFIX NODES IN TEST: 0
+POSTFIX NODES IN TEST: 1
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 24: PREFIX AND POSTFIX IN ASSIGNMENT
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = 1; int b = 2; a = ++b + a++; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: PrefixExpression
+TEXT: ++b
+SOURCE START: 55
+SOURCE LENGTH: 3
+FAMILY: PREFIX
+OPERATOR: ++
+OPERAND CLASS: SimpleName
+OPERAND TEXT: b
+PARENT CLASS: InfixExpression
+PARENT PROPERTY: leftOperand
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: ++
+
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [b]
+
+
+----------------------------------------
+EXPRESSION NODE #2
+----------------------------------------
+NODE CLASS: PostfixExpression
+TEXT: a++
+SOURCE START: 61
+SOURCE LENGTH: 3
+FAMILY: POSTFIX
+OPERATOR: ++
+OPERAND CLASS: SimpleName
+OPERAND TEXT: a
+PARENT CLASS: InfixExpression
+PARENT PROPERTY: rightOperand
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: operand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+  PROPERTY ID: operator
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE TYPE: Operator
+  MANDATORY: true
+  CURRENT VALUE: ++
+
+
+
+PREFIX NODES IN TEST: 1
+POSTFIX NODES IN TEST: 1
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+FINAL SUMMARY
+========================================
+TOTAL TESTS: 24
+PASSED: 24
+FAILED: 0
+
+TOTAL PREFIX EXPRESSION NODES: 20
+TOTAL POSTFIX EXPRESSION NODES: 9
+TOTAL UNARY EXPRESSION NODES: 29
+
+TOTAL PARSER ERRORS: 0
+TOTAL PARSER WARNINGS: 0
+
+FINAL RESULT: PASS

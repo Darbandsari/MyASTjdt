@@ -1,0 +1,389 @@
+JDT CONTROL TRANSFER STATEMENTS TEST
+========================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+
+========================================
+TEST 1 - BREAK STATEMENTS
+========================================
+SOURCE:
+class Sample { void test(boolean a, int x) {  while (a) {   break;  }  switch (x) {   case 0: break;   default: break;  }  outer: while (a) {   while (a) {    break outer;   }  } }}
+
+----------------------------------------
+BLOCK
+TEXT: {
+  while (a) {
+    break;
+  }
+switch (x) {
+case 0:
+    break;
+default :
+  break;
+}
+outer: while (a) {
+while (a) {
+  break outer;
+}
+}
+}
+
+STATEMENT COUNT: 3
+STATEMENT #1
+CLASS: WhileStatement
+TEXT: while (a) {
+  break;
+}
+
+STATEMENT #2
+CLASS: SwitchStatement
+TEXT: switch (x) {
+case 0:
+  break;
+default :
+break;
+}
+
+STATEMENT #3
+CLASS: LabeledStatement
+TEXT: outer: while (a) {
+  while (a) {
+    break outer;
+  }
+}
+
+PARENT CLASS: MethodDeclaration
+PARENT PROPERTY: body
+----------------------------------------
+BLOCK
+TEXT: {
+  break;
+}
+
+STATEMENT COUNT: 1
+STATEMENT #1
+CLASS: BreakStatement
+TEXT: break;
+
+PARENT CLASS: WhileStatement
+PARENT PROPERTY: body
+----------------------------------------
+BREAK STATEMENT
+TEXT: break;
+
+LABEL: null
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+BREAK STATEMENT
+TEXT: break;
+
+LABEL: null
+PARENT CLASS: SwitchStatement
+PARENT PROPERTY: statements
+----------------------------------------
+BREAK STATEMENT
+TEXT: break;
+
+LABEL: null
+PARENT CLASS: SwitchStatement
+PARENT PROPERTY: statements
+----------------------------------------
+BLOCK
+TEXT: {
+  while (a) {
+    break outer;
+  }
+}
+
+STATEMENT COUNT: 1
+STATEMENT #1
+CLASS: WhileStatement
+TEXT: while (a) {
+  break outer;
+}
+
+PARENT CLASS: WhileStatement
+PARENT PROPERTY: body
+----------------------------------------
+BLOCK
+TEXT: {
+  break outer;
+}
+
+STATEMENT COUNT: 1
+STATEMENT #1
+CLASS: BreakStatement
+TEXT: break outer;
+
+PARENT CLASS: WhileStatement
+PARENT PROPERTY: body
+----------------------------------------
+BREAK STATEMENT
+TEXT: break outer;
+
+LABEL CLASS: SimpleName
+LABEL TEXT: outer
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+
+TEST NODE COUNTS:
+BreakStatement: 4
+ContinueStatement: 0
+ReturnStatement: 0
+ThrowStatement: 0
+Block: 4
+TEST RESULT: PASS
+
+========================================
+TEST 2 - CONTINUE STATEMENTS
+========================================
+SOURCE:
+class Sample { void test(boolean a) {  while (a) {   continue;  }  outer: for (;;) {   while (a) {    continue outer;   }  } }}
+
+----------------------------------------
+BLOCK
+TEXT: {
+  while (a) {
+    continue;
+  }
+  outer:   for (; ; ) {
+    while (a) {
+      continue outer;
+    }
+  }
+}
+
+STATEMENT COUNT: 2
+STATEMENT #1
+CLASS: WhileStatement
+TEXT: while (a) {
+  continue;
+}
+
+STATEMENT #2
+CLASS: LabeledStatement
+TEXT: outer: for (; ; ) {
+  while (a) {
+    continue outer;
+  }
+}
+
+PARENT CLASS: MethodDeclaration
+PARENT PROPERTY: body
+----------------------------------------
+BLOCK
+TEXT: {
+  continue;
+}
+
+STATEMENT COUNT: 1
+STATEMENT #1
+CLASS: ContinueStatement
+TEXT: continue;
+
+PARENT CLASS: WhileStatement
+PARENT PROPERTY: body
+----------------------------------------
+CONTINUE STATEMENT
+TEXT: continue;
+
+LABEL: null
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+BLOCK
+TEXT: {
+  while (a) {
+    continue outer;
+  }
+}
+
+STATEMENT COUNT: 1
+STATEMENT #1
+CLASS: WhileStatement
+TEXT: while (a) {
+  continue outer;
+}
+
+PARENT CLASS: ForStatement
+PARENT PROPERTY: body
+----------------------------------------
+BLOCK
+TEXT: {
+  continue outer;
+}
+
+STATEMENT COUNT: 1
+STATEMENT #1
+CLASS: ContinueStatement
+TEXT: continue outer;
+
+PARENT CLASS: WhileStatement
+PARENT PROPERTY: body
+----------------------------------------
+CONTINUE STATEMENT
+TEXT: continue outer;
+
+LABEL CLASS: SimpleName
+LABEL TEXT: outer
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+
+TEST NODE COUNTS:
+BreakStatement: 0
+ContinueStatement: 2
+ReturnStatement: 0
+ThrowStatement: 0
+Block: 4
+TEST RESULT: PASS
+
+========================================
+TEST 3 - RETURN STATEMENTS
+========================================
+SOURCE:
+class Sample { void stop(boolean condition) {  if (condition) {   return;  } } int value() {  return 10; }}
+
+----------------------------------------
+BLOCK
+TEXT: {
+  if (condition) {
+    return;
+  }
+}
+
+STATEMENT COUNT: 1
+STATEMENT #1
+CLASS: IfStatement
+TEXT: if (condition) {
+  return;
+}
+
+PARENT CLASS: MethodDeclaration
+PARENT PROPERTY: body
+----------------------------------------
+BLOCK
+TEXT: {
+  return;
+}
+
+STATEMENT COUNT: 1
+STATEMENT #1
+CLASS: ReturnStatement
+TEXT: return;
+
+PARENT CLASS: IfStatement
+PARENT PROPERTY: thenStatement
+----------------------------------------
+RETURN STATEMENT
+TEXT: return;
+
+EXPRESSION: null
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+BLOCK
+TEXT: {
+  return 10;
+}
+
+STATEMENT COUNT: 1
+STATEMENT #1
+CLASS: ReturnStatement
+TEXT: return 10;
+
+PARENT CLASS: MethodDeclaration
+PARENT PROPERTY: body
+----------------------------------------
+RETURN STATEMENT
+TEXT: return 10;
+
+EXPRESSION CLASS: NumberLiteral
+EXPRESSION TEXT: 10
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+
+TEST NODE COUNTS:
+BreakStatement: 0
+ContinueStatement: 0
+ReturnStatement: 2
+ThrowStatement: 0
+Block: 3
+TEST RESULT: PASS
+
+========================================
+TEST 4 - THROW STATEMENTS
+========================================
+SOURCE:
+class Sample { void fail() {  throw new IllegalArgumentException(); } void rethrow(RuntimeException exception) {  throw exception; }}
+
+----------------------------------------
+BLOCK
+TEXT: {
+  throw new IllegalArgumentException();
+}
+
+STATEMENT COUNT: 1
+STATEMENT #1
+CLASS: ThrowStatement
+TEXT: throw new IllegalArgumentException();
+
+PARENT CLASS: MethodDeclaration
+PARENT PROPERTY: body
+----------------------------------------
+THROW STATEMENT
+TEXT: throw new IllegalArgumentException();
+
+EXPRESSION CLASS: ClassInstanceCreation
+EXPRESSION TEXT: new IllegalArgumentException()
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+BLOCK
+TEXT: {
+  throw exception;
+}
+
+STATEMENT COUNT: 1
+STATEMENT #1
+CLASS: ThrowStatement
+TEXT: throw exception;
+
+PARENT CLASS: MethodDeclaration
+PARENT PROPERTY: body
+----------------------------------------
+THROW STATEMENT
+TEXT: throw exception;
+
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: exception
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+
+TEST NODE COUNTS:
+BreakStatement: 0
+ContinueStatement: 0
+ReturnStatement: 0
+ThrowStatement: 2
+Block: 2
+TEST RESULT: PASS
+
+
+FINAL SUMMARY
+========================================
+TOTAL TESTS: 4
+PASSED: 4
+FAILED: 0
+
+TOTAL BREAK STATEMENTS: 4
+TOTAL CONTINUE STATEMENTS: 2
+TOTAL RETURN STATEMENTS: 2
+TOTAL THROW STATEMENTS: 2
+TOTAL BLOCKS: 13
+
+TOTAL PARSER ERRORS: 0
+TOTAL PARSER WARNINGS: 0
+
+FINAL RESULT: PASS

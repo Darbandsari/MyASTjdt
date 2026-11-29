@@ -1,0 +1,108 @@
+JDT CLASS INSTANCE CREATION EXTENDED TEST
+========================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+----------------------------------------
+TEST 1: EXPLICIT CONSTRUCTOR TYPE ARGUMENTS
+----------------------------------------
+SOURCE:
+class Box<T> {     <U> Box(U value) {} } class Sample {     void test() {         Box<Integer> box =             new <String> Box<Integer>("hello");     } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+CLASS INSTANCE CREATION COUNT: 1
+
+CLASS INSTANCE CREATION #1
+TEXT: new <String>Box<Integer>("hello")
+EXPRESSION: null
+TYPE CLASS: ParameterizedType
+TYPE TEXT: Box<Integer>
+CONSTRUCTOR TYPE ARGUMENT COUNT: 1
+  TYPE ARGUMENT [0]
+  CLASS: SimpleType
+  TEXT: String
+ARGUMENT COUNT: 1
+  ARGUMENT [0]
+  CLASS: StringLiteral
+  TEXT: "hello"
+ANONYMOUS CLASS: false
+
+TEST RESULT: PASS
+
+----------------------------------------
+TEST 2: QUALIFIED GENERIC INNER CREATION
+----------------------------------------
+SOURCE:
+class Outer<T> {     class Inner<U> {} } class Sample {     void test() {         Outer<Integer> outer =             new Outer<Integer>();         Outer<Integer>.Inner<String> inner =             outer.new Inner<String>();     } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+CLASS INSTANCE CREATION COUNT: 2
+
+CLASS INSTANCE CREATION #1
+TEXT: new Outer<Integer>()
+EXPRESSION: null
+TYPE CLASS: ParameterizedType
+TYPE TEXT: Outer<Integer>
+CONSTRUCTOR TYPE ARGUMENT COUNT: 0
+ARGUMENT COUNT: 0
+ANONYMOUS CLASS: false
+
+CLASS INSTANCE CREATION #2
+TEXT: outer.new Inner<String>()
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: outer
+TYPE CLASS: ParameterizedType
+TYPE TEXT: Inner<String>
+CONSTRUCTOR TYPE ARGUMENT COUNT: 0
+ARGUMENT COUNT: 0
+ANONYMOUS CLASS: false
+
+TEST RESULT: PASS
+
+----------------------------------------
+TEST 3: COMPLEX CONSTRUCTOR ARGUMENTS
+----------------------------------------
+SOURCE:
+class Sample {     Sample(Object a, Object b, Object c) {}     Object getValue() { return null; }     void test(int a, int b, int x, int y,                boolean condition) {         Sample s = new Sample(             getValue(),             a + b,             condition ? x : y         );     } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+CLASS INSTANCE CREATION COUNT: 1
+
+CLASS INSTANCE CREATION #1
+TEXT: new Sample(getValue(),a + b,condition ? x : y)
+EXPRESSION: null
+TYPE CLASS: SimpleType
+TYPE TEXT: Sample
+CONSTRUCTOR TYPE ARGUMENT COUNT: 0
+ARGUMENT COUNT: 3
+  ARGUMENT [0]
+  CLASS: MethodInvocation
+  TEXT: getValue()
+  ARGUMENT [1]
+  CLASS: InfixExpression
+  TEXT: a + b
+  ARGUMENT [2]
+  CLASS: ConditionalExpression
+  TEXT: condition ? x : y
+ANONYMOUS CLASS: false
+
+TEST RESULT: PASS
+
+========================================
+FINAL SUMMARY
+========================================
+TOTAL TESTS: 3
+PASSED: 3
+FAILED: 0
+TOTAL CLASS INSTANCE CREATION NODES: 4
+TOTAL PARSER ERRORS: 0
+TOTAL PARSER WARNINGS: 0
+
+FINAL RESULT: PASS

@@ -1,0 +1,322 @@
+JDT ARRAY ACCESS EXPRESSIONS TEST
+=================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+=================================
+ARRAY ACCESS STRUCTURAL PROPERTIES
+=================================
+---------------------------------
+PROPERTY ID: array
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: true
+---------------------------------
+PROPERTY ID: index
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: true
+
+PROPERTY COUNT: 2
+
+=================================
+ARRAY ACCESS SCENARIOS
+=================================
+---------------------------------
+ARRAY ACCESS #1
+TEXT: a[i]
+ARRAY NODE: SimpleName
+ARRAY TEXT: a
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+---------------------------------
+ARRAY ACCESS #2
+TEXT: matrix[i][i]
+ARRAY NODE: ArrayAccess
+ARRAY TEXT: matrix[i]
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+---------------------------------
+ARRAY ACCESS #3
+TEXT: matrix[i]
+ARRAY NODE: SimpleName
+ARRAY TEXT: matrix
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: ArrayAccess
+PARENT PROPERTY: array
+
+---------------------------------
+ARRAY ACCESS #4
+TEXT: cube[i][i][i]
+ARRAY NODE: ArrayAccess
+ARRAY TEXT: cube[i][i]
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+---------------------------------
+ARRAY ACCESS #5
+TEXT: cube[i][i]
+ARRAY NODE: ArrayAccess
+ARRAY TEXT: cube[i]
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: ArrayAccess
+PARENT PROPERTY: array
+
+---------------------------------
+ARRAY ACCESS #6
+TEXT: cube[i]
+ARRAY NODE: SimpleName
+ARRAY TEXT: cube
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: ArrayAccess
+PARENT PROPERTY: array
+
+---------------------------------
+ARRAY ACCESS #7
+TEXT: a[getIndex()]
+ARRAY NODE: SimpleName
+ARRAY TEXT: a
+INDEX NODE: MethodInvocation
+INDEX TEXT: getIndex()
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+---------------------------------
+ARRAY ACCESS #8
+TEXT: getArray()[i]
+ARRAY NODE: MethodInvocation
+ARRAY TEXT: getArray()
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+---------------------------------
+ARRAY ACCESS #9
+TEXT: this.a[i]
+ARRAY NODE: FieldAccess
+ARRAY TEXT: this.a
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+---------------------------------
+ARRAY ACCESS #10
+TEXT: super.values[i]
+ARRAY NODE: SuperFieldAccess
+ARRAY TEXT: super.values
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+---------------------------------
+ARRAY ACCESS #11
+TEXT: objects[i].a[i]
+ARRAY NODE: FieldAccess
+ARRAY TEXT: objects[i].a
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+---------------------------------
+ARRAY ACCESS #12
+TEXT: objects[i]
+ARRAY NODE: SimpleName
+ARRAY TEXT: objects
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: FieldAccess
+PARENT PROPERTY: expression
+
+---------------------------------
+ARRAY ACCESS #13
+TEXT: a[i + 1]
+ARRAY NODE: SimpleName
+ARRAY TEXT: a
+INDEX NODE: InfixExpression
+INDEX TEXT: i + 1
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+---------------------------------
+ARRAY ACCESS #14
+TEXT: a[(i)]
+ARRAY NODE: SimpleName
+ARRAY TEXT: a
+INDEX NODE: ParenthesizedExpression
+INDEX TEXT: (i)
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+---------------------------------
+ARRAY ACCESS #15
+TEXT: a[i++]
+ARRAY NODE: SimpleName
+ARRAY TEXT: a
+INDEX NODE: PostfixExpression
+INDEX TEXT: i++
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+---------------------------------
+ARRAY ACCESS #16
+TEXT: a[matrix[i][i]]
+ARRAY NODE: SimpleName
+ARRAY TEXT: a
+INDEX NODE: ArrayAccess
+INDEX TEXT: matrix[i][i]
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+---------------------------------
+ARRAY ACCESS #17
+TEXT: matrix[i][i]
+ARRAY NODE: ArrayAccess
+ARRAY TEXT: matrix[i]
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: ArrayAccess
+PARENT PROPERTY: index
+
+---------------------------------
+ARRAY ACCESS #18
+TEXT: matrix[i]
+ARRAY NODE: SimpleName
+ARRAY TEXT: matrix
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: ArrayAccess
+PARENT PROPERTY: array
+
+---------------------------------
+ARRAY ACCESS #19
+TEXT: a[i]
+ARRAY NODE: SimpleName
+ARRAY TEXT: a
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: MethodInvocation
+PARENT PROPERTY: arguments
+
+---------------------------------
+ARRAY ACCESS #20
+TEXT: a[i]
+ARRAY NODE: SimpleName
+ARRAY TEXT: a
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: InfixExpression
+PARENT PROPERTY: leftOperand
+
+---------------------------------
+ARRAY ACCESS #21
+TEXT: a[i]
+ARRAY NODE: SimpleName
+ARRAY TEXT: a
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: Assignment
+PARENT PROPERTY: rightHandSide
+
+---------------------------------
+ARRAY ACCESS #22
+TEXT: a[i]
+ARRAY NODE: SimpleName
+ARRAY TEXT: a
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: InfixExpression
+PARENT PROPERTY: leftOperand
+
+---------------------------------
+ARRAY ACCESS #23
+TEXT: matrix[i][i]
+ARRAY NODE: ArrayAccess
+ARRAY TEXT: matrix[i]
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: InfixExpression
+PARENT PROPERTY: rightOperand
+
+---------------------------------
+ARRAY ACCESS #24
+TEXT: matrix[i]
+ARRAY NODE: SimpleName
+ARRAY TEXT: matrix
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: ArrayAccess
+PARENT PROPERTY: array
+
+---------------------------------
+ARRAY ACCESS #25
+TEXT: a[i]
+ARRAY NODE: SimpleName
+ARRAY TEXT: a
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: ConditionalExpression
+PARENT PROPERTY: thenExpression
+
+---------------------------------
+ARRAY ACCESS #26
+TEXT: matrix[i][i]
+ARRAY NODE: ArrayAccess
+ARRAY TEXT: matrix[i]
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: ConditionalExpression
+PARENT PROPERTY: elseExpression
+
+---------------------------------
+ARRAY ACCESS #27
+TEXT: matrix[i]
+ARRAY NODE: SimpleName
+ARRAY TEXT: matrix
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: ArrayAccess
+PARENT PROPERTY: array
+
+---------------------------------
+ARRAY ACCESS #28
+TEXT: a[i]
+ARRAY NODE: SimpleName
+ARRAY TEXT: a
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: Assignment
+PARENT PROPERTY: leftHandSide
+
+---------------------------------
+ARRAY ACCESS #29
+TEXT: a[i]
+ARRAY NODE: SimpleName
+ARRAY TEXT: a
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: PostfixExpression
+PARENT PROPERTY: operand
+
+=================================
+FINAL SUMMARY
+=================================
+ARRAY ACCESS NODE COUNT: 29
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+FINAL RESULT: PASS

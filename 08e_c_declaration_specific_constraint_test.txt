@@ -1,0 +1,349 @@
+JDT DECLARATION-SPECIFIC CONSTRAINT TEST
+========================================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+Compiler: javax.tools.JavaCompiler
+Compiler Target: --release 7
+Compiler Class: com.sun.tools.javac.api.JavacTool
+JAVA VERSION: 11.0.8
+JAVA HOME: C:\Users\DarBandSari\AppData\Local\Programs\AdoptOpenJDK
+
+PURPOSE
+-------
+Test declaration-specific constraints
+beyond modifier compatibility.
+
+Each source is parsed and compiled
+independently.
+
+----------------------------------------
+TEST: 1 - INTERFACE FIELD IMPLICIT MODIFIERS
+----------------------------------------
+SOURCE:
+interface Sample { int VALUE = 10; }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 2 - INTERFACE FIELD PUBLIC STATIC FINAL
+----------------------------------------
+SOURCE:
+interface Sample { public static final int VALUE = 10; }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 3 - INTERFACE FIELD PRIVATE
+----------------------------------------
+SOURCE:
+interface Sample { private int VALUE = 10; }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: modifier private not allowed here (LINE: 1)
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 4 - INTERFACE FIELD VOLATILE
+----------------------------------------
+SOURCE:
+interface Sample { volatile int VALUE = 10; }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: modifier volatile not allowed here (LINE: 1)
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 5 - INTERFACE METHOD IMPLICIT MODIFIERS
+----------------------------------------
+SOURCE:
+interface Sample { void test(); }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 6 - INTERFACE METHOD PUBLIC ABSTRACT
+----------------------------------------
+SOURCE:
+interface Sample { public abstract void test(); }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 7 - INTERFACE METHOD PROTECTED
+----------------------------------------
+SOURCE:
+interface Sample { protected void test(); }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: modifier protected not allowed here (LINE: 1)
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 8 - INTERFACE METHOD STATIC WITH BODY
+----------------------------------------
+SOURCE:
+interface Sample { static void test() {} }
+
+Parser Errors: 1
+PARSER ERROR: Static methods are allowed in interfaces only at source level 1.8 or above
+PARSER RESULT: REJECTED
+
+COMPILER ERROR: static interface methods are not supported in -source 7
+  (use -source 8 or higher to enable static interface methods) (LINE: 1)
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 9 - INTERFACE METHOD WITH BODY
+----------------------------------------
+SOURCE:
+interface Sample { void test() {} }
+
+Parser Errors: 1
+PARSER ERROR: Abstract methods do not specify a body
+PARSER RESULT: REJECTED
+
+COMPILER ERROR: interface abstract methods cannot have body (LINE: 1)
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 10 - ABSTRACT METHOD IN ABSTRACT CLASS
+----------------------------------------
+SOURCE:
+abstract class Sample { abstract void test(); }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 11 - ABSTRACT METHOD IN CONCRETE CLASS
+----------------------------------------
+SOURCE:
+class Sample { abstract void test(); }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: Sample is not abstract and does not override abstract method test() in Sample (LINE: 1)
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 12 - ABSTRACT METHOD WITH BODY
+----------------------------------------
+SOURCE:
+abstract class Sample { abstract void test() {} }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: abstract methods cannot have a body (LINE: 1)
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 13 - CONCRETE METHOD WITHOUT BODY
+----------------------------------------
+SOURCE:
+class Sample { void test(); }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: missing method body, or declare abstract (LINE: 1)
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 14 - CONCRETE METHOD IN ABSTRACT CLASS
+----------------------------------------
+SOURCE:
+abstract class Sample { void test() {} }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 15 - INSTANCE INITIALIZER IN CLASS
+----------------------------------------
+SOURCE:
+class Sample { { int value = 10; } }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 16 - STATIC INITIALIZER IN CLASS
+----------------------------------------
+SOURCE:
+class Sample { static { int value = 10; } }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 17 - INITIALIZER IN INTERFACE
+----------------------------------------
+SOURCE:
+interface Sample { { int value = 10; } }
+
+Parser Errors: 1
+PARSER ERROR: The interface Sample cannot define an initializer
+PARSER RESULT: REJECTED
+
+COMPILER ERROR: initializers not allowed in interfaces (LINE: 1)
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 18 - BASIC ENUM
+----------------------------------------
+SOURCE:
+enum Sample { FIRST, SECOND }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 19 - ENUM PRIVATE CONSTRUCTOR
+----------------------------------------
+SOURCE:
+enum Sample { FIRST; private Sample() {} }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 20 - ENUM PUBLIC CONSTRUCTOR
+----------------------------------------
+SOURCE:
+enum Sample { FIRST; public Sample() {} }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: modifier public not allowed here (LINE: 1)
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 21 - ENUM PROTECTED CONSTRUCTOR
+----------------------------------------
+SOURCE:
+enum Sample { FIRST; protected Sample() {} }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: modifier protected not allowed here (LINE: 1)
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 22 - ANNOTATION BASIC ELEMENT
+----------------------------------------
+SOURCE:
+@interface Sample { int value(); }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 23 - ANNOTATION ELEMENT WITH PARAMETER
+----------------------------------------
+SOURCE:
+@interface Sample { int value(int x); }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: elements in annotation type declarations cannot declare formal parameters (LINE: 1)
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 24 - ANNOTATION ELEMENT VOID
+----------------------------------------
+SOURCE:
+@interface Sample { void value(); }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: invalid type for annotation type element (LINE: 1)
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+========================================
+FINAL SUMMARY
+========================================
+Total Tests: 24
+
+PARSER
+Accepted: 21
+Rejected: 3
+Total Errors: 3
+
+COMPILER
+Accepted: 11
+Rejected: 13
+Execution Failed: 0
+
+VALIDATION NOTES
+----------------
+Parser acceptance does not prove
+Java compilation validity.
+Compiler results describe the tested
+declaration-specific constraints.
+Results apply to Java 7 target.
+
+END OF REPORT

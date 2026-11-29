@@ -1,0 +1,147 @@
+JDT COMPILATION VALIDATION TEST
+================================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+Compiler: javax.tools.JavaCompiler
+Compiler Runtime: Current JDK
+Compiler Target: --release 7
+
+JAVA VERSION: 11.0.13
+JAVA HOME: C:\Program Files\Android\Android Studio1\jre
+
+PURPOSE
+-------
+Compare Eclipse JDT Parser results with
+Java 11 standard compiler validation.
+Parser uses JDT 3.10.0 / JLS4.
+Compiler uses javax.tools.JavaCompiler.
+Compiler target is Java 7 through --release 7.
+
+IMPORTANT
+---------
+Parser acceptance does not prove compilation validity.
+Compiler rejection means the compiler executed
+and reported compilation errors.
+Compiler execution failure means the compiler
+could not perform the requested validation.
+
+COMPILER CLASS: com.sun.tools.javac.api.JavacTool
+
+----------------------------------------
+TEST: 01 - PUBLIC FIELD
+----------------------------------------
+SOURCE:
+class Sample {
+    public int value;
+}
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 02 - VOLATILE FIELD
+----------------------------------------
+SOURCE:
+class Sample {
+    volatile int value;
+}
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 03 - VOLATILE METHOD
+----------------------------------------
+SOURCE:
+class Sample {
+    volatile void sample() {}
+}
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: modifier volatile not allowed here
+LINE: 2
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 04 - ABSTRACT METHOD IN ORDINARY CLASS
+----------------------------------------
+SOURCE:
+class Sample {
+    abstract void sample();
+}
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: Sample is not abstract and does not override abstract method sample() in Sample
+LINE: 1
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 05 - FINAL CLASS
+----------------------------------------
+SOURCE:
+final class Sample {}
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 06 - FINAL CONSTRUCTOR
+----------------------------------------
+SOURCE:
+class Sample {
+    final Sample() {}
+}
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: modifier final not allowed here
+LINE: 2
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+========================================
+FINAL SUMMARY
+========================================
+
+Total Tests: 6
+
+PARSER
+------
+Accepted: 6
+Rejected: 0
+Total Errors: 0
+
+COMPILER
+--------
+Accepted: 3
+Rejected: 3
+Execution Failed: 0
+Total Compiler Errors: 3
+
+VALIDATION NOTES
+----------------
+Parser and compiler are independent tools.
+Parser uses Eclipse JDT 3.10.0.
+Compiler uses the Java 11 system compiler.
+The --release 7 option requests Java 7
+language and platform API compatibility.
+
+END OF REPORT

@@ -1,0 +1,387 @@
+JDT SIMPLE PROPERTY METADATA TEST
+=================================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+PURPOSE
+-------
+1. Extract Simple Property value types.
+2. Extract candidate constant values where available.
+3. Read default values from newly created AST nodes.
+4. Record initial values of Child and ChildList properties.
+
+IMPORTANT
+---------
+Default values are not allowed-value domains.
+ChildList initial size is not a cardinality constraint.
+Discovered constants are candidates, not automatically
+a proof of the complete legal value domain.
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.Assignment
+NODE TYPE ID: 7
+----------------------------------------
+PROPERTY COUNT: 3
+
+PROPERTY #1
+ID: leftHandSide
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+DEFAULT VALUE CLASS: org.eclipse.jdt.core.dom.SimpleName
+DEFAULT VALUE: MISSING
+
+PROPERTY #2
+ID: operator
+KIND: SIMPLE
+VALUE TYPE: org.eclipse.jdt.core.dom.Assignment$Operator
+MANDATORY: true
+DEFAULT VALUE: = [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+VALUE DOMAIN ANALYSIS:
+DOMAIN KIND: TYPE-SAFE CONSTANT CANDIDATES
+VALUE TYPE: org.eclipse.jdt.core.dom.Assignment$Operator
+CONSTANT COUNT: 12
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.ASSIGN
+CONSTANT VALUE: = [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.BIT_AND_ASSIGN
+CONSTANT VALUE: &= [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.BIT_OR_ASSIGN
+CONSTANT VALUE: |= [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.BIT_XOR_ASSIGN
+CONSTANT VALUE: ^= [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.DIVIDE_ASSIGN
+CONSTANT VALUE: /= [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.LEFT_SHIFT_ASSIGN
+CONSTANT VALUE: <<= [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.MINUS_ASSIGN
+CONSTANT VALUE: -= [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.PLUS_ASSIGN
+CONSTANT VALUE: += [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.REMAINDER_ASSIGN
+CONSTANT VALUE: %= [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.RIGHT_SHIFT_SIGNED_ASSIGN
+CONSTANT VALUE: >>= [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.RIGHT_SHIFT_UNSIGNED_ASSIGN
+CONSTANT VALUE: >>>= [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.Assignment$Operator.TIMES_ASSIGN
+CONSTANT VALUE: *= [CLASS: org.eclipse.jdt.core.dom.Assignment$Operator]
+DOMAIN STATUS: CONSTANT CANDIDATES EXTRACTED
+COMPLETENESS: NOT ASSUMED
+
+PROPERTY #3
+ID: rightHandSide
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+DEFAULT VALUE CLASS: org.eclipse.jdt.core.dom.SimpleName
+DEFAULT VALUE: MISSING
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.InfixExpression
+NODE TYPE ID: 27
+----------------------------------------
+PROPERTY COUNT: 4
+
+PROPERTY #1
+ID: leftOperand
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+DEFAULT VALUE CLASS: org.eclipse.jdt.core.dom.SimpleName
+DEFAULT VALUE: MISSING
+
+PROPERTY #2
+ID: operator
+KIND: SIMPLE
+VALUE TYPE: org.eclipse.jdt.core.dom.InfixExpression$Operator
+MANDATORY: true
+DEFAULT VALUE: + [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+VALUE DOMAIN ANALYSIS:
+DOMAIN KIND: TYPE-SAFE CONSTANT CANDIDATES
+VALUE TYPE: org.eclipse.jdt.core.dom.InfixExpression$Operator
+CONSTANT COUNT: 19
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.AND
+CONSTANT VALUE: & [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.CONDITIONAL_AND
+CONSTANT VALUE: && [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.CONDITIONAL_OR
+CONSTANT VALUE: || [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.DIVIDE
+CONSTANT VALUE: / [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.EQUALS
+CONSTANT VALUE: == [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.GREATER
+CONSTANT VALUE: > [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.GREATER_EQUALS
+CONSTANT VALUE: >= [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.LEFT_SHIFT
+CONSTANT VALUE: << [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.LESS
+CONSTANT VALUE: < [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.LESS_EQUALS
+CONSTANT VALUE: <= [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.MINUS
+CONSTANT VALUE: - [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.NOT_EQUALS
+CONSTANT VALUE: != [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.OR
+CONSTANT VALUE: | [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.PLUS
+CONSTANT VALUE: + [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.REMAINDER
+CONSTANT VALUE: % [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.RIGHT_SHIFT_SIGNED
+CONSTANT VALUE: >> [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.RIGHT_SHIFT_UNSIGNED
+CONSTANT VALUE: >>> [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.TIMES
+CONSTANT VALUE: * [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+CONSTANT: org.eclipse.jdt.core.dom.InfixExpression$Operator.XOR
+CONSTANT VALUE: ^ [CLASS: org.eclipse.jdt.core.dom.InfixExpression$Operator]
+DOMAIN STATUS: CONSTANT CANDIDATES EXTRACTED
+COMPLETENESS: NOT ASSUMED
+
+PROPERTY #3
+ID: rightOperand
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+DEFAULT VALUE CLASS: org.eclipse.jdt.core.dom.SimpleName
+DEFAULT VALUE: MISSING
+
+PROPERTY #4
+ID: extendedOperands
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Expression
+INITIAL LIST SIZE: 0
+INITIAL LIST IS EMPTY: true
+CARDINALITY CONSTRAINT: NOT EXTRACTED
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.PrimitiveType
+NODE TYPE ID: 39
+----------------------------------------
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: primitiveTypeCode
+KIND: SIMPLE
+VALUE TYPE: org.eclipse.jdt.core.dom.PrimitiveType$Code
+MANDATORY: true
+DEFAULT VALUE: int [CLASS: org.eclipse.jdt.core.dom.PrimitiveType$Code]
+VALUE DOMAIN ANALYSIS:
+DOMAIN KIND: TYPE-SAFE CONSTANT CANDIDATES
+VALUE TYPE: org.eclipse.jdt.core.dom.PrimitiveType$Code
+CONSTANT COUNT: 9
+CONSTANT: org.eclipse.jdt.core.dom.PrimitiveType.BOOLEAN
+CONSTANT VALUE: boolean [CLASS: org.eclipse.jdt.core.dom.PrimitiveType$Code]
+CONSTANT: org.eclipse.jdt.core.dom.PrimitiveType.BYTE
+CONSTANT VALUE: byte [CLASS: org.eclipse.jdt.core.dom.PrimitiveType$Code]
+CONSTANT: org.eclipse.jdt.core.dom.PrimitiveType.CHAR
+CONSTANT VALUE: char [CLASS: org.eclipse.jdt.core.dom.PrimitiveType$Code]
+CONSTANT: org.eclipse.jdt.core.dom.PrimitiveType.DOUBLE
+CONSTANT VALUE: double [CLASS: org.eclipse.jdt.core.dom.PrimitiveType$Code]
+CONSTANT: org.eclipse.jdt.core.dom.PrimitiveType.FLOAT
+CONSTANT VALUE: float [CLASS: org.eclipse.jdt.core.dom.PrimitiveType$Code]
+CONSTANT: org.eclipse.jdt.core.dom.PrimitiveType.INT
+CONSTANT VALUE: int [CLASS: org.eclipse.jdt.core.dom.PrimitiveType$Code]
+CONSTANT: org.eclipse.jdt.core.dom.PrimitiveType.LONG
+CONSTANT VALUE: long [CLASS: org.eclipse.jdt.core.dom.PrimitiveType$Code]
+CONSTANT: org.eclipse.jdt.core.dom.PrimitiveType.SHORT
+CONSTANT VALUE: short [CLASS: org.eclipse.jdt.core.dom.PrimitiveType$Code]
+CONSTANT: org.eclipse.jdt.core.dom.PrimitiveType.VOID
+CONSTANT VALUE: void [CLASS: org.eclipse.jdt.core.dom.PrimitiveType$Code]
+DOMAIN STATUS: CONSTANT CANDIDATES EXTRACTED
+COMPLETENESS: NOT ASSUMED
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.Modifier
+NODE TYPE ID: 83
+----------------------------------------
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: keyword
+KIND: SIMPLE
+VALUE TYPE: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword
+MANDATORY: true
+DEFAULT VALUE: public [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+VALUE DOMAIN ANALYSIS:
+DOMAIN KIND: TYPE-SAFE CONSTANT CANDIDATES
+VALUE TYPE: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword
+CONSTANT COUNT: 12
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.ABSTRACT_KEYWORD
+CONSTANT VALUE: abstract [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.DEFAULT_KEYWORD
+CONSTANT VALUE: default [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.FINAL_KEYWORD
+CONSTANT VALUE: final [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.NATIVE_KEYWORD
+CONSTANT VALUE: native [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.PRIVATE_KEYWORD
+CONSTANT VALUE: private [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.PROTECTED_KEYWORD
+CONSTANT VALUE: protected [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.PUBLIC_KEYWORD
+CONSTANT VALUE: public [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.STATIC_KEYWORD
+CONSTANT VALUE: static [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.STRICTFP_KEYWORD
+CONSTANT VALUE: strictfp [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.SYNCHRONIZED_KEYWORD
+CONSTANT VALUE: synchronized [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.TRANSIENT_KEYWORD
+CONSTANT VALUE: transient [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+CONSTANT: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword.VOLATILE_KEYWORD
+CONSTANT VALUE: volatile [CLASS: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword]
+DOMAIN STATUS: CONSTANT CANDIDATES EXTRACTED
+COMPLETENESS: NOT ASSUMED
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.BooleanLiteral
+NODE TYPE ID: 9
+----------------------------------------
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: booleanValue
+KIND: SIMPLE
+VALUE TYPE: boolean
+MANDATORY: true
+DEFAULT VALUE: false [CLASS: java.lang.Boolean]
+VALUE DOMAIN ANALYSIS:
+DOMAIN KIND: BOOLEAN
+CANDIDATE VALUES: true, false
+DOMAIN STATUS: COMPLETE
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.NumberLiteral
+NODE TYPE ID: 34
+----------------------------------------
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: token
+KIND: SIMPLE
+VALUE TYPE: java.lang.String
+MANDATORY: true
+DEFAULT VALUE: 0 [CLASS: java.lang.String]
+VALUE DOMAIN ANALYSIS:
+DOMAIN KIND: STRING
+CANDIDATE VALUES: NOT ENUMERATED
+DOMAIN STATUS: NOT A FIXED ENUMERATION
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+NODE TYPE ID: 31
+----------------------------------------
+PROPERTY COUNT: 10
+
+PROPERTY #1
+ID: javadoc
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Javadoc
+MANDATORY: false
+DEFAULT VALUE: null
+
+PROPERTY #2
+ID: modifiers
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.IExtendedModifier
+INITIAL LIST SIZE: 0
+INITIAL LIST IS EMPTY: true
+CARDINALITY CONSTRAINT: NOT EXTRACTED
+
+PROPERTY #3
+ID: constructor
+KIND: SIMPLE
+VALUE TYPE: boolean
+MANDATORY: true
+DEFAULT VALUE: false [CLASS: java.lang.Boolean]
+VALUE DOMAIN ANALYSIS:
+DOMAIN KIND: BOOLEAN
+CANDIDATE VALUES: true, false
+DOMAIN STATUS: COMPLETE
+
+PROPERTY #4
+ID: typeParameters
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.TypeParameter
+INITIAL LIST SIZE: 0
+INITIAL LIST IS EMPTY: true
+CARDINALITY CONSTRAINT: NOT EXTRACTED
+
+PROPERTY #5
+ID: returnType2
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Type
+MANDATORY: false
+DEFAULT VALUE CLASS: org.eclipse.jdt.core.dom.PrimitiveType
+DEFAULT VALUE: void
+
+PROPERTY #6
+ID: name
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: true
+DEFAULT VALUE CLASS: org.eclipse.jdt.core.dom.SimpleName
+DEFAULT VALUE: MISSING
+
+PROPERTY #7
+ID: parameters
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+INITIAL LIST SIZE: 0
+INITIAL LIST IS EMPTY: true
+CARDINALITY CONSTRAINT: NOT EXTRACTED
+
+PROPERTY #8
+ID: extraDimensions
+KIND: SIMPLE
+VALUE TYPE: int
+MANDATORY: true
+DEFAULT VALUE: 0 [CLASS: java.lang.Integer]
+VALUE DOMAIN ANALYSIS:
+DOMAIN KIND: NUMERIC
+CANDIDATE VALUES: NOT ENUMERATED
+DOMAIN STATUS: NOT ENUMERATED
+
+PROPERTY #9
+ID: thrownExceptions
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Name
+INITIAL LIST SIZE: 0
+INITIAL LIST IS EMPTY: true
+CARDINALITY CONSTRAINT: NOT EXTRACTED
+
+PROPERTY #10
+ID: body
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Block
+MANDATORY: false
+DEFAULT VALUE: null
+
+
+========================================
+FINAL SUMMARY
+========================================
+AST LEVEL: JLS4
+SAMPLE NODES: 7
+SUCCESSFUL NODES: 7
+FAILED NODES: 0
+
+TOTAL PROPERTY OCCURRENCES: 21
+SIMPLE PROPERTIES: 8
+CHILD PROPERTIES: 8
+CHILD LIST PROPERTIES: 5
+
+DEFAULT VALUES READ: 21
+DOMAIN ANALYSES WITH RESULTS: 6
+PROPERTY ERRORS: 0
+
+CONSISTENCY CHECKS
+PROPERTY COUNT CHECK: PASS
+NODE COUNT CHECK: PASS
+========================================

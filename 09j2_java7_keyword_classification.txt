@@ -1,0 +1,36 @@
+JDT JAVA 7 KEYWORD CLASSIFICATION TEST
+======================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+TEST 1 - FUTURE KEYWORDS AS JAVA 7 IDENTIFIERS
+----------------------------------------------
+SOURCE:
+class Sample { int var; int record; int yield; int module; int open; int requires; int exports; int permits; int sealed;}
+PARSER DIAGNOSTICS: NO DIAGNOSTICS
+EXPECTED IDENTIFIERS: 9
+IDENTIFIERS FOUND: 9
+RESULT: PASS
+
+TEST 2 - RESERVED WORDS
+----------------------
+const : REJECTED
+goto : REJECTED
+EXPECTED: ALL REJECTED
+
+TEST 3 - LITERAL WORDS AS IDENTIFIERS
+-------------------------------------
+true : REJECTED
+false : REJECTED
+null : REJECTED
+EXPECTED: ALL REJECTED
+
+TEST 4 - JAVA 7 KEYWORDS
+-----------------------
+assert : REJECTED
+enum : REJECTED
+EXPECTED: ALL REJECTED
+
+======================================
+AUDIT FINISHED

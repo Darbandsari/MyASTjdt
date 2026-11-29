@@ -1,0 +1,175 @@
+JDT PARENTHESIZED EXPRESSION TEST
+=================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+================================
+STRUCTURAL PROPERTIES
+================================
+PROPERTY COUNT: 1
+--------------------------------
+PROPERTY ID: expression
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: true
+CYCLE RISK: true
+
+================================
+PARSER DIAGNOSTICS
+================================
+
+================================
+PARENTHESIZED EXPRESSION NODES
+================================
+--------------------------------
+PARENTHESIZED EXPRESSION #1
+TEXT: (a)
+INNER NODE: SimpleName
+INNER TEXT: a
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+--------------------------------
+PARENTHESIZED EXPRESSION #2
+TEXT: (a + b)
+INNER NODE: InfixExpression
+INNER TEXT: a + b
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+--------------------------------
+PARENTHESIZED EXPRESSION #3
+TEXT: ((a + b))
+INNER NODE: ParenthesizedExpression
+INNER TEXT: (a + b)
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+--------------------------------
+PARENTHESIZED EXPRESSION #4
+TEXT: (a + b)
+INNER NODE: InfixExpression
+INNER TEXT: a + b
+PARENT NODE: ParenthesizedExpression
+PARENT PROPERTY: expression
+
+--------------------------------
+PARENTHESIZED EXPRESSION #5
+TEXT: (method())
+INNER NODE: MethodInvocation
+INNER TEXT: method()
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+--------------------------------
+PARENTHESIZED EXPRESSION #6
+TEXT: (array[0])
+INNER NODE: ArrayAccess
+INNER TEXT: array[0]
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+--------------------------------
+PARENTHESIZED EXPRESSION #7
+TEXT: (flag ? a : b)
+INNER NODE: ConditionalExpression
+INNER TEXT: flag ? a : b
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+--------------------------------
+PARENTHESIZED EXPRESSION #8
+TEXT: ((int)object)
+INNER NODE: CastExpression
+INNER TEXT: (int)object
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+--------------------------------
+PARENTHESIZED EXPRESSION #9
+TEXT: (a=b)
+INNER NODE: Assignment
+INNER TEXT: a=b
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+--------------------------------
+PARENTHESIZED EXPRESSION #10
+TEXT: ((a + b) * c)
+INNER NODE: InfixExpression
+INNER TEXT: (a + b) * c
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+--------------------------------
+PARENTHESIZED EXPRESSION #11
+TEXT: (a + b)
+INNER NODE: InfixExpression
+INNER TEXT: a + b
+PARENT NODE: InfixExpression
+PARENT PROPERTY: leftOperand
+
+--------------------------------
+PARENTHESIZED EXPRESSION #12
+TEXT: (new int[5])
+INNER NODE: ArrayCreation
+INNER TEXT: new int[5]
+PARENT NODE: ArrayAccess
+PARENT PROPERTY: array
+
+--------------------------------
+PARENTHESIZED EXPRESSION #13
+TEXT: (a > b)
+INNER NODE: InfixExpression
+INNER TEXT: a > b
+PARENT NODE: IfStatement
+PARENT PROPERTY: expression
+
+--------------------------------
+PARENTHESIZED EXPRESSION #14
+TEXT: (a < b)
+INNER NODE: InfixExpression
+INNER TEXT: a < b
+PARENT NODE: WhileStatement
+PARENT PROPERTY: expression
+
+--------------------------------
+PARENTHESIZED EXPRESSION #15
+TEXT: (i < 10)
+INNER NODE: InfixExpression
+INNER TEXT: i < 10
+PARENT NODE: ForStatement
+PARENT PROPERTY: expression
+
+--------------------------------
+PARENTHESIZED EXPRESSION #16
+TEXT: (a)
+INNER NODE: SimpleName
+INNER TEXT: a
+PARENT NODE: MethodInvocation
+PARENT PROPERTY: arguments
+
+--------------------------------
+PARENTHESIZED EXPRESSION #17
+TEXT: (b + c)
+INNER NODE: InfixExpression
+INNER TEXT: b + c
+PARENT NODE: MethodInvocation
+PARENT PROPERTY: arguments
+
+--------------------------------
+PARENTHESIZED EXPRESSION #18
+TEXT: (a)
+INNER NODE: SimpleName
+INNER TEXT: a
+PARENT NODE: MethodInvocation
+PARENT PROPERTY: arguments
+
+================================
+FINAL SUMMARY
+================================
+PARENTHESIZED EXPRESSION NODE COUNT: 18
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+FINAL RESULT: PASS

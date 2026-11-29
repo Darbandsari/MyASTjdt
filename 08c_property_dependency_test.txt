@@ -1,0 +1,135 @@
+JDT PROPERTY DEPENDENCY TEST
+============================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+PURPOSE
+-------
+Investigate dependencies between structural properties.
+Separate AST modification acceptance from parser validity.
+
+
+
+========================================
+METHOD DECLARATION DEPENDENCIES
+========================================
+
+----------------------------------------
+TEST: 01 - NORMAL METHOD WITH RETURN TYPE
+AST RESULT: ACCEPTED
+NODE CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+
+----------------------------------------
+TEST: 02 - CONSTRUCTOR WITHOUT RETURN TYPE
+AST RESULT: ACCEPTED
+NODE CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+
+----------------------------------------
+TEST: 03 - CONSTRUCTOR WITH RETURN TYPE
+AST RESULT: ACCEPTED
+NODE CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+
+----------------------------------------
+TEST: 04 - NORMAL METHOD WITHOUT RETURN TYPE
+AST RESULT: ACCEPTED
+NODE CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+
+
+========================================
+TYPE DECLARATION DEPENDENCIES
+========================================
+
+----------------------------------------
+TEST: 05 - CLASS WITHOUT SUPERCLASS
+AST RESULT: ACCEPTED
+NODE CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+
+----------------------------------------
+TEST: 06 - CLASS WITH SUPERCLASS
+AST RESULT: ACCEPTED
+NODE CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+
+----------------------------------------
+TEST: 07 - INTERFACE WITHOUT SUPERCLASS
+AST RESULT: ACCEPTED
+NODE CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+
+----------------------------------------
+TEST: 08 - INTERFACE WITH SUPERCLASS
+AST RESULT: ACCEPTED
+NODE CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+
+
+========================================
+MODIFIER POSITION TESTS
+========================================
+
+----------------------------------------
+TEST: 09 - PUBLIC FIELD
+SOURCE:
+class Sample {
+public int value;
+}
+PARSER ERRORS: 0
+PARSER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 10 - VOLATILE FIELD
+SOURCE:
+class Sample {
+volatile int value;
+}
+PARSER ERRORS: 0
+PARSER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 11 - VOLATILE METHOD
+SOURCE:
+class Sample {
+volatile void sample() {}
+}
+PARSER ERRORS: 0
+PARSER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 12 - ABSTRACT METHOD
+SOURCE:
+class Sample {
+abstract void sample();
+}
+PARSER ERRORS: 0
+PARSER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 13 - FINAL CLASS
+SOURCE:
+final class Sample {}
+PARSER ERRORS: 0
+PARSER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 14 - FINAL CONSTRUCTOR
+SOURCE:
+class Sample {
+final Sample() {}
+}
+PARSER ERRORS: 0
+PARSER RESULT: ACCEPTED
+
+
+========================================
+FINAL SUMMARY
+========================================
+TOTAL TESTS: 14
+AST ACCEPTED: 8
+AST REJECTED: 0
+PARSER TESTS: 6
+PARSER ERRORS: 0
+
+IMPORTANT:
+AST acceptance does not prove Java language validity.
+Parser errors do not necessarily prove semantic invalidity.
+This test does not perform binding or type analysis.
+========================================

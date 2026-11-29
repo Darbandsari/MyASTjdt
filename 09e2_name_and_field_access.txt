@@ -1,0 +1,1012 @@
+JDT NAME AND FIELD ACCESS TEST
+=============================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+PURPOSE
+-------
+1. Identify SimpleName nodes.
+2. Identify QualifiedName nodes.
+3. Identify FieldAccess nodes.
+4. Identify SuperFieldAccess nodes.
+5. Inspect structural properties.
+6. Inspect parent and property positions.
+7. Compare different field access expressions.
+
+IMPORTANT
+---------
+QualifiedName and FieldAccess are different AST nodes.
+Parser results do not establish semantic bindings.
+
+
+----------------------------------------
+TEST: 01 - SIMPLE NAME
+----------------------------------------
+SOURCE:
+class Sample {
+    int value;
+    void test() {
+        int local = value;
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+AST NODE DETAILS
+----------------
+
+NODE TYPE: SimpleName
+TEXT: Sample
+START POSITION: 6
+LENGTH: 6
+PARENT: TypeDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: Sample
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: Sample
+
+NODE TYPE: SimpleName
+TEXT: value
+START POSITION: 23
+LENGTH: 5
+PARENT: VariableDeclarationFragment
+PARENT PROPERTY: name
+IDENTIFIER: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: value
+
+NODE TYPE: SimpleName
+TEXT: test
+START POSITION: 39
+LENGTH: 4
+PARENT: MethodDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: test
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: test
+
+NODE TYPE: SimpleName
+TEXT: local
+START POSITION: 60
+LENGTH: 5
+PARENT: VariableDeclarationFragment
+PARENT PROPERTY: name
+IDENTIFIER: local
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: local
+
+NODE TYPE: SimpleName
+TEXT: value
+START POSITION: 68
+LENGTH: 5
+PARENT: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+IDENTIFIER: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: value
+
+----------------------------------------
+TEST: 02 - QUALIFIED NAME
+----------------------------------------
+SOURCE:
+class Sample {
+    int test() {
+        int result = object.value;
+        return result;
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+AST NODE DETAILS
+----------------
+
+NODE TYPE: SimpleName
+TEXT: Sample
+START POSITION: 6
+LENGTH: 6
+PARENT: TypeDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: Sample
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: Sample
+
+NODE TYPE: SimpleName
+TEXT: test
+START POSITION: 23
+LENGTH: 4
+PARENT: MethodDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: test
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: test
+
+NODE TYPE: SimpleName
+TEXT: result
+START POSITION: 44
+LENGTH: 6
+PARENT: VariableDeclarationFragment
+PARENT PROPERTY: name
+IDENTIFIER: result
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: result
+
+NODE TYPE: QualifiedName
+TEXT: object.value
+START POSITION: 53
+LENGTH: 12
+PARENT: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+QUALIFIER: SimpleName : object
+NAME: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: qualifier
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : object
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : value
+
+NODE TYPE: SimpleName
+TEXT: object
+START POSITION: 53
+LENGTH: 6
+PARENT: QualifiedName
+PARENT PROPERTY: qualifier
+IDENTIFIER: object
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: object
+
+NODE TYPE: SimpleName
+TEXT: value
+START POSITION: 60
+LENGTH: 5
+PARENT: QualifiedName
+PARENT PROPERTY: name
+IDENTIFIER: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: value
+
+NODE TYPE: SimpleName
+TEXT: result
+START POSITION: 82
+LENGTH: 6
+PARENT: ReturnStatement
+PARENT PROPERTY: expression
+IDENTIFIER: result
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: result
+
+----------------------------------------
+TEST: 03 - TYPE QUALIFIED NAME
+----------------------------------------
+SOURCE:
+class Sample {
+    int test() {
+        return Outer.value;
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+AST NODE DETAILS
+----------------
+
+NODE TYPE: SimpleName
+TEXT: Sample
+START POSITION: 6
+LENGTH: 6
+PARENT: TypeDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: Sample
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: Sample
+
+NODE TYPE: SimpleName
+TEXT: test
+START POSITION: 23
+LENGTH: 4
+PARENT: MethodDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: test
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: test
+
+NODE TYPE: QualifiedName
+TEXT: Outer.value
+START POSITION: 47
+LENGTH: 11
+PARENT: ReturnStatement
+PARENT PROPERTY: expression
+QUALIFIER: SimpleName : Outer
+NAME: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: qualifier
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : Outer
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : value
+
+NODE TYPE: SimpleName
+TEXT: Outer
+START POSITION: 47
+LENGTH: 5
+PARENT: QualifiedName
+PARENT PROPERTY: qualifier
+IDENTIFIER: Outer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: Outer
+
+NODE TYPE: SimpleName
+TEXT: value
+START POSITION: 53
+LENGTH: 5
+PARENT: QualifiedName
+PARENT PROPERTY: name
+IDENTIFIER: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: value
+
+----------------------------------------
+TEST: 04 - THIS FIELD ACCESS
+----------------------------------------
+SOURCE:
+class Sample {
+    int value;
+    int test() {
+        return this.value;
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+AST NODE DETAILS
+----------------
+
+NODE TYPE: SimpleName
+TEXT: Sample
+START POSITION: 6
+LENGTH: 6
+PARENT: TypeDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: Sample
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: Sample
+
+NODE TYPE: SimpleName
+TEXT: value
+START POSITION: 23
+LENGTH: 5
+PARENT: VariableDeclarationFragment
+PARENT PROPERTY: name
+IDENTIFIER: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: value
+
+NODE TYPE: SimpleName
+TEXT: test
+START POSITION: 38
+LENGTH: 4
+PARENT: MethodDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: test
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: test
+
+NODE TYPE: FieldAccess
+TEXT: this.value
+START POSITION: 62
+LENGTH: 10
+PARENT: ReturnStatement
+PARENT PROPERTY: expression
+EXPRESSION TYPE: ThisExpression
+EXPRESSION: this
+FIELD NAME: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: ThisExpression : this
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : value
+
+NODE TYPE: SimpleName
+TEXT: value
+START POSITION: 67
+LENGTH: 5
+PARENT: FieldAccess
+PARENT PROPERTY: name
+IDENTIFIER: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: value
+
+----------------------------------------
+TEST: 05 - METHOD RESULT FIELD ACCESS
+----------------------------------------
+SOURCE:
+class Sample {
+    int test() {
+        return getObject().value;
+    }
+    Sample getObject() {
+        return this;
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+AST NODE DETAILS
+----------------
+
+NODE TYPE: SimpleName
+TEXT: Sample
+START POSITION: 6
+LENGTH: 6
+PARENT: TypeDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: Sample
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: Sample
+
+NODE TYPE: SimpleName
+TEXT: test
+START POSITION: 23
+LENGTH: 4
+PARENT: MethodDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: test
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: test
+
+NODE TYPE: FieldAccess
+TEXT: getObject().value
+START POSITION: 47
+LENGTH: 17
+PARENT: ReturnStatement
+PARENT PROPERTY: expression
+EXPRESSION TYPE: MethodInvocation
+EXPRESSION: getObject()
+FIELD NAME: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: MethodInvocation : getObject()
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : value
+
+NODE TYPE: SimpleName
+TEXT: getObject
+START POSITION: 47
+LENGTH: 9
+PARENT: MethodInvocation
+PARENT PROPERTY: name
+IDENTIFIER: getObject
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: getObject
+
+NODE TYPE: SimpleName
+TEXT: value
+START POSITION: 59
+LENGTH: 5
+PARENT: FieldAccess
+PARENT PROPERTY: name
+IDENTIFIER: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: value
+
+NODE TYPE: SimpleName
+TEXT: Sample
+START POSITION: 76
+LENGTH: 6
+PARENT: SimpleType
+PARENT PROPERTY: name
+IDENTIFIER: Sample
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: Sample
+
+NODE TYPE: SimpleName
+TEXT: getObject
+START POSITION: 83
+LENGTH: 9
+PARENT: MethodDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: getObject
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: getObject
+
+----------------------------------------
+TEST: 06 - SUPER FIELD ACCESS
+----------------------------------------
+SOURCE:
+class Parent {
+    int value;
+}
+class Sample extends Parent {
+    int test() {
+        return super.value;
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+AST NODE DETAILS
+----------------
+
+NODE TYPE: SimpleName
+TEXT: Parent
+START POSITION: 6
+LENGTH: 6
+PARENT: TypeDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: Parent
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: Parent
+
+NODE TYPE: SimpleName
+TEXT: value
+START POSITION: 23
+LENGTH: 5
+PARENT: VariableDeclarationFragment
+PARENT PROPERTY: name
+IDENTIFIER: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: value
+
+NODE TYPE: SimpleName
+TEXT: Sample
+START POSITION: 38
+LENGTH: 6
+PARENT: TypeDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: Sample
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: Sample
+
+NODE TYPE: SimpleName
+TEXT: Parent
+START POSITION: 53
+LENGTH: 6
+PARENT: SimpleType
+PARENT PROPERTY: name
+IDENTIFIER: Parent
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: Parent
+
+NODE TYPE: SimpleName
+TEXT: test
+START POSITION: 70
+LENGTH: 4
+PARENT: MethodDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: test
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: test
+
+NODE TYPE: SuperFieldAccess
+TEXT: super.value
+START POSITION: 94
+LENGTH: 11
+PARENT: ReturnStatement
+PARENT PROPERTY: expression
+QUALIFIER: null
+FIELD NAME: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: qualifier
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: null
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : value
+
+NODE TYPE: SimpleName
+TEXT: value
+START POSITION: 100
+LENGTH: 5
+PARENT: SuperFieldAccess
+PARENT PROPERTY: name
+IDENTIFIER: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: value
+
+----------------------------------------
+TEST: 07 - QUALIFIED SUPER FIELD ACCESS
+----------------------------------------
+SOURCE:
+class Outer {
+    int value;
+    class Inner {
+        int test() {
+            return Outer.super.value;
+        }
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+AST NODE DETAILS
+----------------
+
+NODE TYPE: SimpleName
+TEXT: Outer
+START POSITION: 6
+LENGTH: 5
+PARENT: TypeDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: Outer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: Outer
+
+NODE TYPE: SimpleName
+TEXT: value
+START POSITION: 22
+LENGTH: 5
+PARENT: VariableDeclarationFragment
+PARENT PROPERTY: name
+IDENTIFIER: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: value
+
+NODE TYPE: SimpleName
+TEXT: Inner
+START POSITION: 39
+LENGTH: 5
+PARENT: TypeDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: Inner
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: Inner
+
+NODE TYPE: SimpleName
+TEXT: test
+START POSITION: 59
+LENGTH: 4
+PARENT: MethodDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: test
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: test
+
+NODE TYPE: SuperFieldAccess
+TEXT: Outer.super.value
+START POSITION: 87
+LENGTH: 17
+PARENT: ReturnStatement
+PARENT PROPERTY: expression
+QUALIFIER TYPE: SimpleName
+QUALIFIER: Outer
+FIELD NAME: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: qualifier
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : Outer
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : value
+
+NODE TYPE: SimpleName
+TEXT: Outer
+START POSITION: 87
+LENGTH: 5
+PARENT: SuperFieldAccess
+PARENT PROPERTY: qualifier
+IDENTIFIER: Outer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: Outer
+
+NODE TYPE: SimpleName
+TEXT: value
+START POSITION: 99
+LENGTH: 5
+PARENT: SuperFieldAccess
+PARENT PROPERTY: name
+IDENTIFIER: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: value
+
+----------------------------------------
+TEST: 08 - NESTED QUALIFIED NAME
+----------------------------------------
+SOURCE:
+class Sample {
+    int test() {
+        return object.inner.value;
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+AST NODE DETAILS
+----------------
+
+NODE TYPE: SimpleName
+TEXT: Sample
+START POSITION: 6
+LENGTH: 6
+PARENT: TypeDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: Sample
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: Sample
+
+NODE TYPE: SimpleName
+TEXT: test
+START POSITION: 23
+LENGTH: 4
+PARENT: MethodDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: test
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: test
+
+NODE TYPE: QualifiedName
+TEXT: object.inner.value
+START POSITION: 47
+LENGTH: 18
+PARENT: ReturnStatement
+PARENT PROPERTY: expression
+QUALIFIER: QualifiedName : object.inner
+NAME: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: qualifier
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: QualifiedName : object.inner
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : value
+
+NODE TYPE: QualifiedName
+TEXT: object.inner
+START POSITION: 47
+LENGTH: 12
+PARENT: QualifiedName
+PARENT PROPERTY: qualifier
+QUALIFIER: SimpleName : object
+NAME: inner
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: qualifier
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : object
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : inner
+
+NODE TYPE: SimpleName
+TEXT: object
+START POSITION: 47
+LENGTH: 6
+PARENT: QualifiedName
+PARENT PROPERTY: qualifier
+IDENTIFIER: object
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: object
+
+NODE TYPE: SimpleName
+TEXT: inner
+START POSITION: 54
+LENGTH: 5
+PARENT: QualifiedName
+PARENT PROPERTY: name
+IDENTIFIER: inner
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: inner
+
+NODE TYPE: SimpleName
+TEXT: value
+START POSITION: 60
+LENGTH: 5
+PARENT: QualifiedName
+PARENT PROPERTY: name
+IDENTIFIER: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: value
+
+----------------------------------------
+TEST: 09 - FIELD ACCESS WITH PARENTHESIZED EXPRESSION
+----------------------------------------
+SOURCE:
+class Sample {
+    int test() {
+        return (object).value;
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+AST NODE DETAILS
+----------------
+
+NODE TYPE: SimpleName
+TEXT: Sample
+START POSITION: 6
+LENGTH: 6
+PARENT: TypeDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: Sample
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: Sample
+
+NODE TYPE: SimpleName
+TEXT: test
+START POSITION: 23
+LENGTH: 4
+PARENT: MethodDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: test
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: test
+
+NODE TYPE: FieldAccess
+TEXT: (object).value
+START POSITION: 47
+LENGTH: 14
+PARENT: ReturnStatement
+PARENT PROPERTY: expression
+EXPRESSION TYPE: ParenthesizedExpression
+EXPRESSION: (object)
+FIELD NAME: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: ParenthesizedExpression : (object)
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : value
+
+NODE TYPE: SimpleName
+TEXT: object
+START POSITION: 48
+LENGTH: 6
+PARENT: ParenthesizedExpression
+PARENT PROPERTY: expression
+IDENTIFIER: object
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: object
+
+NODE TYPE: SimpleName
+TEXT: value
+START POSITION: 56
+LENGTH: 5
+PARENT: FieldAccess
+PARENT PROPERTY: name
+IDENTIFIER: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: value
+
+----------------------------------------
+TEST: 10 - FIELD ACCESS WITH OBJECT CREATION
+----------------------------------------
+SOURCE:
+class Sample {
+    int test() {
+        return new Sample().value;
+    }
+    int value;
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+AST NODE DETAILS
+----------------
+
+NODE TYPE: SimpleName
+TEXT: Sample
+START POSITION: 6
+LENGTH: 6
+PARENT: TypeDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: Sample
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: Sample
+
+NODE TYPE: SimpleName
+TEXT: test
+START POSITION: 23
+LENGTH: 4
+PARENT: MethodDeclaration
+PARENT PROPERTY: name
+IDENTIFIER: test
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: test
+
+NODE TYPE: FieldAccess
+TEXT: new Sample().value
+START POSITION: 47
+LENGTH: 18
+PARENT: ReturnStatement
+PARENT PROPERTY: expression
+EXPRESSION TYPE: ClassInstanceCreation
+EXPRESSION: new Sample()
+FIELD NAME: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: ClassInstanceCreation : new Sample()
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : value
+
+NODE TYPE: SimpleName
+TEXT: Sample
+START POSITION: 51
+LENGTH: 6
+PARENT: SimpleType
+PARENT PROPERTY: name
+IDENTIFIER: Sample
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: Sample
+
+NODE TYPE: SimpleName
+TEXT: value
+START POSITION: 60
+LENGTH: 5
+PARENT: FieldAccess
+PARENT PROPERTY: name
+IDENTIFIER: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: value
+
+NODE TYPE: SimpleName
+TEXT: value
+START POSITION: 81
+LENGTH: 5
+PARENT: VariableDeclarationFragment
+PARENT PROPERTY: name
+IDENTIFIER: value
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: identifier
+  PROPERTY CLASS: SimplePropertyDescriptor
+  VALUE: value
+
+
+NODE COUNT SUMMARY
+==================
+SimpleName: 51
+QualifiedName: 4
+FieldAccess: 4
+SuperFieldAccess: 2
+TOTAL NAME/FIELD NODES: 61
+
+
+FINAL SUMMARY
+=============
+TOTAL TESTS: 10
+PASSED: 10
+FAILED: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+END OF REPORT

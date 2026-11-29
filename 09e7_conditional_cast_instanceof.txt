@@ -1,0 +1,2064 @@
+========================================
+JDT CONDITIONAL CAST AND INSTANCEOF EXPRESSIONS TEST
+========================================
+JDT AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+PURPOSE:
+1. Inspect ConditionalExpression nodes.
+2. Inspect CastExpression nodes.
+3. Inspect InstanceofExpression nodes.
+4. Inspect nested expression structures.
+5. Inspect parent positions and source ranges.
+
+========================================
+----------------------------------------
+========================================
+TEST 1: CONDITIONAL - SIMPLE
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = true ? 10 : 20; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: ConditionalExpression
+TEXT: true ? 10 : 20
+SOURCE START: 37
+SOURCE LENGTH: 14
+FAMILY: CONDITIONAL
+CONDITION CLASS: BooleanLiteral
+CONDITION TEXT: true
+THEN CLASS: NumberLiteral
+THEN TEXT: 10
+ELSE CLASS: NumberLiteral
+ELSE TEXT: 20
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: BooleanLiteral [true]
+
+  PROPERTY ID: thenExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [10]
+
+  PROPERTY ID: elseExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [20]
+
+
+
+CONDITIONAL NODES IN TEST: 1
+CAST NODES IN TEST: 0
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 2: CONDITIONAL - SIMPLE NAME CONDITION
+----------------------------------------
+SOURCE:
+class Sample { void test() { boolean flag = true; int a = flag ? 1 : 2; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: ConditionalExpression
+TEXT: flag ? 1 : 2
+SOURCE START: 58
+SOURCE LENGTH: 12
+FAMILY: CONDITIONAL
+CONDITION CLASS: SimpleName
+CONDITION TEXT: flag
+THEN CLASS: NumberLiteral
+THEN TEXT: 1
+ELSE CLASS: NumberLiteral
+ELSE TEXT: 2
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [flag]
+
+  PROPERTY ID: thenExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [1]
+
+  PROPERTY ID: elseExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [2]
+
+
+
+CONDITIONAL NODES IN TEST: 1
+CAST NODES IN TEST: 0
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 3: CONDITIONAL - METHOD INVOCATION CONDITION
+----------------------------------------
+SOURCE:
+class Sample { boolean check() { return true; } void test() { int a = check() ? 1 : 2; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: ConditionalExpression
+TEXT: check() ? 1 : 2
+SOURCE START: 70
+SOURCE LENGTH: 15
+FAMILY: CONDITIONAL
+CONDITION CLASS: MethodInvocation
+CONDITION TEXT: check()
+THEN CLASS: NumberLiteral
+THEN TEXT: 1
+ELSE CLASS: NumberLiteral
+ELSE TEXT: 2
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: MethodInvocation [check()]
+
+  PROPERTY ID: thenExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [1]
+
+  PROPERTY ID: elseExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [2]
+
+
+
+CONDITIONAL NODES IN TEST: 1
+CAST NODES IN TEST: 0
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 4: CONDITIONAL - METHOD INVOCATION BRANCHES
+----------------------------------------
+SOURCE:
+class Sample { int first() { return 1; } int second() { return 2; } void test() { int a = true ? first() : second(); } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: ConditionalExpression
+TEXT: true ? first() : second()
+SOURCE START: 90
+SOURCE LENGTH: 25
+FAMILY: CONDITIONAL
+CONDITION CLASS: BooleanLiteral
+CONDITION TEXT: true
+THEN CLASS: MethodInvocation
+THEN TEXT: first()
+ELSE CLASS: MethodInvocation
+ELSE TEXT: second()
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: BooleanLiteral [true]
+
+  PROPERTY ID: thenExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: MethodInvocation [first()]
+
+  PROPERTY ID: elseExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: MethodInvocation [second()]
+
+
+
+CONDITIONAL NODES IN TEST: 1
+CAST NODES IN TEST: 0
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 5: CONDITIONAL - NESTED THEN BRANCH
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = true ? false ? 1 : 2 : 3; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: ConditionalExpression
+TEXT: true ? false ? 1 : 2 : 3
+SOURCE START: 37
+SOURCE LENGTH: 24
+FAMILY: CONDITIONAL
+CONDITION CLASS: BooleanLiteral
+CONDITION TEXT: true
+THEN CLASS: ConditionalExpression
+THEN TEXT: false ? 1 : 2
+ELSE CLASS: NumberLiteral
+ELSE TEXT: 3
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: BooleanLiteral [true]
+
+  PROPERTY ID: thenExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: ConditionalExpression [false ? 1 : 2]
+
+  PROPERTY ID: elseExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [3]
+
+
+----------------------------------------
+EXPRESSION NODE #2
+----------------------------------------
+NODE CLASS: ConditionalExpression
+TEXT: false ? 1 : 2
+SOURCE START: 44
+SOURCE LENGTH: 13
+FAMILY: CONDITIONAL
+CONDITION CLASS: BooleanLiteral
+CONDITION TEXT: false
+THEN CLASS: NumberLiteral
+THEN TEXT: 1
+ELSE CLASS: NumberLiteral
+ELSE TEXT: 2
+PARENT CLASS: ConditionalExpression
+PARENT PROPERTY: thenExpression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: BooleanLiteral [false]
+
+  PROPERTY ID: thenExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [1]
+
+  PROPERTY ID: elseExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [2]
+
+
+
+CONDITIONAL NODES IN TEST: 2
+CAST NODES IN TEST: 0
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 6: CONDITIONAL - NESTED ELSE BRANCH
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = true ? 1 : false ? 2 : 3; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: ConditionalExpression
+TEXT: true ? 1 : false ? 2 : 3
+SOURCE START: 37
+SOURCE LENGTH: 24
+FAMILY: CONDITIONAL
+CONDITION CLASS: BooleanLiteral
+CONDITION TEXT: true
+THEN CLASS: NumberLiteral
+THEN TEXT: 1
+ELSE CLASS: ConditionalExpression
+ELSE TEXT: false ? 2 : 3
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: BooleanLiteral [true]
+
+  PROPERTY ID: thenExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [1]
+
+  PROPERTY ID: elseExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: ConditionalExpression [false ? 2 : 3]
+
+
+----------------------------------------
+EXPRESSION NODE #2
+----------------------------------------
+NODE CLASS: ConditionalExpression
+TEXT: false ? 2 : 3
+SOURCE START: 48
+SOURCE LENGTH: 13
+FAMILY: CONDITIONAL
+CONDITION CLASS: BooleanLiteral
+CONDITION TEXT: false
+THEN CLASS: NumberLiteral
+THEN TEXT: 2
+ELSE CLASS: NumberLiteral
+ELSE TEXT: 3
+PARENT CLASS: ConditionalExpression
+PARENT PROPERTY: elseExpression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: BooleanLiteral [false]
+
+  PROPERTY ID: thenExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [2]
+
+  PROPERTY ID: elseExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [3]
+
+
+
+CONDITIONAL NODES IN TEST: 2
+CAST NODES IN TEST: 0
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 7: CONDITIONAL - NESTED IN CONDITION
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = (true ? false : true) ? 1 : 2; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: ConditionalExpression
+TEXT: (true ? false : true) ? 1 : 2
+SOURCE START: 37
+SOURCE LENGTH: 29
+FAMILY: CONDITIONAL
+CONDITION CLASS: ParenthesizedExpression
+CONDITION TEXT: (true ? false : true)
+THEN CLASS: NumberLiteral
+THEN TEXT: 1
+ELSE CLASS: NumberLiteral
+ELSE TEXT: 2
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: ParenthesizedExpression [(true ? false : true)]
+
+  PROPERTY ID: thenExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [1]
+
+  PROPERTY ID: elseExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [2]
+
+
+----------------------------------------
+EXPRESSION NODE #2
+----------------------------------------
+NODE CLASS: ConditionalExpression
+TEXT: true ? false : true
+SOURCE START: 38
+SOURCE LENGTH: 19
+FAMILY: CONDITIONAL
+CONDITION CLASS: BooleanLiteral
+CONDITION TEXT: true
+THEN CLASS: BooleanLiteral
+THEN TEXT: false
+ELSE CLASS: BooleanLiteral
+ELSE TEXT: true
+PARENT CLASS: ParenthesizedExpression
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: BooleanLiteral [true]
+
+  PROPERTY ID: thenExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: BooleanLiteral [false]
+
+  PROPERTY ID: elseExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: BooleanLiteral [true]
+
+
+
+CONDITIONAL NODES IN TEST: 2
+CAST NODES IN TEST: 0
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 8: CONDITIONAL - INFIX EXPRESSIONS
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = (1 < 2) ? (3 + 4) : (5 * 6); } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: ConditionalExpression
+TEXT: (1 < 2) ? (3 + 4) : (5 * 6)
+SOURCE START: 37
+SOURCE LENGTH: 27
+FAMILY: CONDITIONAL
+CONDITION CLASS: ParenthesizedExpression
+CONDITION TEXT: (1 < 2)
+THEN CLASS: ParenthesizedExpression
+THEN TEXT: (3 + 4)
+ELSE CLASS: ParenthesizedExpression
+ELSE TEXT: (5 * 6)
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: ParenthesizedExpression [(1 < 2)]
+
+  PROPERTY ID: thenExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: ParenthesizedExpression [(3 + 4)]
+
+  PROPERTY ID: elseExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: ParenthesizedExpression [(5 * 6)]
+
+
+
+CONDITIONAL NODES IN TEST: 1
+CAST NODES IN TEST: 0
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 9: CONDITIONAL - METHOD ARGUMENT
+----------------------------------------
+SOURCE:
+class Sample { void call(int x) {} void test() { call(true ? 10 : 20); } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: ConditionalExpression
+TEXT: true ? 10 : 20
+SOURCE START: 54
+SOURCE LENGTH: 14
+FAMILY: CONDITIONAL
+CONDITION CLASS: BooleanLiteral
+CONDITION TEXT: true
+THEN CLASS: NumberLiteral
+THEN TEXT: 10
+ELSE CLASS: NumberLiteral
+ELSE TEXT: 20
+PARENT CLASS: MethodInvocation
+PARENT PROPERTY: arguments
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: BooleanLiteral [true]
+
+  PROPERTY ID: thenExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [10]
+
+  PROPERTY ID: elseExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [20]
+
+
+
+CONDITIONAL NODES IN TEST: 1
+CAST NODES IN TEST: 0
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 10: CONDITIONAL - RETURN EXPRESSION
+----------------------------------------
+SOURCE:
+class Sample { int test(boolean flag) { return flag ? 10 : 20; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: ConditionalExpression
+TEXT: flag ? 10 : 20
+SOURCE START: 47
+SOURCE LENGTH: 14
+FAMILY: CONDITIONAL
+CONDITION CLASS: SimpleName
+CONDITION TEXT: flag
+THEN CLASS: NumberLiteral
+THEN TEXT: 10
+ELSE CLASS: NumberLiteral
+ELSE TEXT: 20
+PARENT CLASS: ReturnStatement
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [flag]
+
+  PROPERTY ID: thenExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [10]
+
+  PROPERTY ID: elseExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [20]
+
+
+
+CONDITIONAL NODES IN TEST: 1
+CAST NODES IN TEST: 0
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 11: CONDITIONAL - ASSIGNMENT RIGHT HAND SIDE
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a; a = true ? 10 : 20; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: ConditionalExpression
+TEXT: true ? 10 : 20
+SOURCE START: 40
+SOURCE LENGTH: 14
+FAMILY: CONDITIONAL
+CONDITION CLASS: BooleanLiteral
+CONDITION TEXT: true
+THEN CLASS: NumberLiteral
+THEN TEXT: 10
+ELSE CLASS: NumberLiteral
+ELSE TEXT: 20
+PARENT CLASS: Assignment
+PARENT PROPERTY: rightHandSide
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: BooleanLiteral [true]
+
+  PROPERTY ID: thenExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [10]
+
+  PROPERTY ID: elseExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [20]
+
+
+
+CONDITIONAL NODES IN TEST: 1
+CAST NODES IN TEST: 0
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 12: CAST - PRIMITIVE TYPE
+----------------------------------------
+SOURCE:
+class Sample { void test() { double a = 10.5; int b = (int) a; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: CastExpression
+TEXT: (int)a
+SOURCE START: 54
+SOURCE LENGTH: 7
+FAMILY: CAST
+TYPE CLASS: PrimitiveType
+TYPE TEXT: int
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: a
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: PrimitiveType [int]
+
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+
+
+CONDITIONAL NODES IN TEST: 0
+CAST NODES IN TEST: 1
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 13: CAST - REFERENCE TYPE
+----------------------------------------
+SOURCE:
+class Sample { void test() { Object a = "text"; String b = (String) a; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: CastExpression
+TEXT: (String)a
+SOURCE START: 59
+SOURCE LENGTH: 10
+FAMILY: CAST
+TYPE CLASS: SimpleType
+TYPE TEXT: String
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: a
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: SimpleType [String]
+
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+
+
+CONDITIONAL NODES IN TEST: 0
+CAST NODES IN TEST: 1
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 14: CAST - QUALIFIED TYPE
+----------------------------------------
+SOURCE:
+class Sample { void test() { Object a = new java.util.ArrayList(); java.util.ArrayList b = (java.util.ArrayList) a; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: CastExpression
+TEXT: (java.util.ArrayList)a
+SOURCE START: 91
+SOURCE LENGTH: 23
+FAMILY: CAST
+TYPE CLASS: SimpleType
+TYPE TEXT: java.util.ArrayList
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: a
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: SimpleType [java.util.ArrayList]
+
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+
+
+CONDITIONAL NODES IN TEST: 0
+CAST NODES IN TEST: 1
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 15: CAST - PARAMETERIZED TYPE
+----------------------------------------
+SOURCE:
+class Sample { void test() { Object a = null; java.util.List<String> b = (java.util.List<String>) a; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: CastExpression
+TEXT: (java.util.List<String>)a
+SOURCE START: 73
+SOURCE LENGTH: 26
+FAMILY: CAST
+TYPE CLASS: ParameterizedType
+TYPE TEXT: java.util.List<String>
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: a
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: ParameterizedType [java.util.List<String>]
+
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+
+
+CONDITIONAL NODES IN TEST: 0
+CAST NODES IN TEST: 1
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 16: CAST - ARRAY TYPE
+----------------------------------------
+SOURCE:
+class Sample { void test() { Object a = null; int[] b = (int[]) a; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: CastExpression
+TEXT: (int[])a
+SOURCE START: 56
+SOURCE LENGTH: 9
+FAMILY: CAST
+TYPE CLASS: ArrayType
+TYPE TEXT: int[]
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: a
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: ArrayType [int[]]
+
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+
+
+CONDITIONAL NODES IN TEST: 0
+CAST NODES IN TEST: 1
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 17: CAST - MULTIDIMENSIONAL ARRAY
+----------------------------------------
+SOURCE:
+class Sample { void test() { Object a = null; int[][] b = (int[][]) a; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: CastExpression
+TEXT: (int[][])a
+SOURCE START: 58
+SOURCE LENGTH: 11
+FAMILY: CAST
+TYPE CLASS: ArrayType
+TYPE TEXT: int[][]
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: a
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: ArrayType [int[][]]
+
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+
+
+CONDITIONAL NODES IN TEST: 0
+CAST NODES IN TEST: 1
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 18: CAST - EXPRESSION WITH INFIX
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = (int) (10.5 + 2.5); } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: CastExpression
+TEXT: (int)(10.5 + 2.5)
+SOURCE START: 37
+SOURCE LENGTH: 18
+FAMILY: CAST
+TYPE CLASS: PrimitiveType
+TYPE TEXT: int
+EXPRESSION CLASS: ParenthesizedExpression
+EXPRESSION TEXT: (10.5 + 2.5)
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: PrimitiveType [int]
+
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: ParenthesizedExpression [(10.5 + 2.5)]
+
+
+
+CONDITIONAL NODES IN TEST: 0
+CAST NODES IN TEST: 1
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 19: CAST - NESTED CASTS
+----------------------------------------
+SOURCE:
+class Sample { void test() { double a = 10.5; long b = (long) (int) a; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: CastExpression
+TEXT: (long)(int)a
+SOURCE START: 55
+SOURCE LENGTH: 14
+FAMILY: CAST
+TYPE CLASS: PrimitiveType
+TYPE TEXT: long
+EXPRESSION CLASS: CastExpression
+EXPRESSION TEXT: (int)a
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: PrimitiveType [long]
+
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: CastExpression [(int)a]
+
+
+----------------------------------------
+EXPRESSION NODE #2
+----------------------------------------
+NODE CLASS: CastExpression
+TEXT: (int)a
+SOURCE START: 62
+SOURCE LENGTH: 7
+FAMILY: CAST
+TYPE CLASS: PrimitiveType
+TYPE TEXT: int
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: a
+PARENT CLASS: CastExpression
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: PrimitiveType [int]
+
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+
+
+CONDITIONAL NODES IN TEST: 0
+CAST NODES IN TEST: 2
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 20: CAST - METHOD ARGUMENT
+----------------------------------------
+SOURCE:
+class Sample { void call(int x) {} void test() { double a = 10.5; call((int) a); } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: CastExpression
+TEXT: (int)a
+SOURCE START: 71
+SOURCE LENGTH: 7
+FAMILY: CAST
+TYPE CLASS: PrimitiveType
+TYPE TEXT: int
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: a
+PARENT CLASS: MethodInvocation
+PARENT PROPERTY: arguments
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: PrimitiveType [int]
+
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+
+
+CONDITIONAL NODES IN TEST: 0
+CAST NODES IN TEST: 1
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 21: CAST - RETURN EXPRESSION
+----------------------------------------
+SOURCE:
+class Sample { int test(double a) { return (int) a; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: CastExpression
+TEXT: (int)a
+SOURCE START: 43
+SOURCE LENGTH: 7
+FAMILY: CAST
+TYPE CLASS: PrimitiveType
+TYPE TEXT: int
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: a
+PARENT CLASS: ReturnStatement
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: PrimitiveType [int]
+
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+
+
+CONDITIONAL NODES IN TEST: 0
+CAST NODES IN TEST: 1
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 22: CAST - METHOD INVOCATION RECEIVER
+----------------------------------------
+SOURCE:
+class Sample { void test(Object a) { ((String) a).length(); } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: CastExpression
+TEXT: (String)a
+SOURCE START: 38
+SOURCE LENGTH: 10
+FAMILY: CAST
+TYPE CLASS: SimpleType
+TYPE TEXT: String
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: a
+PARENT CLASS: ParenthesizedExpression
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: SimpleType [String]
+
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+
+
+CONDITIONAL NODES IN TEST: 0
+CAST NODES IN TEST: 1
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 23: INSTANCEOF - SIMPLE TYPE
+----------------------------------------
+SOURCE:
+class Sample { void test(Object a) { boolean b = a instanceof String; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: InstanceofExpression
+TEXT: a instanceof String
+SOURCE START: 49
+SOURCE LENGTH: 19
+FAMILY: INSTANCEOF
+LEFT OPERAND CLASS: SimpleName
+LEFT OPERAND TEXT: a
+RIGHT OPERAND CLASS: SimpleType
+RIGHT OPERAND TEXT: String
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: leftOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+  PROPERTY ID: rightOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: SimpleType [String]
+
+
+
+CONDITIONAL NODES IN TEST: 0
+CAST NODES IN TEST: 0
+INSTANCEOF NODES IN TEST: 1
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 24: INSTANCEOF - QUALIFIED TYPE
+----------------------------------------
+SOURCE:
+class Sample { void test(Object a) { boolean b = a instanceof java.util.List; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: InstanceofExpression
+TEXT: a instanceof java.util.List
+SOURCE START: 49
+SOURCE LENGTH: 27
+FAMILY: INSTANCEOF
+LEFT OPERAND CLASS: SimpleName
+LEFT OPERAND TEXT: a
+RIGHT OPERAND CLASS: SimpleType
+RIGHT OPERAND TEXT: java.util.List
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: leftOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+  PROPERTY ID: rightOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: SimpleType [java.util.List]
+
+
+
+CONDITIONAL NODES IN TEST: 0
+CAST NODES IN TEST: 0
+INSTANCEOF NODES IN TEST: 1
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 25: INSTANCEOF - ARRAY TYPE
+----------------------------------------
+SOURCE:
+class Sample { void test(Object a) { boolean b = a instanceof int[]; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: InstanceofExpression
+TEXT: a instanceof int[]
+SOURCE START: 49
+SOURCE LENGTH: 18
+FAMILY: INSTANCEOF
+LEFT OPERAND CLASS: SimpleName
+LEFT OPERAND TEXT: a
+RIGHT OPERAND CLASS: ArrayType
+RIGHT OPERAND TEXT: int[]
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: leftOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+  PROPERTY ID: rightOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: ArrayType [int[]]
+
+
+
+CONDITIONAL NODES IN TEST: 0
+CAST NODES IN TEST: 0
+INSTANCEOF NODES IN TEST: 1
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 26: INSTANCEOF - MULTIDIMENSIONAL ARRAY
+----------------------------------------
+SOURCE:
+class Sample { void test(Object a) { boolean b = a instanceof String[][]; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: InstanceofExpression
+TEXT: a instanceof String[][]
+SOURCE START: 49
+SOURCE LENGTH: 23
+FAMILY: INSTANCEOF
+LEFT OPERAND CLASS: SimpleName
+LEFT OPERAND TEXT: a
+RIGHT OPERAND CLASS: ArrayType
+RIGHT OPERAND TEXT: String[][]
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: leftOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+  PROPERTY ID: rightOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: ArrayType [String[][]]
+
+
+
+CONDITIONAL NODES IN TEST: 0
+CAST NODES IN TEST: 0
+INSTANCEOF NODES IN TEST: 1
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 27: INSTANCEOF - FIELD ACCESS LEFT OPERAND
+----------------------------------------
+SOURCE:
+class Sample { Object value; void test() { boolean b = this.value instanceof String; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: InstanceofExpression
+TEXT: this.value instanceof String
+SOURCE START: 55
+SOURCE LENGTH: 28
+FAMILY: INSTANCEOF
+LEFT OPERAND CLASS: FieldAccess
+LEFT OPERAND TEXT: this.value
+RIGHT OPERAND CLASS: SimpleType
+RIGHT OPERAND TEXT: String
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: leftOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: FieldAccess [this.value]
+
+  PROPERTY ID: rightOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: SimpleType [String]
+
+
+
+CONDITIONAL NODES IN TEST: 0
+CAST NODES IN TEST: 0
+INSTANCEOF NODES IN TEST: 1
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 28: INSTANCEOF - METHOD INVOCATION LEFT OPERAND
+----------------------------------------
+SOURCE:
+class Sample { Object get() { return null; } void test() { boolean b = get() instanceof String; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: InstanceofExpression
+TEXT: get() instanceof String
+SOURCE START: 71
+SOURCE LENGTH: 23
+FAMILY: INSTANCEOF
+LEFT OPERAND CLASS: MethodInvocation
+LEFT OPERAND TEXT: get()
+RIGHT OPERAND CLASS: SimpleType
+RIGHT OPERAND TEXT: String
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: leftOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: MethodInvocation [get()]
+
+  PROPERTY ID: rightOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: SimpleType [String]
+
+
+
+CONDITIONAL NODES IN TEST: 0
+CAST NODES IN TEST: 0
+INSTANCEOF NODES IN TEST: 1
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 29: INSTANCEOF - IF CONDITION
+----------------------------------------
+SOURCE:
+class Sample { void test(Object a) { if (a instanceof String) {} } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: InstanceofExpression
+TEXT: a instanceof String
+SOURCE START: 41
+SOURCE LENGTH: 19
+FAMILY: INSTANCEOF
+LEFT OPERAND CLASS: SimpleName
+LEFT OPERAND TEXT: a
+RIGHT OPERAND CLASS: SimpleType
+RIGHT OPERAND TEXT: String
+PARENT CLASS: IfStatement
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: leftOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+  PROPERTY ID: rightOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: SimpleType [String]
+
+
+
+CONDITIONAL NODES IN TEST: 0
+CAST NODES IN TEST: 0
+INSTANCEOF NODES IN TEST: 1
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 30: INSTANCEOF - LOGICAL EXPRESSION
+----------------------------------------
+SOURCE:
+class Sample { void test(Object a) { boolean b = a instanceof String && a != null; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: InstanceofExpression
+TEXT: a instanceof String
+SOURCE START: 49
+SOURCE LENGTH: 19
+FAMILY: INSTANCEOF
+LEFT OPERAND CLASS: SimpleName
+LEFT OPERAND TEXT: a
+RIGHT OPERAND CLASS: SimpleType
+RIGHT OPERAND TEXT: String
+PARENT CLASS: InfixExpression
+PARENT PROPERTY: leftOperand
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: leftOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+  PROPERTY ID: rightOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: SimpleType [String]
+
+
+
+CONDITIONAL NODES IN TEST: 0
+CAST NODES IN TEST: 0
+INSTANCEOF NODES IN TEST: 1
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 31: INSTANCEOF - NEGATED EXPRESSION
+----------------------------------------
+SOURCE:
+class Sample { void test(Object a) { boolean b = !(a instanceof String); } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: InstanceofExpression
+TEXT: a instanceof String
+SOURCE START: 51
+SOURCE LENGTH: 19
+FAMILY: INSTANCEOF
+LEFT OPERAND CLASS: SimpleName
+LEFT OPERAND TEXT: a
+RIGHT OPERAND CLASS: SimpleType
+RIGHT OPERAND TEXT: String
+PARENT CLASS: ParenthesizedExpression
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: leftOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+  PROPERTY ID: rightOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: SimpleType [String]
+
+
+
+CONDITIONAL NODES IN TEST: 0
+CAST NODES IN TEST: 0
+INSTANCEOF NODES IN TEST: 1
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 32: CAST AND INSTANCEOF COMBINATION
+----------------------------------------
+SOURCE:
+class Sample { void test(Object a) { boolean b = a instanceof String; String s = (String) a; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: InstanceofExpression
+TEXT: a instanceof String
+SOURCE START: 49
+SOURCE LENGTH: 19
+FAMILY: INSTANCEOF
+LEFT OPERAND CLASS: SimpleName
+LEFT OPERAND TEXT: a
+RIGHT OPERAND CLASS: SimpleType
+RIGHT OPERAND TEXT: String
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: leftOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+  PROPERTY ID: rightOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: SimpleType [String]
+
+
+----------------------------------------
+EXPRESSION NODE #2
+----------------------------------------
+NODE CLASS: CastExpression
+TEXT: (String)a
+SOURCE START: 81
+SOURCE LENGTH: 10
+FAMILY: CAST
+TYPE CLASS: SimpleType
+TYPE TEXT: String
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: a
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: SimpleType [String]
+
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+
+
+CONDITIONAL NODES IN TEST: 0
+CAST NODES IN TEST: 1
+INSTANCEOF NODES IN TEST: 1
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 33: INSTANCEOF INSIDE CONDITIONAL
+----------------------------------------
+SOURCE:
+class Sample { void test(Object a) { int b = a instanceof String ? 1 : 0; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: ConditionalExpression
+TEXT: a instanceof String ? 1 : 0
+SOURCE START: 45
+SOURCE LENGTH: 27
+FAMILY: CONDITIONAL
+CONDITION CLASS: InstanceofExpression
+CONDITION TEXT: a instanceof String
+THEN CLASS: NumberLiteral
+THEN TEXT: 1
+ELSE CLASS: NumberLiteral
+ELSE TEXT: 0
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: InstanceofExpression [a instanceof String]
+
+  PROPERTY ID: thenExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [1]
+
+  PROPERTY ID: elseExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [0]
+
+
+----------------------------------------
+EXPRESSION NODE #2
+----------------------------------------
+NODE CLASS: InstanceofExpression
+TEXT: a instanceof String
+SOURCE START: 45
+SOURCE LENGTH: 19
+FAMILY: INSTANCEOF
+LEFT OPERAND CLASS: SimpleName
+LEFT OPERAND TEXT: a
+RIGHT OPERAND CLASS: SimpleType
+RIGHT OPERAND TEXT: String
+PARENT CLASS: ConditionalExpression
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: leftOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+  PROPERTY ID: rightOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: SimpleType [String]
+
+
+
+CONDITIONAL NODES IN TEST: 1
+CAST NODES IN TEST: 0
+INSTANCEOF NODES IN TEST: 1
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 34: CAST INSIDE CONDITIONAL BRANCHES
+----------------------------------------
+SOURCE:
+class Sample { void test(Object a, Object b) { Object c = true ? (String) a : (String) b; } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: ConditionalExpression
+TEXT: true ? (String)a : (String)b
+SOURCE START: 58
+SOURCE LENGTH: 30
+FAMILY: CONDITIONAL
+CONDITION CLASS: BooleanLiteral
+CONDITION TEXT: true
+THEN CLASS: CastExpression
+THEN TEXT: (String)a
+ELSE CLASS: CastExpression
+ELSE TEXT: (String)b
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: BooleanLiteral [true]
+
+  PROPERTY ID: thenExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: CastExpression [(String)a]
+
+  PROPERTY ID: elseExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: CastExpression [(String)b]
+
+
+----------------------------------------
+EXPRESSION NODE #2
+----------------------------------------
+NODE CLASS: CastExpression
+TEXT: (String)a
+SOURCE START: 65
+SOURCE LENGTH: 10
+FAMILY: CAST
+TYPE CLASS: SimpleType
+TYPE TEXT: String
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: a
+PARENT CLASS: ConditionalExpression
+PARENT PROPERTY: thenExpression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: SimpleType [String]
+
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+
+----------------------------------------
+EXPRESSION NODE #3
+----------------------------------------
+NODE CLASS: CastExpression
+TEXT: (String)b
+SOURCE START: 78
+SOURCE LENGTH: 10
+FAMILY: CAST
+TYPE CLASS: SimpleType
+TYPE TEXT: String
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: b
+PARENT CLASS: ConditionalExpression
+PARENT PROPERTY: elseExpression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: SimpleType [String]
+
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [b]
+
+
+
+CONDITIONAL NODES IN TEST: 1
+CAST NODES IN TEST: 2
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 35: CONDITIONAL INSIDE CAST
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = (int) (true ? 10.5 : 20.5); } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: CastExpression
+TEXT: (int)(true ? 10.5 : 20.5)
+SOURCE START: 37
+SOURCE LENGTH: 26
+FAMILY: CAST
+TYPE CLASS: PrimitiveType
+TYPE TEXT: int
+EXPRESSION CLASS: ParenthesizedExpression
+EXPRESSION TEXT: (true ? 10.5 : 20.5)
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: PrimitiveType [int]
+
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: ParenthesizedExpression [(true ? 10.5 : 20.5)]
+
+
+----------------------------------------
+EXPRESSION NODE #2
+----------------------------------------
+NODE CLASS: ConditionalExpression
+TEXT: true ? 10.5 : 20.5
+SOURCE START: 44
+SOURCE LENGTH: 18
+FAMILY: CONDITIONAL
+CONDITION CLASS: BooleanLiteral
+CONDITION TEXT: true
+THEN CLASS: NumberLiteral
+THEN TEXT: 10.5
+ELSE CLASS: NumberLiteral
+ELSE TEXT: 20.5
+PARENT CLASS: ParenthesizedExpression
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: BooleanLiteral [true]
+
+  PROPERTY ID: thenExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [10.5]
+
+  PROPERTY ID: elseExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [20.5]
+
+
+
+CONDITIONAL NODES IN TEST: 1
+CAST NODES IN TEST: 1
+INSTANCEOF NODES IN TEST: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+----------------------------------------
+========================================
+TEST 36: NESTED CONDITIONAL CAST AND INSTANCEOF
+----------------------------------------
+SOURCE:
+class Sample { void test(Object a) { int b = (int) (a instanceof String ? 1.5 : 2.5); } }
+
+----------------------------------------
+EXPRESSION NODE #1
+----------------------------------------
+NODE CLASS: CastExpression
+TEXT: (int)(a instanceof String ? 1.5 : 2.5)
+SOURCE START: 45
+SOURCE LENGTH: 39
+FAMILY: CAST
+TYPE CLASS: PrimitiveType
+TYPE TEXT: int
+EXPRESSION CLASS: ParenthesizedExpression
+EXPRESSION TEXT: (a instanceof String ? 1.5 : 2.5)
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: PrimitiveType [int]
+
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: ParenthesizedExpression [(a instanceof String ? 1.5 : 2.5)]
+
+
+----------------------------------------
+EXPRESSION NODE #2
+----------------------------------------
+NODE CLASS: ConditionalExpression
+TEXT: a instanceof String ? 1.5 : 2.5
+SOURCE START: 52
+SOURCE LENGTH: 31
+FAMILY: CONDITIONAL
+CONDITION CLASS: InstanceofExpression
+CONDITION TEXT: a instanceof String
+THEN CLASS: NumberLiteral
+THEN TEXT: 1.5
+ELSE CLASS: NumberLiteral
+ELSE TEXT: 2.5
+PARENT CLASS: ParenthesizedExpression
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: InstanceofExpression [a instanceof String]
+
+  PROPERTY ID: thenExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [1.5]
+
+  PROPERTY ID: elseExpression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: NumberLiteral [2.5]
+
+
+----------------------------------------
+EXPRESSION NODE #3
+----------------------------------------
+NODE CLASS: InstanceofExpression
+TEXT: a instanceof String
+SOURCE START: 52
+SOURCE LENGTH: 19
+FAMILY: INSTANCEOF
+LEFT OPERAND CLASS: SimpleName
+LEFT OPERAND TEXT: a
+RIGHT OPERAND CLASS: SimpleType
+RIGHT OPERAND TEXT: String
+PARENT CLASS: ConditionalExpression
+PARENT PROPERTY: expression
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: leftOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Expression
+  MANDATORY: true
+  CURRENT CHILD: SimpleName [a]
+
+  PROPERTY ID: rightOperand
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD TYPE: Type
+  MANDATORY: true
+  CURRENT CHILD: SimpleType [String]
+
+
+
+CONDITIONAL NODES IN TEST: 1
+CAST NODES IN TEST: 1
+INSTANCEOF NODES IN TEST: 1
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+FINAL SUMMARY
+========================================
+TOTAL TESTS: 36
+PASSED: 36
+FAILED: 0
+
+TOTAL CONDITIONAL EXPRESSION NODES: 18
+TOTAL CAST EXPRESSION NODES: 17
+TOTAL INSTANCEOF EXPRESSION NODES: 12
+TOTAL EXPRESSION NODES: 47
+
+TOTAL PARSER ERRORS: 0
+TOTAL PARSER WARNINGS: 0
+
+FINAL RESULT: PASS

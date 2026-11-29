@@ -1,0 +1,449 @@
+JDT STATEMENT STRUCTURAL PROPERTY CATALOG
+========================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+
+========================================
+STATEMENT NODE #1
+========================================
+CLASS: AssertStatement
+PROPERTY COUNT: 2
+----------------------------------------
+PROPERTY #1
+PROPERTY ID: expression
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: true
+CYCLE RISK: true
+----------------------------------------
+PROPERTY #2
+PROPERTY ID: message
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: false
+CYCLE RISK: true
+
+========================================
+STATEMENT NODE #2
+========================================
+CLASS: Block
+PROPERTY COUNT: 1
+----------------------------------------
+PROPERTY #1
+PROPERTY ID: statements
+DESCRIPTOR CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: Statement
+CYCLE RISK: true
+CARDINALITY: NOT PROVIDED BY DESCRIPTOR
+
+========================================
+STATEMENT NODE #3
+========================================
+CLASS: BreakStatement
+PROPERTY COUNT: 1
+----------------------------------------
+PROPERTY #1
+PROPERTY ID: label
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: SimpleName
+MANDATORY: false
+CYCLE RISK: false
+
+========================================
+STATEMENT NODE #4
+========================================
+CLASS: ConstructorInvocation
+PROPERTY COUNT: 2
+----------------------------------------
+PROPERTY #1
+PROPERTY ID: typeArguments
+DESCRIPTOR CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: Type
+CYCLE RISK: false
+CARDINALITY: NOT PROVIDED BY DESCRIPTOR
+----------------------------------------
+PROPERTY #2
+PROPERTY ID: arguments
+DESCRIPTOR CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: Expression
+CYCLE RISK: true
+CARDINALITY: NOT PROVIDED BY DESCRIPTOR
+
+========================================
+STATEMENT NODE #5
+========================================
+CLASS: ContinueStatement
+PROPERTY COUNT: 1
+----------------------------------------
+PROPERTY #1
+PROPERTY ID: label
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: SimpleName
+MANDATORY: false
+CYCLE RISK: false
+
+========================================
+STATEMENT NODE #6
+========================================
+CLASS: DoStatement
+PROPERTY COUNT: 2
+----------------------------------------
+PROPERTY #1
+PROPERTY ID: body
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Statement
+MANDATORY: true
+CYCLE RISK: true
+----------------------------------------
+PROPERTY #2
+PROPERTY ID: expression
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: true
+CYCLE RISK: true
+
+========================================
+STATEMENT NODE #7
+========================================
+CLASS: EmptyStatement
+PROPERTY COUNT: 0
+
+========================================
+STATEMENT NODE #8
+========================================
+CLASS: EnhancedForStatement
+PROPERTY COUNT: 3
+----------------------------------------
+PROPERTY #1
+PROPERTY ID: parameter
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: SingleVariableDeclaration
+MANDATORY: true
+CYCLE RISK: true
+----------------------------------------
+PROPERTY #2
+PROPERTY ID: expression
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: true
+CYCLE RISK: true
+----------------------------------------
+PROPERTY #3
+PROPERTY ID: body
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Statement
+MANDATORY: true
+CYCLE RISK: true
+
+========================================
+STATEMENT NODE #9
+========================================
+CLASS: ExpressionStatement
+PROPERTY COUNT: 1
+----------------------------------------
+PROPERTY #1
+PROPERTY ID: expression
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: true
+CYCLE RISK: true
+
+========================================
+STATEMENT NODE #10
+========================================
+CLASS: ForStatement
+PROPERTY COUNT: 4
+----------------------------------------
+PROPERTY #1
+PROPERTY ID: initializers
+DESCRIPTOR CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: Expression
+CYCLE RISK: true
+CARDINALITY: NOT PROVIDED BY DESCRIPTOR
+----------------------------------------
+PROPERTY #2
+PROPERTY ID: expression
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: false
+CYCLE RISK: true
+----------------------------------------
+PROPERTY #3
+PROPERTY ID: updaters
+DESCRIPTOR CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: Expression
+CYCLE RISK: true
+CARDINALITY: NOT PROVIDED BY DESCRIPTOR
+----------------------------------------
+PROPERTY #4
+PROPERTY ID: body
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Statement
+MANDATORY: true
+CYCLE RISK: true
+
+========================================
+STATEMENT NODE #11
+========================================
+CLASS: IfStatement
+PROPERTY COUNT: 3
+----------------------------------------
+PROPERTY #1
+PROPERTY ID: expression
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: true
+CYCLE RISK: true
+----------------------------------------
+PROPERTY #2
+PROPERTY ID: thenStatement
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Statement
+MANDATORY: true
+CYCLE RISK: true
+----------------------------------------
+PROPERTY #3
+PROPERTY ID: elseStatement
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Statement
+MANDATORY: false
+CYCLE RISK: true
+
+========================================
+STATEMENT NODE #12
+========================================
+CLASS: LabeledStatement
+PROPERTY COUNT: 2
+----------------------------------------
+PROPERTY #1
+PROPERTY ID: label
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: SimpleName
+MANDATORY: true
+CYCLE RISK: false
+----------------------------------------
+PROPERTY #2
+PROPERTY ID: body
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Statement
+MANDATORY: true
+CYCLE RISK: true
+
+========================================
+STATEMENT NODE #13
+========================================
+CLASS: ReturnStatement
+PROPERTY COUNT: 1
+----------------------------------------
+PROPERTY #1
+PROPERTY ID: expression
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: false
+CYCLE RISK: true
+
+========================================
+STATEMENT NODE #14
+========================================
+CLASS: SuperConstructorInvocation
+PROPERTY COUNT: 3
+----------------------------------------
+PROPERTY #1
+PROPERTY ID: expression
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: false
+CYCLE RISK: true
+----------------------------------------
+PROPERTY #2
+PROPERTY ID: typeArguments
+DESCRIPTOR CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: Type
+CYCLE RISK: false
+CARDINALITY: NOT PROVIDED BY DESCRIPTOR
+----------------------------------------
+PROPERTY #3
+PROPERTY ID: arguments
+DESCRIPTOR CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: Expression
+CYCLE RISK: true
+CARDINALITY: NOT PROVIDED BY DESCRIPTOR
+
+========================================
+STATEMENT NODE #15
+========================================
+CLASS: SwitchCase
+PROPERTY COUNT: 1
+----------------------------------------
+PROPERTY #1
+PROPERTY ID: expression
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: false
+CYCLE RISK: true
+
+========================================
+STATEMENT NODE #16
+========================================
+CLASS: SwitchStatement
+PROPERTY COUNT: 2
+----------------------------------------
+PROPERTY #1
+PROPERTY ID: expression
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: true
+CYCLE RISK: true
+----------------------------------------
+PROPERTY #2
+PROPERTY ID: statements
+DESCRIPTOR CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: Statement
+CYCLE RISK: true
+CARDINALITY: NOT PROVIDED BY DESCRIPTOR
+
+========================================
+STATEMENT NODE #17
+========================================
+CLASS: SynchronizedStatement
+PROPERTY COUNT: 2
+----------------------------------------
+PROPERTY #1
+PROPERTY ID: expression
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: true
+CYCLE RISK: true
+----------------------------------------
+PROPERTY #2
+PROPERTY ID: body
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Block
+MANDATORY: true
+CYCLE RISK: true
+
+========================================
+STATEMENT NODE #18
+========================================
+CLASS: ThrowStatement
+PROPERTY COUNT: 1
+----------------------------------------
+PROPERTY #1
+PROPERTY ID: expression
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: true
+CYCLE RISK: true
+
+========================================
+STATEMENT NODE #19
+========================================
+CLASS: TryStatement
+PROPERTY COUNT: 4
+----------------------------------------
+PROPERTY #1
+PROPERTY ID: resources
+DESCRIPTOR CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: VariableDeclarationExpression
+CYCLE RISK: true
+CARDINALITY: NOT PROVIDED BY DESCRIPTOR
+----------------------------------------
+PROPERTY #2
+PROPERTY ID: body
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Block
+MANDATORY: true
+CYCLE RISK: true
+----------------------------------------
+PROPERTY #3
+PROPERTY ID: catchClauses
+DESCRIPTOR CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: CatchClause
+CYCLE RISK: true
+CARDINALITY: NOT PROVIDED BY DESCRIPTOR
+----------------------------------------
+PROPERTY #4
+PROPERTY ID: finally
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Block
+MANDATORY: false
+CYCLE RISK: true
+
+========================================
+STATEMENT NODE #20
+========================================
+CLASS: TypeDeclarationStatement
+PROPERTY COUNT: 1
+----------------------------------------
+PROPERTY #1
+PROPERTY ID: declaration
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: AbstractTypeDeclaration
+MANDATORY: true
+CYCLE RISK: true
+
+========================================
+STATEMENT NODE #21
+========================================
+CLASS: VariableDeclarationStatement
+PROPERTY COUNT: 3
+----------------------------------------
+PROPERTY #1
+PROPERTY ID: modifiers
+DESCRIPTOR CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: IExtendedModifier
+CYCLE RISK: true
+CARDINALITY: NOT PROVIDED BY DESCRIPTOR
+----------------------------------------
+PROPERTY #2
+PROPERTY ID: type
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Type
+MANDATORY: true
+CYCLE RISK: false
+----------------------------------------
+PROPERTY #3
+PROPERTY ID: fragments
+DESCRIPTOR CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: VariableDeclarationFragment
+CYCLE RISK: true
+CARDINALITY: NOT PROVIDED BY DESCRIPTOR
+
+========================================
+STATEMENT NODE #22
+========================================
+CLASS: WhileStatement
+PROPERTY COUNT: 2
+----------------------------------------
+PROPERTY #1
+PROPERTY ID: expression
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: true
+CYCLE RISK: true
+----------------------------------------
+PROPERTY #2
+PROPERTY ID: body
+DESCRIPTOR CLASS: ChildPropertyDescriptor
+CHILD TYPE: Statement
+MANDATORY: true
+CYCLE RISK: true
+
+
+FINAL SUMMARY
+========================================
+TOTAL STATEMENT NODES: 22
+TOTAL STRUCTURAL PROPERTIES: 42
+
+SIMPLE PROPERTIES: 0
+CHILD PROPERTIES: 30
+CHILD LIST PROPERTIES: 12
+
+MANDATORY PROPERTIES: 21
+OPTIONAL PROPERTIES: 9
+
+EXTRACTION FAILURES: 0
+
+FINAL RESULT: PASS

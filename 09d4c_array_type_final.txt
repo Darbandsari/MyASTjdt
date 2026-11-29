@@ -1,0 +1,175 @@
+JDT ARRAY TYPE FINAL TEST
+=========================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+-----------------------------------
+TEST 1
+-----------------------------------
+SOURCE:
+class Sample { java.util.List<String[]> a; java.util.List<int[][]> b; }
+
+[PARAMETERIZED TYPE]
+PARENT: FieldDeclaration
+LOCATION: type
+BASE TYPE: java.util.List
+BASE TYPE NODE: SimpleType
+TYPE ARGUMENT COUNT: 1
+
+[ARRAY TYPE]
+PARENT: ParameterizedType
+LOCATION: typeArguments
+COMPONENT TYPE: SimpleType
+COMPONENT TEXT: String
+ELEMENT TYPE: SimpleType
+ELEMENT TEXT: String
+DIMENSIONS: 1
+
+[PARAMETERIZED TYPE]
+PARENT: FieldDeclaration
+LOCATION: type
+BASE TYPE: java.util.List
+BASE TYPE NODE: SimpleType
+TYPE ARGUMENT COUNT: 1
+
+[ARRAY TYPE]
+PARENT: ParameterizedType
+LOCATION: typeArguments
+COMPONENT TYPE: ArrayType
+COMPONENT TEXT: int[]
+ELEMENT TYPE: PrimitiveType
+ELEMENT TEXT: int
+DIMENSIONS: 2
+
+[ARRAY TYPE]
+PARENT: ArrayType
+LOCATION: componentType
+COMPONENT TYPE: PrimitiveType
+COMPONENT TEXT: int
+ELEMENT TYPE: PrimitiveType
+ELEMENT TEXT: int
+DIMENSIONS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 2
+-----------------------------------
+SOURCE:
+class Sample { java.util.List<String[]>[] c; }
+
+[ARRAY TYPE]
+PARENT: FieldDeclaration
+LOCATION: type
+COMPONENT TYPE: ParameterizedType
+COMPONENT TEXT: java.util.List<String[]>
+ELEMENT TYPE: ParameterizedType
+ELEMENT TEXT: java.util.List<String[]>
+DIMENSIONS: 1
+
+[PARAMETERIZED TYPE]
+PARENT: ArrayType
+LOCATION: componentType
+BASE TYPE: java.util.List
+BASE TYPE NODE: SimpleType
+TYPE ARGUMENT COUNT: 1
+
+[ARRAY TYPE]
+PARENT: ParameterizedType
+LOCATION: typeArguments
+COMPONENT TYPE: SimpleType
+COMPONENT TEXT: String
+ELEMENT TYPE: SimpleType
+ELEMENT TEXT: String
+DIMENSIONS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 3
+-----------------------------------
+SOURCE:
+class Sample { java.util.List<java.util.List<String[]>> d; }
+
+[PARAMETERIZED TYPE]
+PARENT: FieldDeclaration
+LOCATION: type
+BASE TYPE: java.util.List
+BASE TYPE NODE: SimpleType
+TYPE ARGUMENT COUNT: 1
+
+[PARAMETERIZED TYPE]
+PARENT: ParameterizedType
+LOCATION: typeArguments
+BASE TYPE: java.util.List
+BASE TYPE NODE: SimpleType
+TYPE ARGUMENT COUNT: 1
+
+[ARRAY TYPE]
+PARENT: ParameterizedType
+LOCATION: typeArguments
+COMPONENT TYPE: SimpleType
+COMPONENT TEXT: String
+ELEMENT TYPE: SimpleType
+ELEMENT TEXT: String
+DIMENSIONS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 4
+-----------------------------------
+SOURCE:
+@interface Sample { String[] value(); int[][] numbers(); }
+
+[ANNOTATION TYPE MEMBER]
+NAME: value
+TYPE: String[]
+TYPE NODE: ArrayType
+DEFAULT VALUE: null
+
+[ARRAY TYPE]
+PARENT: AnnotationTypeMemberDeclaration
+LOCATION: type
+COMPONENT TYPE: SimpleType
+COMPONENT TEXT: String
+ELEMENT TYPE: SimpleType
+ELEMENT TEXT: String
+DIMENSIONS: 1
+
+[ANNOTATION TYPE MEMBER]
+NAME: numbers
+TYPE: int[][]
+TYPE NODE: ArrayType
+DEFAULT VALUE: null
+
+[ARRAY TYPE]
+PARENT: AnnotationTypeMemberDeclaration
+LOCATION: type
+COMPONENT TYPE: ArrayType
+COMPONENT TEXT: int[]
+ELEMENT TYPE: PrimitiveType
+ELEMENT TEXT: int
+DIMENSIONS: 2
+
+[ARRAY TYPE]
+PARENT: ArrayType
+LOCATION: componentType
+COMPONENT TYPE: PrimitiveType
+COMPONENT TEXT: int
+ELEMENT TYPE: PrimitiveType
+ELEMENT TEXT: int
+DIMENSIONS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+

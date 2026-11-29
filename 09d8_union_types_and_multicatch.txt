@@ -1,0 +1,486 @@
+JDT UNION TYPE AND MULTI-CATCH TEST
+===================================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+----------------------------------------
+TEST: 01 - BASIC MULTI-CATCH
+----------------------------------------
+SOURCE:
+import java.io.IOException;
+import java.sql.SQLException;
+class Sample {
+    void test() {
+        try {
+            operation();
+        } catch (IOException | SQLException e) {
+            handle(e);
+        }
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+CATCH CLAUSE #1
+EXCEPTION PARAMETER:
+  NAME: e
+  TYPE CLASS: UnionType
+  TYPE TEXT: IOException|SQLException
+  PARAMETER CLASS: SingleVariableDeclaration
+  PARAMETER TYPE: UNION TYPE
+CATCH BODY CLASS: Block
+CATCH BODY STATEMENT COUNT: 1
+CATCH PARENT: TryStatement
+----------------------------------------
+
+UNION TYPE #1
+TEXT: IOException|SQLException
+NODE CLASS: UnionType
+NODE TYPE ID: 84
+ALTERNATIVE COUNT: 2
+ALTERNATIVE #0
+  CLASS: SimpleType
+  TEXT: IOException
+ALTERNATIVE #1
+  CLASS: SimpleType
+  TEXT: SQLException
+PARENT:
+  CLASS: SingleVariableDeclaration
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 1
+  PROPERTY #1
+    ID: types
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+----------------------------------------
+TEST: 02 - THREE CATCH ALTERNATIVES
+----------------------------------------
+SOURCE:
+import java.io.IOException;
+import java.sql.SQLException;
+import java.lang.ReflectiveOperationException;
+class Sample {
+    void test() {
+        try {
+            operation();
+        } catch (IOException | SQLException | ReflectiveOperationException e) {
+            handle(e);
+        }
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+CATCH CLAUSE #2
+EXCEPTION PARAMETER:
+  NAME: e
+  TYPE CLASS: UnionType
+  TYPE TEXT: IOException|SQLException|ReflectiveOperationException
+  PARAMETER CLASS: SingleVariableDeclaration
+  PARAMETER TYPE: UNION TYPE
+CATCH BODY CLASS: Block
+CATCH BODY STATEMENT COUNT: 1
+CATCH PARENT: TryStatement
+----------------------------------------
+
+UNION TYPE #2
+TEXT: IOException|SQLException|ReflectiveOperationException
+NODE CLASS: UnionType
+NODE TYPE ID: 84
+ALTERNATIVE COUNT: 3
+ALTERNATIVE #0
+  CLASS: SimpleType
+  TEXT: IOException
+ALTERNATIVE #1
+  CLASS: SimpleType
+  TEXT: SQLException
+ALTERNATIVE #2
+  CLASS: SimpleType
+  TEXT: ReflectiveOperationException
+PARENT:
+  CLASS: SingleVariableDeclaration
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 1
+  PROPERTY #1
+    ID: types
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+----------------------------------------
+TEST: 03 - QUALIFIED EXCEPTION TYPES
+----------------------------------------
+SOURCE:
+class Sample {
+    void test() {
+        try {
+            operation();
+        } catch (java.io.IOException | java.sql.SQLException e) {
+            handle(e);
+        }
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+CATCH CLAUSE #3
+EXCEPTION PARAMETER:
+  NAME: e
+  TYPE CLASS: UnionType
+  TYPE TEXT: java.io.IOException|java.sql.SQLException
+  PARAMETER CLASS: SingleVariableDeclaration
+  PARAMETER TYPE: UNION TYPE
+CATCH BODY CLASS: Block
+CATCH BODY STATEMENT COUNT: 1
+CATCH PARENT: TryStatement
+----------------------------------------
+
+UNION TYPE #3
+TEXT: java.io.IOException|java.sql.SQLException
+NODE CLASS: UnionType
+NODE TYPE ID: 84
+ALTERNATIVE COUNT: 2
+ALTERNATIVE #0
+  CLASS: SimpleType
+  TEXT: java.io.IOException
+ALTERNATIVE #1
+  CLASS: SimpleType
+  TEXT: java.sql.SQLException
+PARENT:
+  CLASS: SingleVariableDeclaration
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 1
+  PROPERTY #1
+    ID: types
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+----------------------------------------
+TEST: 04 - USER DEFINED EXCEPTION TYPES
+----------------------------------------
+SOURCE:
+class AException extends Exception {}
+class BException extends Exception {}
+class Sample {
+    void test() {
+        try {
+            operation();
+        } catch (AException | BException e) {
+            handle(e);
+        }
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+CATCH CLAUSE #4
+EXCEPTION PARAMETER:
+  NAME: e
+  TYPE CLASS: UnionType
+  TYPE TEXT: AException|BException
+  PARAMETER CLASS: SingleVariableDeclaration
+  PARAMETER TYPE: UNION TYPE
+CATCH BODY CLASS: Block
+CATCH BODY STATEMENT COUNT: 1
+CATCH PARENT: TryStatement
+----------------------------------------
+
+UNION TYPE #4
+TEXT: AException|BException
+NODE CLASS: UnionType
+NODE TYPE ID: 84
+ALTERNATIVE COUNT: 2
+ALTERNATIVE #0
+  CLASS: SimpleType
+  TEXT: AException
+ALTERNATIVE #1
+  CLASS: SimpleType
+  TEXT: BException
+PARENT:
+  CLASS: SingleVariableDeclaration
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 1
+  PROPERTY #1
+    ID: types
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+----------------------------------------
+TEST: 05 - ORDINARY SINGLE CATCH CONTROL
+----------------------------------------
+SOURCE:
+import java.io.IOException;
+class Sample {
+    void test() {
+        try {
+            operation();
+        } catch (IOException e) {
+            handle(e);
+        }
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+CATCH CLAUSE #5
+EXCEPTION PARAMETER:
+  NAME: e
+  TYPE CLASS: SimpleType
+  TYPE TEXT: IOException
+  PARAMETER CLASS: SingleVariableDeclaration
+  PARAMETER TYPE: SINGLE TYPE
+CATCH BODY CLASS: Block
+CATCH BODY STATEMENT COUNT: 1
+CATCH PARENT: TryStatement
+----------------------------------------
+
+----------------------------------------
+TEST: 06 - MULTIPLE CATCH CLAUSES
+----------------------------------------
+SOURCE:
+import java.io.IOException;
+import java.sql.SQLException;
+import java.lang.ReflectiveOperationException;
+class Sample {
+    void test() {
+        try {
+            operation();
+        } catch (IOException | SQLException e) {
+            handle(e);
+        } catch (ReflectiveOperationException e) {
+            handle(e);
+        }
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+CATCH CLAUSE #6
+EXCEPTION PARAMETER:
+  NAME: e
+  TYPE CLASS: UnionType
+  TYPE TEXT: IOException|SQLException
+  PARAMETER CLASS: SingleVariableDeclaration
+  PARAMETER TYPE: UNION TYPE
+CATCH BODY CLASS: Block
+CATCH BODY STATEMENT COUNT: 1
+CATCH PARENT: TryStatement
+----------------------------------------
+
+UNION TYPE #5
+TEXT: IOException|SQLException
+NODE CLASS: UnionType
+NODE TYPE ID: 84
+ALTERNATIVE COUNT: 2
+ALTERNATIVE #0
+  CLASS: SimpleType
+  TEXT: IOException
+ALTERNATIVE #1
+  CLASS: SimpleType
+  TEXT: SQLException
+PARENT:
+  CLASS: SingleVariableDeclaration
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 1
+  PROPERTY #1
+    ID: types
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+CATCH CLAUSE #7
+EXCEPTION PARAMETER:
+  NAME: e
+  TYPE CLASS: SimpleType
+  TYPE TEXT: ReflectiveOperationException
+  PARAMETER CLASS: SingleVariableDeclaration
+  PARAMETER TYPE: SINGLE TYPE
+CATCH BODY CLASS: Block
+CATCH BODY STATEMENT COUNT: 1
+CATCH PARENT: TryStatement
+----------------------------------------
+
+----------------------------------------
+TEST: 07 - NESTED TRY AND MULTI-CATCH
+----------------------------------------
+SOURCE:
+import java.io.IOException;
+import java.sql.SQLException;
+import java.lang.InterruptedException;
+class Sample {
+    void test() {
+        try {
+            try {
+                operation();
+            } catch (IOException | SQLException e) {
+                handle(e);
+            }
+        } catch (InterruptedException e) {
+            handle(e);
+        }
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+CATCH CLAUSE #8
+EXCEPTION PARAMETER:
+  NAME: e
+  TYPE CLASS: UnionType
+  TYPE TEXT: IOException|SQLException
+  PARAMETER CLASS: SingleVariableDeclaration
+  PARAMETER TYPE: UNION TYPE
+CATCH BODY CLASS: Block
+CATCH BODY STATEMENT COUNT: 1
+CATCH PARENT: TryStatement
+----------------------------------------
+
+UNION TYPE #6
+TEXT: IOException|SQLException
+NODE CLASS: UnionType
+NODE TYPE ID: 84
+ALTERNATIVE COUNT: 2
+ALTERNATIVE #0
+  CLASS: SimpleType
+  TEXT: IOException
+ALTERNATIVE #1
+  CLASS: SimpleType
+  TEXT: SQLException
+PARENT:
+  CLASS: SingleVariableDeclaration
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 1
+  PROPERTY #1
+    ID: types
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+CATCH CLAUSE #9
+EXCEPTION PARAMETER:
+  NAME: e
+  TYPE CLASS: SimpleType
+  TYPE TEXT: InterruptedException
+  PARAMETER CLASS: SingleVariableDeclaration
+  PARAMETER TYPE: SINGLE TYPE
+CATCH BODY CLASS: Block
+CATCH BODY STATEMENT COUNT: 1
+CATCH PARENT: TryStatement
+----------------------------------------
+
+----------------------------------------
+TEST: 08 - TYPE ORDER PRESERVATION
+----------------------------------------
+SOURCE:
+import java.io.IOException;
+import java.sql.SQLException;
+import java.lang.ReflectiveOperationException;
+class Sample {
+    void test() {
+        try {
+            operation();
+        } catch (ReflectiveOperationException | IOException | SQLException e) {
+            handle(e);
+        }
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+CATCH CLAUSE #10
+EXCEPTION PARAMETER:
+  NAME: e
+  TYPE CLASS: UnionType
+  TYPE TEXT: ReflectiveOperationException|IOException|SQLException
+  PARAMETER CLASS: SingleVariableDeclaration
+  PARAMETER TYPE: UNION TYPE
+CATCH BODY CLASS: Block
+CATCH BODY STATEMENT COUNT: 1
+CATCH PARENT: TryStatement
+----------------------------------------
+
+UNION TYPE #7
+TEXT: ReflectiveOperationException|IOException|SQLException
+NODE CLASS: UnionType
+NODE TYPE ID: 84
+ALTERNATIVE COUNT: 3
+ALTERNATIVE #0
+  CLASS: SimpleType
+  TEXT: ReflectiveOperationException
+ALTERNATIVE #1
+  CLASS: SimpleType
+  TEXT: IOException
+ALTERNATIVE #2
+  CLASS: SimpleType
+  TEXT: SQLException
+PARENT:
+  CLASS: SingleVariableDeclaration
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 1
+  PROPERTY #1
+    ID: types
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+
+========================================
+FINAL SUMMARY
+========================================
+TOTAL TESTS: 8
+SUCCESSFUL TESTS: 8
+FAILED TESTS: 0
+TOTAL CATCH CLAUSES: 10
+TOTAL UNION TYPES: 7
+TOTAL SINGLE CATCH TYPES: 3
+TOTAL UNION ALTERNATIVES: 16
+TOTAL PARSER ERRORS: 0
+TOTAL PARSER WARNINGS: 0
+
+TEST EXECUTION CHECK: PASS
+PARSER ERROR CHECK: PASS
+========================================

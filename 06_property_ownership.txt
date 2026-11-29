@@ -1,0 +1,213 @@
+JDT PROPERTY OWNERSHIP TEST
+===========================
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+NODE TYPE ID: 55
+----------------------------------------
+PROPERTY #1
+ID: javadoc
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: modifiers
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: interface
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #4
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #5
+ID: typeParameters
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #6
+ID: superclassType
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #7
+ID: superInterfaceTypes
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #8
+ID: bodyDeclarations
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+DECLARATION: LOCAL
+
+NODE PROPERTY SUMMARY
+Total: 8
+Local: 8
+Inherited: 0
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.FieldDeclaration
+NODE TYPE ID: 23
+----------------------------------------
+PROPERTY #1
+ID: javadoc
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.FieldDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: modifiers
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.FieldDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: type
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.FieldDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #4
+ID: fragments
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.FieldDeclaration
+DECLARATION: LOCAL
+
+NODE PROPERTY SUMMARY
+Total: 4
+Local: 4
+Inherited: 0
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+NODE TYPE ID: 31
+----------------------------------------
+PROPERTY #1
+ID: javadoc
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: modifiers
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: constructor
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #4
+ID: typeParameters
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #5
+ID: returnType2
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #6
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #7
+ID: parameters
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #8
+ID: extraDimensions
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #9
+ID: thrownExceptions
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #10
+ID: body
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+DECLARATION: LOCAL
+
+NODE PROPERTY SUMMARY
+Total: 10
+Local: 10
+Inherited: 0
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.IfStatement
+NODE TYPE ID: 25
+----------------------------------------
+PROPERTY #1
+ID: expression
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.IfStatement
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: thenStatement
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.IfStatement
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: elseStatement
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.IfStatement
+DECLARATION: LOCAL
+
+NODE PROPERTY SUMMARY
+Total: 3
+Local: 3
+Inherited: 0
+
+
+========================================
+FINAL SUMMARY
+========================================
+Total Properties Examined: 25
+Local Properties: 25
+Inherited Properties: 0
+
+PROPERTY OWNER COUNTS
+---------------------
+org.eclipse.jdt.core.dom.TypeDeclaration : 8
+org.eclipse.jdt.core.dom.IfStatement : 3
+org.eclipse.jdt.core.dom.FieldDeclaration : 4
+org.eclipse.jdt.core.dom.MethodDeclaration : 10
+
+CONSISTENCY CHECK
+Local + Inherited = 25
+Total = 25
+RESULT: PASS
+
+TEST COMPLETED.

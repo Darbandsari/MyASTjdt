@@ -1,0 +1,118 @@
+ECLIPSE JDT EXPRESSION NODE CATALOG
+==================================
+JDT AST LEVEL: JLS4
+JAVA SOURCE LEVEL: 1.7
+
+----------------------------------
+CLASS: ArrayAccess
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: ArrayCreation
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: ArrayInitializer
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: Assignment
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: BooleanLiteral
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: CastExpression
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: CharacterLiteral
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: ClassInstanceCreation
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: ConditionalExpression
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: FieldAccess
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: InfixExpression
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: MethodInvocation
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: NullLiteral
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: NumberLiteral
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: ParenthesizedExpression
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: PostfixExpression
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: PrefixExpression
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: QualifiedName
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: SimpleName
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: StringLiteral
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: SuperFieldAccess
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: SuperMethodInvocation
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: ThisExpression
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: TypeLiteral
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: VariableDeclarationExpression
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: InstanceofExpression
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: NormalAnnotation
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: MarkerAnnotation
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: SingleMemberAnnotation
+JLS4 SUPPORT: SUPPORTED
+----------------------------------
+CLASS: LambdaExpression
+JLS4 SUPPORT: NOT SUPPORTED
+REASON: IllegalArgumentException
+----------------------------------
+CLASS: CreationReference
+JLS4 SUPPORT: NOT SUPPORTED
+REASON: IllegalArgumentException
+----------------------------------
+CLASS: ExpressionMethodReference
+JLS4 SUPPORT: NOT SUPPORTED
+REASON: IllegalArgumentException
+----------------------------------
+CLASS: SuperMethodReference
+JLS4 SUPPORT: NOT SUPPORTED
+REASON: IllegalArgumentException
+----------------------------------
+CLASS: TypeMethodReference
+JLS4 SUPPORT: NOT SUPPORTED
+REASON: IllegalArgumentException
+
+==================================
+TOTAL EXPRESSION CLASSES: 34
+SUPPORTED BY JLS4: 29
+NOT SUPPORTED BY JLS4: 5
+FINAL RESULT: COMPLETE

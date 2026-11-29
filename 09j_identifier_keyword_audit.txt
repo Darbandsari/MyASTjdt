@@ -1,0 +1,95 @@
+JDT IDENTIFIER AND KEYWORD AUDIT
+================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+TEST 1 - VALID IDENTIFIERS
+--------------------------
+SOURCE:
+class Sample { int value; int value2; int _; int $; int $value; int value$; int _value; int value_2;}
+PARSER DIAGNOSTICS: NO DIAGNOSTICS
+EXPECTED IDENTIFIERS: 8
+IDENTIFIERS FOUND: 8
+RESULT: PASS
+
+TEST 2 - UNICODE IDENTIFIERS
+----------------------------
+SOURCE:
+class Sample { int ?; int ?; int a?; int ?123;}
+PARSER DIAGNOSTICS: NO DIAGNOSTICS
+EXPECTED IDENTIFIERS: 4
+IDENTIFIERS FOUND: 4
+RESULT: PASS
+
+TEST 3 - JAVA 7 KEYWORDS
+-----------------------
+abstract : REJECTED
+assert : REJECTED
+boolean : REJECTED
+break : REJECTED
+byte : REJECTED
+case : REJECTED
+catch : REJECTED
+char : REJECTED
+class : REJECTED
+const : REJECTED
+continue : REJECTED
+default : REJECTED
+do : REJECTED
+double : REJECTED
+else : REJECTED
+enum : REJECTED
+extends : REJECTED
+final : REJECTED
+finally : REJECTED
+float : REJECTED
+for : REJECTED
+goto : REJECTED
+if : REJECTED
+implements : REJECTED
+import : REJECTED
+instanceof : REJECTED
+int : REJECTED
+interface : REJECTED
+long : REJECTED
+native : REJECTED
+new : REJECTED
+package : REJECTED
+private : REJECTED
+protected : REJECTED
+public : REJECTED
+return : REJECTED
+short : REJECTED
+static : REJECTED
+strictfp : REJECTED
+super : REJECTED
+switch : REJECTED
+synchronized : REJECTED
+this : REJECTED
+throw : REJECTED
+throws : REJECTED
+transient : REJECTED
+try : REJECTED
+void : REJECTED
+volatile : REJECTED
+while : REJECTED
+KEYWORDS TESTED: 50
+REJECTED: 50
+ACCEPTED: 0
+RESULT: PASS
+
+TEST 4 - LITERALS AND RESERVED WORDS
+------------------------------------
+true : REJECTED
+false : REJECTED
+null : REJECTED
+const : REJECTED
+goto : REJECTED
+NAMES TESTED: 5
+REJECTED: 5
+ACCEPTED: 0
+RESULT: PASS
+
+================================
+AUDIT FINISHED

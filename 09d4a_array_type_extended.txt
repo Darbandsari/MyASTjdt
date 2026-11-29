@@ -1,0 +1,428 @@
+JDT ARRAY TYPE EXTENDED TEST
+============================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+-----------------------------------
+TEST 1
+-----------------------------------
+SOURCE:
+class Sample { int a[]; int b[][]; }
+
+[FIELD DECLARATION]
+TYPE: int
+TYPE NODE: PrimitiveType
+
+[VARIABLE FRAGMENT]
+NAME: a
+PARENT: FieldDeclaration
+LOCATION: fragments
+EXTRA DIMENSIONS: 1
+
+[FIELD DECLARATION]
+TYPE: int
+TYPE NODE: PrimitiveType
+
+[VARIABLE FRAGMENT]
+NAME: b
+PARENT: FieldDeclaration
+LOCATION: fragments
+EXTRA DIMENSIONS: 2
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 2
+-----------------------------------
+SOURCE:
+class Sample { int[] a[]; int[][] b[]; int[] c[][]; }
+
+[FIELD DECLARATION]
+TYPE: int[]
+TYPE NODE: ArrayType
+
+[ARRAY TYPE]
+PARENT: FieldDeclaration
+LOCATION: type
+COMPONENT TYPE NODE: PrimitiveType
+COMPONENT TYPE TEXT: int
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 1
+
+[VARIABLE FRAGMENT]
+NAME: a
+PARENT: FieldDeclaration
+LOCATION: fragments
+EXTRA DIMENSIONS: 1
+
+[FIELD DECLARATION]
+TYPE: int[][]
+TYPE NODE: ArrayType
+
+[ARRAY TYPE]
+PARENT: FieldDeclaration
+LOCATION: type
+COMPONENT TYPE NODE: ArrayType
+COMPONENT TYPE TEXT: int[]
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 2
+
+[ARRAY TYPE]
+PARENT: ArrayType
+LOCATION: componentType
+COMPONENT TYPE NODE: PrimitiveType
+COMPONENT TYPE TEXT: int
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 1
+
+[VARIABLE FRAGMENT]
+NAME: b
+PARENT: FieldDeclaration
+LOCATION: fragments
+EXTRA DIMENSIONS: 1
+
+[FIELD DECLARATION]
+TYPE: int[]
+TYPE NODE: ArrayType
+
+[ARRAY TYPE]
+PARENT: FieldDeclaration
+LOCATION: type
+COMPONENT TYPE NODE: PrimitiveType
+COMPONENT TYPE TEXT: int
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 1
+
+[VARIABLE FRAGMENT]
+NAME: c
+PARENT: FieldDeclaration
+LOCATION: fragments
+EXTRA DIMENSIONS: 2
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 3
+-----------------------------------
+SOURCE:
+class Sample { void test() { int a[]; int b[][]; int[] c[]; } }
+
+[METHOD DECLARATION]
+NAME: test
+RETURN TYPE: void
+RETURN TYPE NODE: PrimitiveType
+EXTRA DIMENSIONS: 0
+
+[VARIABLE FRAGMENT]
+NAME: a
+PARENT: VariableDeclarationStatement
+LOCATION: fragments
+EXTRA DIMENSIONS: 1
+
+[VARIABLE FRAGMENT]
+NAME: b
+PARENT: VariableDeclarationStatement
+LOCATION: fragments
+EXTRA DIMENSIONS: 2
+
+[ARRAY TYPE]
+PARENT: VariableDeclarationStatement
+LOCATION: type
+COMPONENT TYPE NODE: PrimitiveType
+COMPONENT TYPE TEXT: int
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 1
+
+[VARIABLE FRAGMENT]
+NAME: c
+PARENT: VariableDeclarationStatement
+LOCATION: fragments
+EXTRA DIMENSIONS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 4
+-----------------------------------
+SOURCE:
+class Sample { void test(int a[], int[] b[], int[][] c) {} }
+
+[METHOD DECLARATION]
+NAME: test
+RETURN TYPE: void
+RETURN TYPE NODE: PrimitiveType
+EXTRA DIMENSIONS: 0
+
+[SINGLE VARIABLE DECLARATION]
+NAME: a
+TYPE: int
+TYPE NODE: PrimitiveType
+EXTRA DIMENSIONS: 1
+
+[SINGLE VARIABLE DECLARATION]
+NAME: b
+TYPE: int[]
+TYPE NODE: ArrayType
+EXTRA DIMENSIONS: 1
+
+[ARRAY TYPE]
+PARENT: SingleVariableDeclaration
+LOCATION: type
+COMPONENT TYPE NODE: PrimitiveType
+COMPONENT TYPE TEXT: int
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 1
+
+[SINGLE VARIABLE DECLARATION]
+NAME: c
+TYPE: int[][]
+TYPE NODE: ArrayType
+EXTRA DIMENSIONS: 0
+
+[ARRAY TYPE]
+PARENT: SingleVariableDeclaration
+LOCATION: type
+COMPONENT TYPE NODE: ArrayType
+COMPONENT TYPE TEXT: int[]
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 2
+
+[ARRAY TYPE]
+PARENT: ArrayType
+LOCATION: componentType
+COMPONENT TYPE NODE: PrimitiveType
+COMPONENT TYPE TEXT: int
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 5
+-----------------------------------
+SOURCE:
+class Sample { int testA()[] { return null; } int testB()[][] { return null; } }
+
+[METHOD DECLARATION]
+NAME: testA
+RETURN TYPE: int
+RETURN TYPE NODE: PrimitiveType
+EXTRA DIMENSIONS: 1
+
+[METHOD DECLARATION]
+NAME: testB
+RETURN TYPE: int
+RETURN TYPE NODE: PrimitiveType
+EXTRA DIMENSIONS: 2
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 6
+-----------------------------------
+SOURCE:
+class Sample { int[][] a = new int[2][3]; }
+
+[FIELD DECLARATION]
+TYPE: int[][]
+TYPE NODE: ArrayType
+
+[ARRAY TYPE]
+PARENT: FieldDeclaration
+LOCATION: type
+COMPONENT TYPE NODE: ArrayType
+COMPONENT TYPE TEXT: int[]
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 2
+
+[ARRAY TYPE]
+PARENT: ArrayType
+LOCATION: componentType
+COMPONENT TYPE NODE: PrimitiveType
+COMPONENT TYPE TEXT: int
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 1
+
+[VARIABLE FRAGMENT]
+NAME: a
+PARENT: FieldDeclaration
+LOCATION: fragments
+EXTRA DIMENSIONS: 0
+
+[ARRAY CREATION]
+TYPE: int[][]
+TYPE NODE: ArrayType
+ARRAY TYPE DIMENSIONS: 2
+CREATION DIMENSION EXPRESSIONS: 2
+HAS INITIALIZER: false
+
+[ARRAY TYPE]
+PARENT: ArrayCreation
+LOCATION: type
+COMPONENT TYPE NODE: ArrayType
+COMPONENT TYPE TEXT: int[]
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 2
+
+[ARRAY TYPE]
+PARENT: ArrayType
+LOCATION: componentType
+COMPONENT TYPE NODE: PrimitiveType
+COMPONENT TYPE TEXT: int
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 7
+-----------------------------------
+SOURCE:
+class Sample { int[][] a = new int[2][]; }
+
+[FIELD DECLARATION]
+TYPE: int[][]
+TYPE NODE: ArrayType
+
+[ARRAY TYPE]
+PARENT: FieldDeclaration
+LOCATION: type
+COMPONENT TYPE NODE: ArrayType
+COMPONENT TYPE TEXT: int[]
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 2
+
+[ARRAY TYPE]
+PARENT: ArrayType
+LOCATION: componentType
+COMPONENT TYPE NODE: PrimitiveType
+COMPONENT TYPE TEXT: int
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 1
+
+[VARIABLE FRAGMENT]
+NAME: a
+PARENT: FieldDeclaration
+LOCATION: fragments
+EXTRA DIMENSIONS: 0
+
+[ARRAY CREATION]
+TYPE: int[][]
+TYPE NODE: ArrayType
+ARRAY TYPE DIMENSIONS: 2
+CREATION DIMENSION EXPRESSIONS: 1
+HAS INITIALIZER: false
+
+[ARRAY TYPE]
+PARENT: ArrayCreation
+LOCATION: type
+COMPONENT TYPE NODE: ArrayType
+COMPONENT TYPE TEXT: int[]
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 2
+
+[ARRAY TYPE]
+PARENT: ArrayType
+LOCATION: componentType
+COMPONENT TYPE NODE: PrimitiveType
+COMPONENT TYPE TEXT: int
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 8
+-----------------------------------
+SOURCE:
+class Sample { int[][] a = new int[][] {{1, 2}, {3, 4}}; }
+
+[FIELD DECLARATION]
+TYPE: int[][]
+TYPE NODE: ArrayType
+
+[ARRAY TYPE]
+PARENT: FieldDeclaration
+LOCATION: type
+COMPONENT TYPE NODE: ArrayType
+COMPONENT TYPE TEXT: int[]
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 2
+
+[ARRAY TYPE]
+PARENT: ArrayType
+LOCATION: componentType
+COMPONENT TYPE NODE: PrimitiveType
+COMPONENT TYPE TEXT: int
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 1
+
+[VARIABLE FRAGMENT]
+NAME: a
+PARENT: FieldDeclaration
+LOCATION: fragments
+EXTRA DIMENSIONS: 0
+
+[ARRAY CREATION]
+TYPE: int[][]
+TYPE NODE: ArrayType
+ARRAY TYPE DIMENSIONS: 2
+CREATION DIMENSION EXPRESSIONS: 0
+HAS INITIALIZER: true
+
+[ARRAY TYPE]
+PARENT: ArrayCreation
+LOCATION: type
+COMPONENT TYPE NODE: ArrayType
+COMPONENT TYPE TEXT: int[]
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 2
+
+[ARRAY TYPE]
+PARENT: ArrayType
+LOCATION: componentType
+COMPONENT TYPE NODE: PrimitiveType
+COMPONENT TYPE TEXT: int
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+

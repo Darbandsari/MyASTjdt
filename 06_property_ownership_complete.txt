@@ -1,0 +1,2124 @@
+JDT COMPLETE PROPERTY OWNERSHIP CATALOG
+=======================================
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.AnonymousClassDeclaration
+NODE TYPE ID: 1
+----------------------------------------
+PROPERTY #1
+ID: bodyDeclarations
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.AnonymousClassDeclaration
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.ArrayAccess
+NODE TYPE ID: 2
+----------------------------------------
+PROPERTY #1
+ID: array
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.ArrayAccess
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: index
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.ArrayAccess
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.ArrayCreation
+NODE TYPE ID: 3
+----------------------------------------
+PROPERTY #1
+ID: type
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.ArrayCreation
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: dimensions
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.ArrayCreation
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: initializer
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.ArrayCreation
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.ArrayInitializer
+NODE TYPE ID: 4
+----------------------------------------
+PROPERTY #1
+ID: expressions
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.ArrayInitializer
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.ArrayType
+NODE TYPE ID: 5
+----------------------------------------
+PROPERTY #1
+ID: componentType
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.ArrayType
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.AssertStatement
+NODE TYPE ID: 6
+----------------------------------------
+PROPERTY #1
+ID: expression
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.AssertStatement
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: message
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.AssertStatement
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.Assignment
+NODE TYPE ID: 7
+----------------------------------------
+PROPERTY #1
+ID: leftHandSide
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.Assignment
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: operator
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.Assignment
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: rightHandSide
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.Assignment
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.Block
+NODE TYPE ID: 8
+----------------------------------------
+PROPERTY #1
+ID: statements
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.Block
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.BooleanLiteral
+NODE TYPE ID: 9
+----------------------------------------
+PROPERTY #1
+ID: booleanValue
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.BooleanLiteral
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.BreakStatement
+NODE TYPE ID: 10
+----------------------------------------
+PROPERTY #1
+ID: label
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.BreakStatement
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.CastExpression
+NODE TYPE ID: 11
+----------------------------------------
+PROPERTY #1
+ID: type
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.CastExpression
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: expression
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.CastExpression
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.CatchClause
+NODE TYPE ID: 12
+----------------------------------------
+PROPERTY #1
+ID: exception
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.CatchClause
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: body
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.CatchClause
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.CharacterLiteral
+NODE TYPE ID: 13
+----------------------------------------
+PROPERTY #1
+ID: escapedValue
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.CharacterLiteral
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.ClassInstanceCreation
+NODE TYPE ID: 14
+----------------------------------------
+PROPERTY #1
+ID: expression
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.ClassInstanceCreation
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: typeArguments
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.ClassInstanceCreation
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: type
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.ClassInstanceCreation
+DECLARATION: LOCAL
+
+PROPERTY #4
+ID: arguments
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.ClassInstanceCreation
+DECLARATION: LOCAL
+
+PROPERTY #5
+ID: anonymousClassDeclaration
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.ClassInstanceCreation
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.CompilationUnit
+NODE TYPE ID: 15
+----------------------------------------
+PROPERTY #1
+ID: package
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.CompilationUnit
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: imports
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.CompilationUnit
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: types
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.CompilationUnit
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.ConditionalExpression
+NODE TYPE ID: 16
+----------------------------------------
+PROPERTY #1
+ID: expression
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.ConditionalExpression
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: thenExpression
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.ConditionalExpression
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: elseExpression
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.ConditionalExpression
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.ConstructorInvocation
+NODE TYPE ID: 17
+----------------------------------------
+PROPERTY #1
+ID: typeArguments
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.ConstructorInvocation
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: arguments
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.ConstructorInvocation
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.ContinueStatement
+NODE TYPE ID: 18
+----------------------------------------
+PROPERTY #1
+ID: label
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.ContinueStatement
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.DoStatement
+NODE TYPE ID: 19
+----------------------------------------
+PROPERTY #1
+ID: body
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.DoStatement
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: expression
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.DoStatement
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.EmptyStatement
+NODE TYPE ID: 20
+----------------------------------------
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.ExpressionStatement
+NODE TYPE ID: 21
+----------------------------------------
+PROPERTY #1
+ID: expression
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.ExpressionStatement
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.FieldAccess
+NODE TYPE ID: 22
+----------------------------------------
+PROPERTY #1
+ID: expression
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.FieldAccess
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.FieldAccess
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.FieldDeclaration
+NODE TYPE ID: 23
+----------------------------------------
+PROPERTY #1
+ID: javadoc
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.FieldDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: modifiers
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.FieldDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: type
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.FieldDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #4
+ID: fragments
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.FieldDeclaration
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.ForStatement
+NODE TYPE ID: 24
+----------------------------------------
+PROPERTY #1
+ID: initializers
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.ForStatement
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: expression
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.ForStatement
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: updaters
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.ForStatement
+DECLARATION: LOCAL
+
+PROPERTY #4
+ID: body
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.ForStatement
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.IfStatement
+NODE TYPE ID: 25
+----------------------------------------
+PROPERTY #1
+ID: expression
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.IfStatement
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: thenStatement
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.IfStatement
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: elseStatement
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.IfStatement
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.ImportDeclaration
+NODE TYPE ID: 26
+----------------------------------------
+PROPERTY #1
+ID: static
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.ImportDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.ImportDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: onDemand
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.ImportDeclaration
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.InfixExpression
+NODE TYPE ID: 27
+----------------------------------------
+PROPERTY #1
+ID: leftOperand
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.InfixExpression
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: operator
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.InfixExpression
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: rightOperand
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.InfixExpression
+DECLARATION: LOCAL
+
+PROPERTY #4
+ID: extendedOperands
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.InfixExpression
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.Initializer
+NODE TYPE ID: 28
+----------------------------------------
+PROPERTY #1
+ID: javadoc
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.Initializer
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: modifiers
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.Initializer
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: body
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.Initializer
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.Javadoc
+NODE TYPE ID: 29
+----------------------------------------
+PROPERTY #1
+ID: tags
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.Javadoc
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.LabeledStatement
+NODE TYPE ID: 30
+----------------------------------------
+PROPERTY #1
+ID: label
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.LabeledStatement
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: body
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.LabeledStatement
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+NODE TYPE ID: 31
+----------------------------------------
+PROPERTY #1
+ID: javadoc
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: modifiers
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: constructor
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #4
+ID: typeParameters
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #5
+ID: returnType2
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #6
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #7
+ID: parameters
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #8
+ID: extraDimensions
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #9
+ID: thrownExceptions
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #10
+ID: body
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.MethodInvocation
+NODE TYPE ID: 32
+----------------------------------------
+PROPERTY #1
+ID: expression
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodInvocation
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: typeArguments
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodInvocation
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodInvocation
+DECLARATION: LOCAL
+
+PROPERTY #4
+ID: arguments
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodInvocation
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.NullLiteral
+NODE TYPE ID: 33
+----------------------------------------
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.NumberLiteral
+NODE TYPE ID: 34
+----------------------------------------
+PROPERTY #1
+ID: token
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.NumberLiteral
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.PackageDeclaration
+NODE TYPE ID: 35
+----------------------------------------
+PROPERTY #1
+ID: javadoc
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.PackageDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: annotations
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.PackageDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.PackageDeclaration
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.ParenthesizedExpression
+NODE TYPE ID: 36
+----------------------------------------
+PROPERTY #1
+ID: expression
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.ParenthesizedExpression
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.PostfixExpression
+NODE TYPE ID: 37
+----------------------------------------
+PROPERTY #1
+ID: operand
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.PostfixExpression
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: operator
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.PostfixExpression
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.PrefixExpression
+NODE TYPE ID: 38
+----------------------------------------
+PROPERTY #1
+ID: operator
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.PrefixExpression
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: operand
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.PrefixExpression
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.PrimitiveType
+NODE TYPE ID: 39
+----------------------------------------
+PROPERTY #1
+ID: primitiveTypeCode
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.PrimitiveType
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.QualifiedName
+NODE TYPE ID: 40
+----------------------------------------
+PROPERTY #1
+ID: qualifier
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.QualifiedName
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.QualifiedName
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.ReturnStatement
+NODE TYPE ID: 41
+----------------------------------------
+PROPERTY #1
+ID: expression
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.ReturnStatement
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.SimpleName
+NODE TYPE ID: 42
+----------------------------------------
+PROPERTY #1
+ID: identifier
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.SimpleName
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.SimpleType
+NODE TYPE ID: 43
+----------------------------------------
+PROPERTY #1
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.SimpleType
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+NODE TYPE ID: 44
+----------------------------------------
+PROPERTY #1
+ID: modifiers
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: type
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: varargs
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #4
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #5
+ID: extraDimensions
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #6
+ID: initializer
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.StringLiteral
+NODE TYPE ID: 45
+----------------------------------------
+PROPERTY #1
+ID: escapedValue
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.StringLiteral
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.SuperConstructorInvocation
+NODE TYPE ID: 46
+----------------------------------------
+PROPERTY #1
+ID: expression
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.SuperConstructorInvocation
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: typeArguments
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.SuperConstructorInvocation
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: arguments
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.SuperConstructorInvocation
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.SuperFieldAccess
+NODE TYPE ID: 47
+----------------------------------------
+PROPERTY #1
+ID: qualifier
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.SuperFieldAccess
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.SuperFieldAccess
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.SuperMethodInvocation
+NODE TYPE ID: 48
+----------------------------------------
+PROPERTY #1
+ID: qualifier
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.SuperMethodInvocation
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: typeArguments
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.SuperMethodInvocation
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.SuperMethodInvocation
+DECLARATION: LOCAL
+
+PROPERTY #4
+ID: arguments
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.SuperMethodInvocation
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.SwitchCase
+NODE TYPE ID: 49
+----------------------------------------
+PROPERTY #1
+ID: expression
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.SwitchCase
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.SwitchStatement
+NODE TYPE ID: 50
+----------------------------------------
+PROPERTY #1
+ID: expression
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.SwitchStatement
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: statements
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.SwitchStatement
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.SynchronizedStatement
+NODE TYPE ID: 51
+----------------------------------------
+PROPERTY #1
+ID: expression
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.SynchronizedStatement
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: body
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.SynchronizedStatement
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.ThisExpression
+NODE TYPE ID: 52
+----------------------------------------
+PROPERTY #1
+ID: qualifier
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.ThisExpression
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.ThrowStatement
+NODE TYPE ID: 53
+----------------------------------------
+PROPERTY #1
+ID: expression
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.ThrowStatement
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.TryStatement
+NODE TYPE ID: 54
+----------------------------------------
+PROPERTY #1
+ID: resources
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.TryStatement
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: body
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.TryStatement
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: catchClauses
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.TryStatement
+DECLARATION: LOCAL
+
+PROPERTY #4
+ID: finally
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.TryStatement
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+NODE TYPE ID: 55
+----------------------------------------
+PROPERTY #1
+ID: javadoc
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: modifiers
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: interface
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #4
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #5
+ID: typeParameters
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #6
+ID: superclassType
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #7
+ID: superInterfaceTypes
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #8
+ID: bodyDeclarations
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.TypeDeclarationStatement
+NODE TYPE ID: 56
+----------------------------------------
+PROPERTY #1
+ID: declaration
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclarationStatement
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.TypeLiteral
+NODE TYPE ID: 57
+----------------------------------------
+PROPERTY #1
+ID: type
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeLiteral
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.VariableDeclarationExpression
+NODE TYPE ID: 58
+----------------------------------------
+PROPERTY #1
+ID: modifiers
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.VariableDeclarationExpression
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: type
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.VariableDeclarationExpression
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: fragments
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.VariableDeclarationExpression
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.VariableDeclarationFragment
+NODE TYPE ID: 59
+----------------------------------------
+PROPERTY #1
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.VariableDeclarationFragment
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: extraDimensions
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.VariableDeclarationFragment
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: initializer
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.VariableDeclarationFragment
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.VariableDeclarationStatement
+NODE TYPE ID: 60
+----------------------------------------
+PROPERTY #1
+ID: modifiers
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.VariableDeclarationStatement
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: type
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.VariableDeclarationStatement
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: fragments
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.VariableDeclarationStatement
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.WhileStatement
+NODE TYPE ID: 61
+----------------------------------------
+PROPERTY #1
+ID: expression
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.WhileStatement
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: body
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.WhileStatement
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.InstanceofExpression
+NODE TYPE ID: 62
+----------------------------------------
+PROPERTY #1
+ID: leftOperand
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.InstanceofExpression
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: rightOperand
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.InstanceofExpression
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.LineComment
+NODE TYPE ID: 63
+----------------------------------------
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.BlockComment
+NODE TYPE ID: 64
+----------------------------------------
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.TagElement
+NODE TYPE ID: 65
+----------------------------------------
+PROPERTY #1
+ID: tagName
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.TagElement
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: fragments
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.TagElement
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.TextElement
+NODE TYPE ID: 66
+----------------------------------------
+PROPERTY #1
+ID: text
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.TextElement
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.MemberRef
+NODE TYPE ID: 67
+----------------------------------------
+PROPERTY #1
+ID: qualifier
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.MemberRef
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.MemberRef
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.MethodRef
+NODE TYPE ID: 68
+----------------------------------------
+PROPERTY #1
+ID: qualifier
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodRef
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodRef
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: parameters
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodRef
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.MethodRefParameter
+NODE TYPE ID: 69
+----------------------------------------
+PROPERTY #1
+ID: type
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodRefParameter
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: varargs
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodRefParameter
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodRefParameter
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.EnhancedForStatement
+NODE TYPE ID: 70
+----------------------------------------
+PROPERTY #1
+ID: parameter
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.EnhancedForStatement
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: expression
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.EnhancedForStatement
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: body
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.EnhancedForStatement
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.EnumDeclaration
+NODE TYPE ID: 71
+----------------------------------------
+PROPERTY #1
+ID: javadoc
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.EnumDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: modifiers
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.EnumDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.EnumDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #4
+ID: superInterfaceTypes
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.EnumDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #5
+ID: enumConstants
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.EnumDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #6
+ID: bodyDeclarations
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.EnumDeclaration
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.EnumConstantDeclaration
+NODE TYPE ID: 72
+----------------------------------------
+PROPERTY #1
+ID: javadoc
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.EnumConstantDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: modifiers
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.EnumConstantDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.EnumConstantDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #4
+ID: arguments
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.EnumConstantDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #5
+ID: anonymousClassDeclaration
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.EnumConstantDeclaration
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.TypeParameter
+NODE TYPE ID: 73
+----------------------------------------
+PROPERTY #1
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeParameter
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: typeBounds
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeParameter
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.ParameterizedType
+NODE TYPE ID: 74
+----------------------------------------
+PROPERTY #1
+ID: type
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.ParameterizedType
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: typeArguments
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.ParameterizedType
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.QualifiedType
+NODE TYPE ID: 75
+----------------------------------------
+PROPERTY #1
+ID: qualifier
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.QualifiedType
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.QualifiedType
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.WildcardType
+NODE TYPE ID: 76
+----------------------------------------
+PROPERTY #1
+ID: bound
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.WildcardType
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: upperBound
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.WildcardType
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.NormalAnnotation
+NODE TYPE ID: 77
+----------------------------------------
+PROPERTY #1
+ID: typeName
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.NormalAnnotation
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: values
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.NormalAnnotation
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.MarkerAnnotation
+NODE TYPE ID: 78
+----------------------------------------
+PROPERTY #1
+ID: typeName
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.MarkerAnnotation
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.SingleMemberAnnotation
+NODE TYPE ID: 79
+----------------------------------------
+PROPERTY #1
+ID: typeName
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.SingleMemberAnnotation
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: value
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.SingleMemberAnnotation
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.MemberValuePair
+NODE TYPE ID: 80
+----------------------------------------
+PROPERTY #1
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.MemberValuePair
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: value
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.MemberValuePair
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.AnnotationTypeDeclaration
+NODE TYPE ID: 81
+----------------------------------------
+PROPERTY #1
+ID: javadoc
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.AnnotationTypeDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: modifiers
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.AnnotationTypeDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.AnnotationTypeDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #4
+ID: bodyDeclarations
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.AnnotationTypeDeclaration
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.AnnotationTypeMemberDeclaration
+NODE TYPE ID: 82
+----------------------------------------
+PROPERTY #1
+ID: javadoc
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.AnnotationTypeMemberDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #2
+ID: modifiers
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.AnnotationTypeMemberDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #3
+ID: type
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.AnnotationTypeMemberDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #4
+ID: name
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.AnnotationTypeMemberDeclaration
+DECLARATION: LOCAL
+
+PROPERTY #5
+ID: default
+KIND: CHILD
+OWNER CLASS: org.eclipse.jdt.core.dom.AnnotationTypeMemberDeclaration
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.Modifier
+NODE TYPE ID: 83
+----------------------------------------
+PROPERTY #1
+ID: keyword
+KIND: SIMPLE
+OWNER CLASS: org.eclipse.jdt.core.dom.Modifier
+DECLARATION: LOCAL
+
+----------------------------------------
+NODE CLASS: org.eclipse.jdt.core.dom.UnionType
+NODE TYPE ID: 84
+----------------------------------------
+PROPERTY #1
+ID: types
+KIND: CHILD_LIST
+OWNER CLASS: org.eclipse.jdt.core.dom.UnionType
+DECLARATION: LOCAL
+
+
+NODE SUMMARY
+============
+
+NODE: AnonymousClassDeclaration
+TYPE ID: 1
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: ArrayAccess
+TYPE ID: 2
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: ArrayCreation
+TYPE ID: 3
+TOTAL: 3
+LOCAL: 3
+INHERITED: 0
+
+NODE: ArrayInitializer
+TYPE ID: 4
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: ArrayType
+TYPE ID: 5
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: AssertStatement
+TYPE ID: 6
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: Assignment
+TYPE ID: 7
+TOTAL: 3
+LOCAL: 3
+INHERITED: 0
+
+NODE: Block
+TYPE ID: 8
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: BooleanLiteral
+TYPE ID: 9
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: BreakStatement
+TYPE ID: 10
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: CastExpression
+TYPE ID: 11
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: CatchClause
+TYPE ID: 12
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: CharacterLiteral
+TYPE ID: 13
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: ClassInstanceCreation
+TYPE ID: 14
+TOTAL: 5
+LOCAL: 5
+INHERITED: 0
+
+NODE: CompilationUnit
+TYPE ID: 15
+TOTAL: 3
+LOCAL: 3
+INHERITED: 0
+
+NODE: ConditionalExpression
+TYPE ID: 16
+TOTAL: 3
+LOCAL: 3
+INHERITED: 0
+
+NODE: ConstructorInvocation
+TYPE ID: 17
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: ContinueStatement
+TYPE ID: 18
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: DoStatement
+TYPE ID: 19
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: EmptyStatement
+TYPE ID: 20
+TOTAL: 0
+LOCAL: 0
+INHERITED: 0
+
+NODE: ExpressionStatement
+TYPE ID: 21
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: FieldAccess
+TYPE ID: 22
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: FieldDeclaration
+TYPE ID: 23
+TOTAL: 4
+LOCAL: 4
+INHERITED: 0
+
+NODE: ForStatement
+TYPE ID: 24
+TOTAL: 4
+LOCAL: 4
+INHERITED: 0
+
+NODE: IfStatement
+TYPE ID: 25
+TOTAL: 3
+LOCAL: 3
+INHERITED: 0
+
+NODE: ImportDeclaration
+TYPE ID: 26
+TOTAL: 3
+LOCAL: 3
+INHERITED: 0
+
+NODE: InfixExpression
+TYPE ID: 27
+TOTAL: 4
+LOCAL: 4
+INHERITED: 0
+
+NODE: Initializer
+TYPE ID: 28
+TOTAL: 3
+LOCAL: 3
+INHERITED: 0
+
+NODE: Javadoc
+TYPE ID: 29
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: LabeledStatement
+TYPE ID: 30
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: MethodDeclaration
+TYPE ID: 31
+TOTAL: 10
+LOCAL: 10
+INHERITED: 0
+
+NODE: MethodInvocation
+TYPE ID: 32
+TOTAL: 4
+LOCAL: 4
+INHERITED: 0
+
+NODE: NullLiteral
+TYPE ID: 33
+TOTAL: 0
+LOCAL: 0
+INHERITED: 0
+
+NODE: NumberLiteral
+TYPE ID: 34
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: PackageDeclaration
+TYPE ID: 35
+TOTAL: 3
+LOCAL: 3
+INHERITED: 0
+
+NODE: ParenthesizedExpression
+TYPE ID: 36
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: PostfixExpression
+TYPE ID: 37
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: PrefixExpression
+TYPE ID: 38
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: PrimitiveType
+TYPE ID: 39
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: QualifiedName
+TYPE ID: 40
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: ReturnStatement
+TYPE ID: 41
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: SimpleName
+TYPE ID: 42
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: SimpleType
+TYPE ID: 43
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: SingleVariableDeclaration
+TYPE ID: 44
+TOTAL: 6
+LOCAL: 6
+INHERITED: 0
+
+NODE: StringLiteral
+TYPE ID: 45
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: SuperConstructorInvocation
+TYPE ID: 46
+TOTAL: 3
+LOCAL: 3
+INHERITED: 0
+
+NODE: SuperFieldAccess
+TYPE ID: 47
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: SuperMethodInvocation
+TYPE ID: 48
+TOTAL: 4
+LOCAL: 4
+INHERITED: 0
+
+NODE: SwitchCase
+TYPE ID: 49
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: SwitchStatement
+TYPE ID: 50
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: SynchronizedStatement
+TYPE ID: 51
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: ThisExpression
+TYPE ID: 52
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: ThrowStatement
+TYPE ID: 53
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: TryStatement
+TYPE ID: 54
+TOTAL: 4
+LOCAL: 4
+INHERITED: 0
+
+NODE: TypeDeclaration
+TYPE ID: 55
+TOTAL: 8
+LOCAL: 8
+INHERITED: 0
+
+NODE: TypeDeclarationStatement
+TYPE ID: 56
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: TypeLiteral
+TYPE ID: 57
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: VariableDeclarationExpression
+TYPE ID: 58
+TOTAL: 3
+LOCAL: 3
+INHERITED: 0
+
+NODE: VariableDeclarationFragment
+TYPE ID: 59
+TOTAL: 3
+LOCAL: 3
+INHERITED: 0
+
+NODE: VariableDeclarationStatement
+TYPE ID: 60
+TOTAL: 3
+LOCAL: 3
+INHERITED: 0
+
+NODE: WhileStatement
+TYPE ID: 61
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: InstanceofExpression
+TYPE ID: 62
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: LineComment
+TYPE ID: 63
+TOTAL: 0
+LOCAL: 0
+INHERITED: 0
+
+NODE: BlockComment
+TYPE ID: 64
+TOTAL: 0
+LOCAL: 0
+INHERITED: 0
+
+NODE: TagElement
+TYPE ID: 65
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: TextElement
+TYPE ID: 66
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: MemberRef
+TYPE ID: 67
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: MethodRef
+TYPE ID: 68
+TOTAL: 3
+LOCAL: 3
+INHERITED: 0
+
+NODE: MethodRefParameter
+TYPE ID: 69
+TOTAL: 3
+LOCAL: 3
+INHERITED: 0
+
+NODE: EnhancedForStatement
+TYPE ID: 70
+TOTAL: 3
+LOCAL: 3
+INHERITED: 0
+
+NODE: EnumDeclaration
+TYPE ID: 71
+TOTAL: 6
+LOCAL: 6
+INHERITED: 0
+
+NODE: EnumConstantDeclaration
+TYPE ID: 72
+TOTAL: 5
+LOCAL: 5
+INHERITED: 0
+
+NODE: TypeParameter
+TYPE ID: 73
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: ParameterizedType
+TYPE ID: 74
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: QualifiedType
+TYPE ID: 75
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: WildcardType
+TYPE ID: 76
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: NormalAnnotation
+TYPE ID: 77
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: MarkerAnnotation
+TYPE ID: 78
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: SingleMemberAnnotation
+TYPE ID: 79
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: MemberValuePair
+TYPE ID: 80
+TOTAL: 2
+LOCAL: 2
+INHERITED: 0
+
+NODE: AnnotationTypeDeclaration
+TYPE ID: 81
+TOTAL: 4
+LOCAL: 4
+INHERITED: 0
+
+NODE: AnnotationTypeMemberDeclaration
+TYPE ID: 82
+TOTAL: 5
+LOCAL: 5
+INHERITED: 0
+
+NODE: Modifier
+TYPE ID: 83
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+NODE: UnionType
+TYPE ID: 84
+TOTAL: 1
+LOCAL: 1
+INHERITED: 0
+
+PROPERTY OWNER SUMMARY
+======================
+org.eclipse.jdt.core.dom.AnnotationTypeDeclaration : 4
+org.eclipse.jdt.core.dom.AnnotationTypeMemberDeclaration : 5
+org.eclipse.jdt.core.dom.AnonymousClassDeclaration : 1
+org.eclipse.jdt.core.dom.ArrayAccess : 2
+org.eclipse.jdt.core.dom.ArrayCreation : 3
+org.eclipse.jdt.core.dom.ArrayInitializer : 1
+org.eclipse.jdt.core.dom.ArrayType : 1
+org.eclipse.jdt.core.dom.AssertStatement : 2
+org.eclipse.jdt.core.dom.Assignment : 3
+org.eclipse.jdt.core.dom.Block : 1
+org.eclipse.jdt.core.dom.BooleanLiteral : 1
+org.eclipse.jdt.core.dom.BreakStatement : 1
+org.eclipse.jdt.core.dom.CastExpression : 2
+org.eclipse.jdt.core.dom.CatchClause : 2
+org.eclipse.jdt.core.dom.CharacterLiteral : 1
+org.eclipse.jdt.core.dom.ClassInstanceCreation : 5
+org.eclipse.jdt.core.dom.CompilationUnit : 3
+org.eclipse.jdt.core.dom.ConditionalExpression : 3
+org.eclipse.jdt.core.dom.ConstructorInvocation : 2
+org.eclipse.jdt.core.dom.ContinueStatement : 1
+org.eclipse.jdt.core.dom.DoStatement : 2
+org.eclipse.jdt.core.dom.EnhancedForStatement : 3
+org.eclipse.jdt.core.dom.EnumConstantDeclaration : 5
+org.eclipse.jdt.core.dom.EnumDeclaration : 6
+org.eclipse.jdt.core.dom.ExpressionStatement : 1
+org.eclipse.jdt.core.dom.FieldAccess : 2
+org.eclipse.jdt.core.dom.FieldDeclaration : 4
+org.eclipse.jdt.core.dom.ForStatement : 4
+org.eclipse.jdt.core.dom.IfStatement : 3
+org.eclipse.jdt.core.dom.ImportDeclaration : 3
+org.eclipse.jdt.core.dom.InfixExpression : 4
+org.eclipse.jdt.core.dom.Initializer : 3
+org.eclipse.jdt.core.dom.InstanceofExpression : 2
+org.eclipse.jdt.core.dom.Javadoc : 1
+org.eclipse.jdt.core.dom.LabeledStatement : 2
+org.eclipse.jdt.core.dom.MarkerAnnotation : 1
+org.eclipse.jdt.core.dom.MemberRef : 2
+org.eclipse.jdt.core.dom.MemberValuePair : 2
+org.eclipse.jdt.core.dom.MethodDeclaration : 10
+org.eclipse.jdt.core.dom.MethodInvocation : 4
+org.eclipse.jdt.core.dom.MethodRef : 3
+org.eclipse.jdt.core.dom.MethodRefParameter : 3
+org.eclipse.jdt.core.dom.Modifier : 1
+org.eclipse.jdt.core.dom.NormalAnnotation : 2
+org.eclipse.jdt.core.dom.NumberLiteral : 1
+org.eclipse.jdt.core.dom.PackageDeclaration : 3
+org.eclipse.jdt.core.dom.ParameterizedType : 2
+org.eclipse.jdt.core.dom.ParenthesizedExpression : 1
+org.eclipse.jdt.core.dom.PostfixExpression : 2
+org.eclipse.jdt.core.dom.PrefixExpression : 2
+org.eclipse.jdt.core.dom.PrimitiveType : 1
+org.eclipse.jdt.core.dom.QualifiedName : 2
+org.eclipse.jdt.core.dom.QualifiedType : 2
+org.eclipse.jdt.core.dom.ReturnStatement : 1
+org.eclipse.jdt.core.dom.SimpleName : 1
+org.eclipse.jdt.core.dom.SimpleType : 1
+org.eclipse.jdt.core.dom.SingleMemberAnnotation : 2
+org.eclipse.jdt.core.dom.SingleVariableDeclaration : 6
+org.eclipse.jdt.core.dom.StringLiteral : 1
+org.eclipse.jdt.core.dom.SuperConstructorInvocation : 3
+org.eclipse.jdt.core.dom.SuperFieldAccess : 2
+org.eclipse.jdt.core.dom.SuperMethodInvocation : 4
+org.eclipse.jdt.core.dom.SwitchCase : 1
+org.eclipse.jdt.core.dom.SwitchStatement : 2
+org.eclipse.jdt.core.dom.SynchronizedStatement : 2
+org.eclipse.jdt.core.dom.TagElement : 2
+org.eclipse.jdt.core.dom.TextElement : 1
+org.eclipse.jdt.core.dom.ThisExpression : 1
+org.eclipse.jdt.core.dom.ThrowStatement : 1
+org.eclipse.jdt.core.dom.TryStatement : 4
+org.eclipse.jdt.core.dom.TypeDeclaration : 8
+org.eclipse.jdt.core.dom.TypeDeclarationStatement : 1
+org.eclipse.jdt.core.dom.TypeLiteral : 1
+org.eclipse.jdt.core.dom.TypeParameter : 2
+org.eclipse.jdt.core.dom.UnionType : 1
+org.eclipse.jdt.core.dom.VariableDeclarationExpression : 3
+org.eclipse.jdt.core.dom.VariableDeclarationFragment : 3
+org.eclipse.jdt.core.dom.VariableDeclarationStatement : 3
+org.eclipse.jdt.core.dom.WhileStatement : 2
+org.eclipse.jdt.core.dom.WildcardType : 2
+
+========================================
+FINAL SUMMARY
+========================================
+Integer Constants Examined: 96
+Discovered Node Classes: 92
+Supported by JLS4: 84
+Unsupported by JLS4: 8
+Failed Node Extractions: 0
+
+Total Property Occurrences: 194
+Local Properties: 194
+Inherited Properties: 0
+
+Simple Properties: 23
+Child Properties: 116
+Child List Properties: 55
+
+CONSISTENCY CHECK
+-----------------
+Local + Inherited = 194
+Total = 194
+Property Check: PASS
+Property Kind Check: PASS
+Expected Supported Nodes: 84
+Node Count Check: PASS
+
+TEST COMPLETED.

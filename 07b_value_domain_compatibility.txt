@@ -1,0 +1,966 @@
+JDT VALUE DOMAIN COMPATIBILITY TEST
+==================================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+PURPOSE
+-------
+1. Discover API constants for four value domains.
+2. Generate Java source using each constant.
+3. Parse each source with JLS4 and Java 7.
+4. Record language compatibility for each constant.
+
+IMPORTANT
+---------
+API availability does not imply Java 7 compatibility.
+Each constant is tested in an appropriate source context.
+Parser compatibility does not prove semantic validity.
+
+
+========================================
+VALUE DOMAIN: Assignment.Operator
+VALUE TYPE: org.eclipse.jdt.core.dom.Assignment$Operator
+========================================
+API CONSTANT COUNT: 12
+
+----------------------------------------
+CONSTANT: ASSIGN
+API AVAILABLE: true
+CONSTANT VALUE: =
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        a = 1;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: BIT_AND_ASSIGN
+API AVAILABLE: true
+CONSTANT VALUE: &=
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        a &= 1;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: BIT_OR_ASSIGN
+API AVAILABLE: true
+CONSTANT VALUE: |=
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        a |= 1;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: BIT_XOR_ASSIGN
+API AVAILABLE: true
+CONSTANT VALUE: ^=
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        a ^= 1;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: DIVIDE_ASSIGN
+API AVAILABLE: true
+CONSTANT VALUE: /=
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        a /= 1;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: LEFT_SHIFT_ASSIGN
+API AVAILABLE: true
+CONSTANT VALUE: <<=
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        a <<= 1;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: MINUS_ASSIGN
+API AVAILABLE: true
+CONSTANT VALUE: -=
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        a -= 1;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: PLUS_ASSIGN
+API AVAILABLE: true
+CONSTANT VALUE: +=
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        a += 1;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: REMAINDER_ASSIGN
+API AVAILABLE: true
+CONSTANT VALUE: %=
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        a %= 1;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: RIGHT_SHIFT_SIGNED_ASSIGN
+API AVAILABLE: true
+CONSTANT VALUE: >>=
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        a >>= 1;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: RIGHT_SHIFT_UNSIGNED_ASSIGN
+API AVAILABLE: true
+CONSTANT VALUE: >>>=
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        a >>>= 1;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: TIMES_ASSIGN
+API AVAILABLE: true
+CONSTANT VALUE: *=
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        a *= 1;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+
+========================================
+VALUE DOMAIN: InfixExpression.Operator
+VALUE TYPE: org.eclipse.jdt.core.dom.InfixExpression$Operator
+========================================
+API CONSTANT COUNT: 19
+
+----------------------------------------
+CONSTANT: AND
+API AVAILABLE: true
+CONSTANT VALUE: &
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        int b = 2;
+        boolean result = a & b;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: CONDITIONAL_AND
+API AVAILABLE: true
+CONSTANT VALUE: &&
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        int b = 2;
+        boolean result = a && b;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: CONDITIONAL_OR
+API AVAILABLE: true
+CONSTANT VALUE: ||
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        int b = 2;
+        boolean result = a || b;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: DIVIDE
+API AVAILABLE: true
+CONSTANT VALUE: /
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        int b = 2;
+        boolean result = a / b;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: EQUALS
+API AVAILABLE: true
+CONSTANT VALUE: ==
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        int b = 2;
+        boolean result = a == b;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: GREATER
+API AVAILABLE: true
+CONSTANT VALUE: >
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        int b = 2;
+        boolean result = a > b;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: GREATER_EQUALS
+API AVAILABLE: true
+CONSTANT VALUE: >=
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        int b = 2;
+        boolean result = a >= b;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: LEFT_SHIFT
+API AVAILABLE: true
+CONSTANT VALUE: <<
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        int b = 2;
+        boolean result = a << b;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: LESS
+API AVAILABLE: true
+CONSTANT VALUE: <
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        int b = 2;
+        boolean result = a < b;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: LESS_EQUALS
+API AVAILABLE: true
+CONSTANT VALUE: <=
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        int b = 2;
+        boolean result = a <= b;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: MINUS
+API AVAILABLE: true
+CONSTANT VALUE: -
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        int b = 2;
+        boolean result = a - b;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: NOT_EQUALS
+API AVAILABLE: true
+CONSTANT VALUE: !=
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        int b = 2;
+        boolean result = a != b;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: OR
+API AVAILABLE: true
+CONSTANT VALUE: |
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        int b = 2;
+        boolean result = a | b;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: PLUS
+API AVAILABLE: true
+CONSTANT VALUE: +
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        int b = 2;
+        boolean result = a + b;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: REMAINDER
+API AVAILABLE: true
+CONSTANT VALUE: %
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        int b = 2;
+        boolean result = a % b;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: RIGHT_SHIFT_SIGNED
+API AVAILABLE: true
+CONSTANT VALUE: >>
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        int b = 2;
+        boolean result = a >> b;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: RIGHT_SHIFT_UNSIGNED
+API AVAILABLE: true
+CONSTANT VALUE: >>>
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        int b = 2;
+        boolean result = a >>> b;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: TIMES
+API AVAILABLE: true
+CONSTANT VALUE: *
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        int b = 2;
+        boolean result = a * b;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: XOR
+API AVAILABLE: true
+CONSTANT VALUE: ^
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+        int a = 1;
+        int b = 2;
+        boolean result = a ^ b;
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+
+========================================
+VALUE DOMAIN: PrimitiveType.Code
+VALUE TYPE: org.eclipse.jdt.core.dom.PrimitiveType$Code
+========================================
+API CONSTANT COUNT: 9
+
+----------------------------------------
+CONSTANT: BOOLEAN
+API AVAILABLE: true
+CONSTANT VALUE: boolean
+TEST SOURCE:
+package test;
+class Sample {
+    boolean value;
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: BYTE
+API AVAILABLE: true
+CONSTANT VALUE: byte
+TEST SOURCE:
+package test;
+class Sample {
+    byte value;
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: CHAR
+API AVAILABLE: true
+CONSTANT VALUE: char
+TEST SOURCE:
+package test;
+class Sample {
+    char value;
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: DOUBLE
+API AVAILABLE: true
+CONSTANT VALUE: double
+TEST SOURCE:
+package test;
+class Sample {
+    double value;
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: FLOAT
+API AVAILABLE: true
+CONSTANT VALUE: float
+TEST SOURCE:
+package test;
+class Sample {
+    float value;
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: INT
+API AVAILABLE: true
+CONSTANT VALUE: int
+TEST SOURCE:
+package test;
+class Sample {
+    int value;
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: LONG
+API AVAILABLE: true
+CONSTANT VALUE: long
+TEST SOURCE:
+package test;
+class Sample {
+    long value;
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: SHORT
+API AVAILABLE: true
+CONSTANT VALUE: short
+TEST SOURCE:
+package test;
+class Sample {
+    short value;
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: VOID
+API AVAILABLE: true
+CONSTANT VALUE: void
+TEST SOURCE:
+package test;
+class Sample {
+    void test() {
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+
+========================================
+VALUE DOMAIN: Modifier.ModifierKeyword
+VALUE TYPE: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword
+========================================
+API CONSTANT COUNT: 12
+
+----------------------------------------
+CONSTANT: ABSTRACT_KEYWORD
+API AVAILABLE: true
+CONSTANT VALUE: abstract
+TEST SOURCE:
+package test;
+abstract class Sample {
+    abstract void test();
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: DEFAULT_KEYWORD
+API AVAILABLE: true
+CONSTANT VALUE: default
+TEST SOURCE:
+package test;
+interface Sample {
+    default void test() {
+    }
+}
+
+EXPECTED ERRORS: true
+PARSER ERROR: Default methods are allowed only at source level 1.8 or above
+ERROR LINE: 3
+PARSER ERROR COUNT: 1
+JLS4 COMPATIBLE: false
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: FINAL_KEYWORD
+API AVAILABLE: true
+CONSTANT VALUE: final
+TEST SOURCE:
+package test;
+class Sample {
+    final int value;
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: NATIVE_KEYWORD
+API AVAILABLE: true
+CONSTANT VALUE: native
+TEST SOURCE:
+package test;
+class Sample {
+    native void test();
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: PRIVATE_KEYWORD
+API AVAILABLE: true
+CONSTANT VALUE: private
+TEST SOURCE:
+package test;
+class Sample {
+    private int value;
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: PROTECTED_KEYWORD
+API AVAILABLE: true
+CONSTANT VALUE: protected
+TEST SOURCE:
+package test;
+class Sample {
+    protected int value;
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: PUBLIC_KEYWORD
+API AVAILABLE: true
+CONSTANT VALUE: public
+TEST SOURCE:
+package test;
+class Sample {
+    public int value;
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: STATIC_KEYWORD
+API AVAILABLE: true
+CONSTANT VALUE: static
+TEST SOURCE:
+package test;
+class Sample {
+    static int value;
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: STRICTFP_KEYWORD
+API AVAILABLE: true
+CONSTANT VALUE: strictfp
+TEST SOURCE:
+package test;
+strictfp class Sample {
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: SYNCHRONIZED_KEYWORD
+API AVAILABLE: true
+CONSTANT VALUE: synchronized
+TEST SOURCE:
+package test;
+class Sample {
+    synchronized void test() {
+    }
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: TRANSIENT_KEYWORD
+API AVAILABLE: true
+CONSTANT VALUE: transient
+TEST SOURCE:
+package test;
+class Sample {
+    transient int value;
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+----------------------------------------
+CONSTANT: VOLATILE_KEYWORD
+API AVAILABLE: true
+CONSTANT VALUE: volatile
+TEST SOURCE:
+package test;
+class Sample {
+    volatile int value;
+}
+
+EXPECTED ERRORS: false
+PARSER ERROR COUNT: 0
+JLS4 COMPATIBLE: true
+TEST RESULT: PASS
+
+
+========================================
+FINAL SUMMARY
+========================================
+AST LEVEL: JLS4
+JAVA SOURCE LEVEL: 1.7
+
+ASSIGNMENT CONSTANTS: 12
+INFIX CONSTANTS: 19
+PRIMITIVE TYPE CONSTANTS: 9
+MODIFIER CONSTANTS: 12
+
+TOTAL API CONSTANTS: 52
+TESTED CONSTANTS: 52
+JLS4 COMPATIBLE: 51
+JLS4 INCOMPATIBLE: 1
+TOTAL PARSER ERRORS: 1
+FAILED TESTS: 0
+
+CONSTANT COUNT CHECK: PASS
+TEST COUNT CHECK: PASS
+========================================

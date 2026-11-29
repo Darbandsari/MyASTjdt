@@ -1,0 +1,394 @@
+JDT TYPE PARAMETER AND BOUNDS TEST
+==================================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+----------------------------------------
+TEST: 01 - TYPE PARAMETER WITHOUT EXPLICIT BOUND
+----------------------------------------
+SOURCE:
+class Box<T> {
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+TYPE PARAMETER #1
+TEXT: T
+NODE CLASS: TypeParameter
+NODE TYPE ID: 73
+NAME:
+  CLASS: SimpleName
+  TEXT: T
+BOUND COUNT: 0
+PARENT:
+  CLASS: TypeDeclaration
+  PROPERTY ID: typeParameters
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: name
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: SimpleName
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeBounds
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+----------------------------------------
+TEST: 02 - SINGLE TYPE BOUND
+----------------------------------------
+SOURCE:
+class NumberBox<T extends Number> {
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+TYPE PARAMETER #2
+TEXT: T extends Number
+NODE CLASS: TypeParameter
+NODE TYPE ID: 73
+NAME:
+  CLASS: SimpleName
+  TEXT: T
+BOUND COUNT: 1
+BOUND #0
+  CLASS: SimpleType
+  TEXT: Number
+PARENT:
+  CLASS: TypeDeclaration
+  PROPERTY ID: typeParameters
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: name
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: SimpleName
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeBounds
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+----------------------------------------
+TEST: 03 - MULTIPLE TYPE PARAMETERS
+----------------------------------------
+SOURCE:
+class Pair<K, V> {
+    K first;
+    V second;
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+TYPE PARAMETER #3
+TEXT: K
+NODE CLASS: TypeParameter
+NODE TYPE ID: 73
+NAME:
+  CLASS: SimpleName
+  TEXT: K
+BOUND COUNT: 0
+PARENT:
+  CLASS: TypeDeclaration
+  PROPERTY ID: typeParameters
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: name
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: SimpleName
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeBounds
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+TYPE PARAMETER #4
+TEXT: V
+NODE CLASS: TypeParameter
+NODE TYPE ID: 73
+NAME:
+  CLASS: SimpleName
+  TEXT: V
+BOUND COUNT: 0
+PARENT:
+  CLASS: TypeDeclaration
+  PROPERTY ID: typeParameters
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: name
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: SimpleName
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeBounds
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+----------------------------------------
+TEST: 04 - MULTIPLE TYPE BOUNDS
+----------------------------------------
+SOURCE:
+class Sample<T extends Number & Comparable<T>> {
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+TYPE PARAMETER #5
+TEXT: T extends Number & Comparable<T>
+NODE CLASS: TypeParameter
+NODE TYPE ID: 73
+NAME:
+  CLASS: SimpleName
+  TEXT: T
+BOUND COUNT: 2
+BOUND #0
+  CLASS: SimpleType
+  TEXT: Number
+BOUND #1
+  CLASS: ParameterizedType
+  TEXT: Comparable<T>
+PARENT:
+  CLASS: TypeDeclaration
+  PROPERTY ID: typeParameters
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: name
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: SimpleName
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeBounds
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+----------------------------------------
+TEST: 05 - GENERIC INTERFACE
+----------------------------------------
+SOURCE:
+interface Repository<T, ID extends Number> {
+    T find(ID id);
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+TYPE PARAMETER #6
+TEXT: T
+NODE CLASS: TypeParameter
+NODE TYPE ID: 73
+NAME:
+  CLASS: SimpleName
+  TEXT: T
+BOUND COUNT: 0
+PARENT:
+  CLASS: TypeDeclaration
+  PROPERTY ID: typeParameters
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: name
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: SimpleName
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeBounds
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+TYPE PARAMETER #7
+TEXT: ID extends Number
+NODE CLASS: TypeParameter
+NODE TYPE ID: 73
+NAME:
+  CLASS: SimpleName
+  TEXT: ID
+BOUND COUNT: 1
+BOUND #0
+  CLASS: SimpleType
+  TEXT: Number
+PARENT:
+  CLASS: TypeDeclaration
+  PROPERTY ID: typeParameters
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: name
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: SimpleName
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeBounds
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+----------------------------------------
+TEST: 06 - GENERIC METHOD
+----------------------------------------
+SOURCE:
+class Sample {
+    <T extends Number> T convert(T value) {
+        return value;
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+TYPE PARAMETER #8
+TEXT: T extends Number
+NODE CLASS: TypeParameter
+NODE TYPE ID: 73
+NAME:
+  CLASS: SimpleName
+  TEXT: T
+BOUND COUNT: 1
+BOUND #0
+  CLASS: SimpleType
+  TEXT: Number
+PARENT:
+  CLASS: MethodDeclaration
+  PROPERTY ID: typeParameters
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: name
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: SimpleName
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeBounds
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+----------------------------------------
+TEST: 07 - GENERIC CONSTRUCTOR
+----------------------------------------
+SOURCE:
+class Sample {
+    <T> Sample(T value) {
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+TYPE PARAMETER #9
+TEXT: T
+NODE CLASS: TypeParameter
+NODE TYPE ID: 73
+NAME:
+  CLASS: SimpleName
+  TEXT: T
+BOUND COUNT: 0
+PARENT:
+  CLASS: MethodDeclaration
+  PROPERTY ID: typeParameters
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: name
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: SimpleName
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeBounds
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+----------------------------------------
+TEST: 08 - NESTED GENERIC BOUNDS
+----------------------------------------
+SOURCE:
+class Sample<T extends Comparable<? super T>> {
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+TYPE PARAMETER #10
+TEXT: T extends Comparable<? super T>
+NODE CLASS: TypeParameter
+NODE TYPE ID: 73
+NAME:
+  CLASS: SimpleName
+  TEXT: T
+BOUND COUNT: 1
+BOUND #0
+  CLASS: ParameterizedType
+  TEXT: Comparable<? super T>
+PARENT:
+  CLASS: TypeDeclaration
+  PROPERTY ID: typeParameters
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: name
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: SimpleName
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeBounds
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+
+========================================
+FINAL SUMMARY
+========================================
+TOTAL TESTS: 8
+SUCCESSFUL TESTS: 8
+FAILED TESTS: 0
+TOTAL TYPE PARAMETERS: 10
+TOTAL BOUNDS: 6
+TOTAL PARSER ERRORS: 0
+TOTAL PARSER WARNINGS: 0
+
+TEST EXECUTION CHECK: PASS
+PARSER ERROR CHECK: PASS
+========================================

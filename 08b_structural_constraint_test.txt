@@ -1,0 +1,103 @@
+JDT STRUCTURAL CONSTRAINT TEST
+==============================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+PURPOSE
+-------
+Test runtime structural constraints enforced by ASTNode property modification.
+
+
+----------------------------------------
+TEST: 01 - VALID CHILD VALUE
+EXPECTED: ACCEPT
+ACTUAL: ACCEPT
+RESULT: PASS
+
+----------------------------------------
+TEST: 02 - WRONG CHILD VALUE TYPE
+EXPECTED: REJECT
+ACTUAL: REJECT
+EXCEPTION: java.lang.ClassCastException
+MESSAGE: class java.lang.String cannot be cast to class org.eclipse.jdt.core.dom.ASTNode (java.lang.String is in module java.base of loader 'bootstrap'; org.eclipse.jdt.core.dom.ASTNode is in unnamed module of loader 'app')
+RESULT: PASS
+
+----------------------------------------
+TEST: 03 - NULL MANDATORY CHILD
+EXPECTED: REJECT
+ACTUAL: REJECT
+EXCEPTION: java.lang.IllegalArgumentException
+MESSAGE: null
+RESULT: PASS
+
+----------------------------------------
+TEST: 04 - NULL OPTIONAL CHILD
+EXPECTED: ACCEPT
+ACTUAL: ACCEPT
+RESULT: PASS
+
+----------------------------------------
+TEST: 05 - WRONG DESCRIPTOR OWNER
+EXPECTED: REJECT
+ACTUAL: REJECT
+EXCEPTION: java.lang.RuntimeException
+MESSAGE: Node does not have this property
+RESULT: PASS
+
+----------------------------------------
+TEST: 06 - CHILD FROM DIFFERENT AST
+EXPECTED: REJECT
+ACTUAL: REJECT
+EXCEPTION: java.lang.IllegalArgumentException
+MESSAGE: null
+RESULT: PASS
+
+----------------------------------------
+TEST: 07 - CHILD ALREADY HAS PARENT
+EXPECTED: REJECT
+ACTUAL: REJECT
+EXCEPTION: java.lang.IllegalArgumentException
+MESSAGE: null
+RESULT: PASS
+
+----------------------------------------
+TEST: 08 - WRONG CHILD LIST ELEMENT
+EXPECTED: REJECT
+ACTUAL: REJECT
+EXCEPTION: java.lang.ClassCastException
+MESSAGE: null
+RESULT: PASS
+
+----------------------------------------
+TEST: 09 - CHILD LIST CYCLE
+EXPECTED: REJECT
+ACTUAL: REJECT
+EXCEPTION: java.lang.IllegalArgumentException
+MESSAGE: null
+RESULT: PASS
+
+----------------------------------------
+TEST: 10 - NODE ALREADY ATTACHED ELSEWHERE
+EXPECTED: REJECT
+ACTUAL: REJECT
+EXCEPTION: java.lang.IllegalArgumentException
+MESSAGE: null
+RESULT: PASS
+
+
+========================================
+FINAL SUMMARY
+========================================
+TOTAL TESTS: 10
+PASSED TESTS: 10
+FAILED TESTS: 0
+
+TEST STATUS: PASS
+
+IMPORTANT:
+This test examines structural modification behavior.
+It does not establish Java semantic correctness.
+It does not establish all possible property dependencies.
+========================================

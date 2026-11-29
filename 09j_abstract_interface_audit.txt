@@ -1,0 +1,91 @@
+JDT ABSTRACT AND INTERFACE AUDIT
+=================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+JAVA 7 SUPPORTED NODE RANGE: 1..84
+
+CONCRETE NODE CLASS CHECK
+-------------------------
+Expected nodes: 84
+Resolved nodes: 84
+Unresolved nodes: 0
+
+ABSTRACT BASE CLASS CHECK
+-------------------------
+CLASS: ASTNode
+Is Abstract: true
+Superclass: Object
+
+CLASS: Expression
+Is Abstract: true
+Superclass: ASTNode
+
+CLASS: Statement
+Is Abstract: true
+Superclass: ASTNode
+
+CLASS: Type
+Is Abstract: true
+Superclass: ASTNode
+
+CLASS: AnnotatableType
+Is Abstract: true
+Superclass: Type
+
+CLASS: BodyDeclaration
+Is Abstract: true
+Superclass: ASTNode
+
+CLASS: AbstractTypeDeclaration
+Is Abstract: true
+Superclass: BodyDeclaration
+
+CLASS: VariableDeclaration
+Is Abstract: true
+Superclass: ASTNode
+
+CLASS: Comment
+Is Abstract: true
+Superclass: ASTNode
+
+CLASS: Annotation
+Is Abstract: true
+Superclass: Expression
+
+CLASS: Name
+Is Abstract: true
+Superclass: Expression
+
+CLASS: MethodReference
+Is Abstract: true
+Superclass: Expression
+
+Expected abstract bases: 12
+Confirmed abstract bases: 12
+Invalid or missing bases: 0
+
+PROPERTY INTERFACE CHECK
+------------------------
+INTERFACE: IExtendedModifier
+Is Interface: true
+Assignable AST Node Classes:
+  NormalAnnotation
+  MarkerAnnotation
+  SingleMemberAnnotation
+  Modifier
+Implementor count: 4
+
+INTERFACE: IDocElement
+Is Interface: true
+Assignable AST Node Classes:
+  QualifiedName
+  SimpleName
+  TagElement
+  TextElement
+  MemberRef
+  MethodRef
+Implementor count: 6
+
+FINAL RESULT
+------------
+PASS

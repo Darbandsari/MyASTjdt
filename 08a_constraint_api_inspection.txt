@@ -1,0 +1,283 @@
+JDT CONSTRAINT API INSPECTION
+=============================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+PURPOSE
+-------
+Inspect public API methods related to structural property metadata, validation and AST modification.
+
+
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+----------------------------------------
+PUBLIC METHOD COUNT: 6
+
+METHOD #1
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public final boolean isChildListProperty()
+
+METHOD #2
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public final boolean isChildProperty()
+
+METHOD #3
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public final boolean isSimpleProperty()
+
+METHOD #4
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public final java.lang.Class getNodeClass()
+
+METHOD #5
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public final java.lang.String getId()
+
+METHOD #6
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public java.lang.String toString()
+
+
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.SimplePropertyDescriptor
+----------------------------------------
+PUBLIC METHOD COUNT: 8
+
+METHOD #1
+DECLARED BY: org.eclipse.jdt.core.dom.SimplePropertyDescriptor
+SIGNATURE: public boolean isMandatory()
+
+METHOD #2
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public final boolean isChildListProperty()
+
+METHOD #3
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public final boolean isChildProperty()
+
+METHOD #4
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public final boolean isSimpleProperty()
+
+METHOD #5
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public final java.lang.Class getNodeClass()
+
+METHOD #6
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public final java.lang.String getId()
+
+METHOD #7
+DECLARED BY: org.eclipse.jdt.core.dom.SimplePropertyDescriptor
+SIGNATURE: public java.lang.Class getValueType()
+
+METHOD #8
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public java.lang.String toString()
+
+
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.ChildPropertyDescriptor
+----------------------------------------
+PUBLIC METHOD COUNT: 9
+
+METHOD #1
+DECLARED BY: org.eclipse.jdt.core.dom.ChildPropertyDescriptor
+SIGNATURE: public final boolean cycleRisk()
+
+METHOD #2
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public final boolean isChildListProperty()
+
+METHOD #3
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public final boolean isChildProperty()
+
+METHOD #4
+DECLARED BY: org.eclipse.jdt.core.dom.ChildPropertyDescriptor
+SIGNATURE: public final boolean isMandatory()
+
+METHOD #5
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public final boolean isSimpleProperty()
+
+METHOD #6
+DECLARED BY: org.eclipse.jdt.core.dom.ChildPropertyDescriptor
+SIGNATURE: public final java.lang.Class getChildType()
+
+METHOD #7
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public final java.lang.Class getNodeClass()
+
+METHOD #8
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public final java.lang.String getId()
+
+METHOD #9
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public java.lang.String toString()
+
+
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.ChildListPropertyDescriptor
+----------------------------------------
+PUBLIC METHOD COUNT: 8
+
+METHOD #1
+DECLARED BY: org.eclipse.jdt.core.dom.ChildListPropertyDescriptor
+SIGNATURE: public final boolean cycleRisk()
+
+METHOD #2
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public final boolean isChildListProperty()
+
+METHOD #3
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public final boolean isChildProperty()
+
+METHOD #4
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public final boolean isSimpleProperty()
+
+METHOD #5
+DECLARED BY: org.eclipse.jdt.core.dom.ChildListPropertyDescriptor
+SIGNATURE: public final java.lang.Class getElementType()
+
+METHOD #6
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public final java.lang.Class getNodeClass()
+
+METHOD #7
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public final java.lang.String getId()
+
+METHOD #8
+DECLARED BY: org.eclipse.jdt.core.dom.StructuralPropertyDescriptor
+SIGNATURE: public java.lang.String toString()
+
+
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.ASTNode
+----------------------------------------
+PUBLIC METHOD COUNT: 26
+
+METHOD #1
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final boolean equals(java.lang.Object)
+
+METHOD #2
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final boolean subtreeMatch(org.eclipse.jdt.core.dom.ASTMatcher, java.lang.Object)
+
+METHOD #3
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final int getFlags()
+
+METHOD #4
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final int getLength()
+
+METHOD #5
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final int getNodeType()
+
+METHOD #6
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final int getStartPosition()
+
+METHOD #7
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final int hashCode()
+
+METHOD #8
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final int subtreeBytes()
+
+METHOD #9
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final java.lang.Object getProperty(java.lang.String)
+
+METHOD #10
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final java.lang.Object getStructuralProperty(org.eclipse.jdt.core.dom.StructuralPropertyDescriptor)
+
+METHOD #11
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final java.lang.String toString()
+
+METHOD #12
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final java.util.List structuralPropertiesForType()
+
+METHOD #13
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final java.util.Map properties()
+
+METHOD #14
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final org.eclipse.jdt.core.dom.AST getAST()
+
+METHOD #15
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final org.eclipse.jdt.core.dom.ASTNode getParent()
+
+METHOD #16
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final org.eclipse.jdt.core.dom.ASTNode getRoot()
+
+METHOD #17
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final org.eclipse.jdt.core.dom.StructuralPropertyDescriptor getLocationInParent()
+
+METHOD #18
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final void accept(org.eclipse.jdt.core.dom.ASTVisitor)
+
+METHOD #19
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final void delete()
+
+METHOD #20
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final void setFlags(int)
+
+METHOD #21
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final void setProperty(java.lang.String, java.lang.Object)
+
+METHOD #22
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final void setSourceRange(int, int)
+
+METHOD #23
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public final void setStructuralProperty(org.eclipse.jdt.core.dom.StructuralPropertyDescriptor, java.lang.Object)
+
+METHOD #24
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public static java.lang.Class nodeClassForType(int)
+
+METHOD #25
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public static java.util.List copySubtrees(org.eclipse.jdt.core.dom.AST, java.util.List)
+
+METHOD #26
+DECLARED BY: org.eclipse.jdt.core.dom.ASTNode
+SIGNATURE: public static org.eclipse.jdt.core.dom.ASTNode copySubtree(org.eclipse.jdt.core.dom.AST, org.eclipse.jdt.core.dom.ASTNode)
+
+
+
+========================================
+FINAL SUMMARY
+========================================
+INSPECTED CLASSES: 5
+INSPECTED PUBLIC METHODS: 57
+
+INSPECTION STATUS: PASS
+NOTE:
+This test discovers public API methods only.
+It does not prove that no internal validation or semantic constraints exist.
+It does not modify AST nodes or execute parser tests.
+========================================

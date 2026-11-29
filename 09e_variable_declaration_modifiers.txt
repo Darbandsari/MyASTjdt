@@ -1,0 +1,86 @@
+JDT VARIABLE DECLARATION MODIFIERS TEST
+========================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+========================================
+PARSER DIAGNOSTICS
+========================================
+
+========================================
+VARIABLE DECLARATION EXPRESSIONS
+========================================
+----------------------------------------
+VARIABLE DECLARATION EXPRESSION #1
+TEXT: final int i=0
+TYPE: int
+MODIFIER COUNT: 1
+----------------------------------------
+MODIFIER ITEM #1
+NODE CLASS: Modifier
+NODE TEXT: final
+IS MODIFIER: true
+IS ANNOTATION: false
+MODIFIER KEYWORD: final
+FRAGMENT COUNT: 1
+PARENT NODE: ForStatement
+PARENT PROPERTY: initializers
+----------------------------------------
+VARIABLE DECLARATION EXPRESSION #2
+TEXT: @Deprecated int j=0
+TYPE: int
+MODIFIER COUNT: 1
+----------------------------------------
+MODIFIER ITEM #1
+NODE CLASS: MarkerAnnotation
+NODE TEXT: @Deprecated
+IS MODIFIER: false
+IS ANNOTATION: true
+ANNOTATION TYPE: MarkerAnnotation
+ANNOTATION NAME: Deprecated
+FRAGMENT COUNT: 1
+PARENT NODE: ForStatement
+PARENT PROPERTY: initializers
+----------------------------------------
+VARIABLE DECLARATION STATEMENT #1
+TEXT: final int value=10;
+
+TYPE: int
+MODIFIER COUNT: 1
+----------------------------------------
+MODIFIER ITEM #1
+NODE CLASS: Modifier
+NODE TEXT: final
+IS MODIFIER: true
+IS ANNOTATION: false
+MODIFIER KEYWORD: final
+FRAGMENT COUNT: 1
+PARENT NODE: Block
+PARENT PROPERTY: statements
+----------------------------------------
+VARIABLE DECLARATION STATEMENT #2
+TEXT: @Deprecated int oldValue=20;
+
+TYPE: int
+MODIFIER COUNT: 1
+----------------------------------------
+MODIFIER ITEM #1
+NODE CLASS: MarkerAnnotation
+NODE TEXT: @Deprecated
+IS MODIFIER: false
+IS ANNOTATION: true
+ANNOTATION TYPE: MarkerAnnotation
+ANNOTATION NAME: Deprecated
+FRAGMENT COUNT: 1
+PARENT NODE: Block
+PARENT PROPERTY: statements
+
+========================================
+FINAL SUMMARY
+========================================
+VARIABLE DECLARATION EXPRESSION COUNT: 2
+VARIABLE DECLARATION STATEMENT COUNT: 2
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+FINAL RESULT: PASS

@@ -1,0 +1,75 @@
+JDT ARRAY ACCESS EXTENDED TEST
+==============================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+================================
+PARSER DIAGNOSTICS
+================================
+
+================================
+ARRAY ACCESS NODES
+================================
+--------------------------------
+ARRAY ACCESS #1
+TEXT: ((int[])object)[i]
+ARRAY NODE: ParenthesizedExpression
+ARRAY TEXT: ((int[])object)
+ARRAY INNER NODE: CastExpression
+ARRAY INNER TEXT: (int[])object
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+--------------------------------
+ARRAY ACCESS #2
+TEXT: a[flag ? i : j]
+ARRAY NODE: SimpleName
+ARRAY TEXT: a
+INDEX NODE: ConditionalExpression
+INDEX TEXT: flag ? i : j
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+--------------------------------
+ARRAY ACCESS #3
+TEXT: a[++i]
+ARRAY NODE: SimpleName
+ARRAY TEXT: a
+INDEX NODE: PrefixExpression
+INDEX TEXT: ++i
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+--------------------------------
+ARRAY ACCESS #4
+TEXT: a[i=2]
+ARRAY NODE: SimpleName
+ARRAY TEXT: a
+INDEX NODE: Assignment
+INDEX TEXT: i=2
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+--------------------------------
+ARRAY ACCESS #5
+TEXT: (new int[5])[i]
+ARRAY NODE: ParenthesizedExpression
+ARRAY TEXT: (new int[5])
+ARRAY INNER NODE: ArrayCreation
+ARRAY INNER TEXT: new int[5]
+ARRAY INNER NODE CONFIRMED: ArrayCreation
+INDEX NODE: SimpleName
+INDEX TEXT: i
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+================================
+FINAL SUMMARY
+================================
+ARRAY ACCESS NODE COUNT: 5
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+FINAL RESULT: PASS

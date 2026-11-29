@@ -1,0 +1,175 @@
+JDT CONTEXTUAL CONSTRAINT TEST
+========================================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+Compiler: javax.tools.JavaCompiler
+Compiler Target: --release 7
+JAVA VERSION: 11.0.13
+JAVA HOME: C:\Program Files\Android\Android Studio1\jre
+
+PURPOSE
+-------
+Test modifier combinations in Java 7.
+Compare JDT Parser and Java Compiler.
+Identify contextual modifier restrictions.
+
+COMPILER CLASS: com.sun.tools.javac.api.JavacTool
+
+----------------------------------------
+TEST: 1 - PUBLIC ABSTRACT CLASS
+----------------------------------------
+SOURCE:
+public abstract class Sample {}
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 2 - ABSTRACT FINAL CLASS
+----------------------------------------
+SOURCE:
+abstract final class Sample {}
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: illegal combination of modifiers: abstract and final
+LINE: 1
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 3 - PUBLIC STATIC FINAL FIELD
+----------------------------------------
+SOURCE:
+class Sample { public static final int VALUE = 10; }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 4 - ABSTRACT FINAL METHOD
+----------------------------------------
+SOURCE:
+abstract class Sample { abstract final void test(); }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: illegal combination of modifiers: abstract and final
+LINE: 1
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 5 - STATIC ABSTRACT METHOD
+----------------------------------------
+SOURCE:
+abstract class Sample { static abstract void test(); }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: illegal combination of modifiers: abstract and static
+LINE: 1
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 6 - PRIVATE ABSTRACT METHOD
+----------------------------------------
+SOURCE:
+abstract class Sample { private abstract void test(); }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: illegal combination of modifiers: abstract and private
+LINE: 1
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 7 - PUBLIC FINAL METHOD
+----------------------------------------
+SOURCE:
+class Sample { public final void test() {} }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+----------------------------------------
+TEST: 8 - SYNCHRONIZED ABSTRACT METHOD
+----------------------------------------
+SOURCE:
+abstract class Sample { synchronized abstract void test(); }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: illegal combination of modifiers: abstract and synchronized
+LINE: 1
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 9 - NATIVE ABSTRACT METHOD
+----------------------------------------
+SOURCE:
+abstract class Sample { native abstract void test(); }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+COMPILER ERROR: illegal combination of modifiers: abstract and native
+LINE: 1
+Compiler Errors: 1
+COMPILER RESULT: REJECTED
+
+----------------------------------------
+TEST: 10 - STATIC FINAL METHOD
+----------------------------------------
+SOURCE:
+class Sample { static final void test() {} }
+
+Parser Errors: 0
+PARSER RESULT: ACCEPTED
+
+Compiler Errors: 0
+COMPILER RESULT: ACCEPTED
+
+========================================
+FINAL SUMMARY
+========================================
+Total Tests: 10
+
+PARSER
+Accepted: 10
+Rejected: 0
+
+COMPILER
+Accepted: 4
+Rejected: 6
+Execution Failed: 0
+
+VALIDATION NOTES
+----------------
+Parser acceptance does not prove
+Java compilation validity.
+Compiler rejection indicates that
+the compiler executed and found errors.
+Compiler execution failure is reported
+separately from compilation rejection.
+
+END OF REPORT

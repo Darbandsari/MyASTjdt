@@ -1,0 +1,570 @@
+JDT TRY AND EXCEPTION STATEMENTS TEST
+========================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+
+========================================
+TEST 1 - TRY WITH SINGLE CATCH
+========================================
+SOURCE:
+class Sample {     void test() {         try {             work();         } catch (Exception e) {             handle(e);         }     }     void work() {}     void handle(Exception e) {} }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+AST NODE COUNTS
+----------------------------------------
+TryStatement: 1
+CatchClause: 1
+Resource VariableDeclarationExpression: 0
+Block: 5
+VariableDeclarationStatement: 0
+
+TRY STATEMENTS
+----------------------------------------
+
+TRY STATEMENT #1
+NODE CLASS: TryStatement
+TEXT: try {
+  work();
+}
+ catch (Exception e) {
+  handle(e);
+}
+BODY CLASS: Block
+BODY PARENT: TryStatement
+BODY LOCATION: body
+RESOURCE COUNT: 0
+CATCH COUNT: 1
+FINALLY: null
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+CATCH CLAUSES
+----------------------------------------
+
+CATCH CLAUSE #1
+NODE CLASS: CatchClause
+TEXT: catch (Exception e) {
+  handle(e);
+}
+EXCEPTION NODE: SingleVariableDeclaration
+EXCEPTION TYPE: SimpleType
+EXCEPTION TYPE TEXT: Exception
+EXCEPTION NAME: e
+CATCH BODY: Block
+CATCH BODY PARENT: CatchClause
+CATCH BODY LOCATION: body
+PARENT CLASS: TryStatement
+LOCATION IN PARENT: catchClauses
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+RESOURCE DECLARATIONS
+----------------------------------------
+
+EXPECTED COUNTS
+----------------------------------------
+Expected TryStatement: 1
+Expected CatchClause: 1
+Expected Resource VariableDeclarationExpression: 0
+Expected Block: 5
+
+COUNTS CORRECT: true
+PARSER CLEAN: true
+TEST RESULT: PASS
+
+========================================
+TEST 2 - TRY WITH MULTIPLE CATCH CLAUSES
+========================================
+SOURCE:
+class Sample {     void test() {         try {             work();         } catch (NullPointerException e) {             handleNull(e);         } catch (IllegalArgumentException e) {             handleArgument(e);         } catch (Exception e) {             handleOther(e);         }     }     void work() {}     void handleNull(Exception e) {}     void handleArgument(Exception e) {}     void handleOther(Exception e) {} }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+AST NODE COUNTS
+----------------------------------------
+TryStatement: 1
+CatchClause: 3
+Resource VariableDeclarationExpression: 0
+Block: 9
+VariableDeclarationStatement: 0
+
+TRY STATEMENTS
+----------------------------------------
+
+TRY STATEMENT #1
+NODE CLASS: TryStatement
+TEXT: try {
+  work();
+}
+ catch (NullPointerException e) {
+  handleNull(e);
+}
+catch (IllegalArgumentException e) {
+  handleArgument(e);
+}
+catch (Exception e) {
+  handleOther(e);
+}
+BODY CLASS: Block
+BODY PARENT: TryStatement
+BODY LOCATION: body
+RESOURCE COUNT: 0
+CATCH COUNT: 3
+FINALLY: null
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+CATCH CLAUSES
+----------------------------------------
+
+CATCH CLAUSE #1
+NODE CLASS: CatchClause
+TEXT: catch (NullPointerException e) {
+  handleNull(e);
+}
+EXCEPTION NODE: SingleVariableDeclaration
+EXCEPTION TYPE: SimpleType
+EXCEPTION TYPE TEXT: NullPointerException
+EXCEPTION NAME: e
+CATCH BODY: Block
+CATCH BODY PARENT: CatchClause
+CATCH BODY LOCATION: body
+PARENT CLASS: TryStatement
+LOCATION IN PARENT: catchClauses
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+CATCH CLAUSE #2
+NODE CLASS: CatchClause
+TEXT: catch (IllegalArgumentException e) {
+  handleArgument(e);
+}
+EXCEPTION NODE: SingleVariableDeclaration
+EXCEPTION TYPE: SimpleType
+EXCEPTION TYPE TEXT: IllegalArgumentException
+EXCEPTION NAME: e
+CATCH BODY: Block
+CATCH BODY PARENT: CatchClause
+CATCH BODY LOCATION: body
+PARENT CLASS: TryStatement
+LOCATION IN PARENT: catchClauses
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+CATCH CLAUSE #3
+NODE CLASS: CatchClause
+TEXT: catch (Exception e) {
+  handleOther(e);
+}
+EXCEPTION NODE: SingleVariableDeclaration
+EXCEPTION TYPE: SimpleType
+EXCEPTION TYPE TEXT: Exception
+EXCEPTION NAME: e
+CATCH BODY: Block
+CATCH BODY PARENT: CatchClause
+CATCH BODY LOCATION: body
+PARENT CLASS: TryStatement
+LOCATION IN PARENT: catchClauses
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+RESOURCE DECLARATIONS
+----------------------------------------
+
+EXPECTED COUNTS
+----------------------------------------
+Expected TryStatement: 1
+Expected CatchClause: 3
+Expected Resource VariableDeclarationExpression: 0
+Expected Block: 9
+
+COUNTS CORRECT: true
+PARSER CLEAN: true
+TEST RESULT: PASS
+
+========================================
+TEST 3 - TRY FINALLY WITHOUT CATCH
+========================================
+SOURCE:
+class Sample {     void test() {         try {             work();         } finally {             cleanup();         }     }     void work() {}     void cleanup() {} }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+AST NODE COUNTS
+----------------------------------------
+TryStatement: 1
+CatchClause: 0
+Resource VariableDeclarationExpression: 0
+Block: 5
+VariableDeclarationStatement: 0
+
+TRY STATEMENTS
+----------------------------------------
+
+TRY STATEMENT #1
+NODE CLASS: TryStatement
+TEXT: try {
+  work();
+}
+  finally {
+  cleanup();
+}
+BODY CLASS: Block
+BODY PARENT: TryStatement
+BODY LOCATION: body
+RESOURCE COUNT: 0
+CATCH COUNT: 0
+FINALLY: Block
+FINALLY PARENT: TryStatement
+FINALLY LOCATION: finally
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+CATCH CLAUSES
+----------------------------------------
+
+RESOURCE DECLARATIONS
+----------------------------------------
+
+EXPECTED COUNTS
+----------------------------------------
+Expected TryStatement: 1
+Expected CatchClause: 0
+Expected Resource VariableDeclarationExpression: 0
+Expected Block: 5
+
+COUNTS CORRECT: true
+PARSER CLEAN: true
+TEST RESULT: PASS
+
+========================================
+TEST 4 - TRY CATCH FINALLY
+========================================
+SOURCE:
+class Sample {     void test() {         try {             work();         } catch (Exception e) {             handle(e);         } finally {             cleanup();         }     }     void work() {}     void handle(Exception e) {}     void cleanup() {} }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+AST NODE COUNTS
+----------------------------------------
+TryStatement: 1
+CatchClause: 1
+Resource VariableDeclarationExpression: 0
+Block: 7
+VariableDeclarationStatement: 0
+
+TRY STATEMENTS
+----------------------------------------
+
+TRY STATEMENT #1
+NODE CLASS: TryStatement
+TEXT: try {
+  work();
+}
+ catch (Exception e) {
+  handle(e);
+}
+ finally {
+  cleanup();
+}
+BODY CLASS: Block
+BODY PARENT: TryStatement
+BODY LOCATION: body
+RESOURCE COUNT: 0
+CATCH COUNT: 1
+FINALLY: Block
+FINALLY PARENT: TryStatement
+FINALLY LOCATION: finally
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+CATCH CLAUSES
+----------------------------------------
+
+CATCH CLAUSE #1
+NODE CLASS: CatchClause
+TEXT: catch (Exception e) {
+  handle(e);
+}
+EXCEPTION NODE: SingleVariableDeclaration
+EXCEPTION TYPE: SimpleType
+EXCEPTION TYPE TEXT: Exception
+EXCEPTION NAME: e
+CATCH BODY: Block
+CATCH BODY PARENT: CatchClause
+CATCH BODY LOCATION: body
+PARENT CLASS: TryStatement
+LOCATION IN PARENT: catchClauses
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+RESOURCE DECLARATIONS
+----------------------------------------
+
+EXPECTED COUNTS
+----------------------------------------
+Expected TryStatement: 1
+Expected CatchClause: 1
+Expected Resource VariableDeclarationExpression: 0
+Expected Block: 7
+
+COUNTS CORRECT: true
+PARSER CLEAN: true
+TEST RESULT: PASS
+
+========================================
+TEST 5 - TRY WITH SINGLE RESOURCE
+========================================
+SOURCE:
+class Sample {     void test() throws Exception {         try (java.io.ByteArrayInputStream input =                  new java.io.ByteArrayInputStream(new byte[10])) {             input.read();         }     } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+AST NODE COUNTS
+----------------------------------------
+TryStatement: 1
+CatchClause: 0
+Resource VariableDeclarationExpression: 1
+Block: 2
+VariableDeclarationStatement: 0
+
+TRY STATEMENTS
+----------------------------------------
+
+TRY STATEMENT #1
+NODE CLASS: TryStatement
+TEXT: try (java.io.ByteArrayInputStream input=new java.io.ByteArrayInputStream(new byte[10])){
+  input.read();
+}
+BODY CLASS: Block
+BODY PARENT: TryStatement
+BODY LOCATION: body
+RESOURCE COUNT: 1
+CATCH COUNT: 0
+FINALLY: null
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+CATCH CLAUSES
+----------------------------------------
+
+RESOURCE DECLARATIONS
+----------------------------------------
+
+RESOURCE DECLARATION #1
+NODE CLASS: VariableDeclarationExpression
+TEXT: java.io.ByteArrayInputStream input=new java.io.ByteArrayInputStream(new byte[10])
+DECLARED TYPE: SimpleType
+DECLARED TYPE TEXT: java.io.ByteArrayInputStream
+FRAGMENT COUNT: 1
+FRAGMENT #1: input
+INITIALIZER: ClassInstanceCreation
+INITIALIZER TEXT: new java.io.ByteArrayInputStream(new byte[10])
+MODIFIER COUNT: 0
+PARENT CLASS: TryStatement
+LOCATION IN PARENT: resources
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+EXPECTED COUNTS
+----------------------------------------
+Expected TryStatement: 1
+Expected CatchClause: 0
+Expected Resource VariableDeclarationExpression: 1
+Expected Block: 2
+
+COUNTS CORRECT: true
+PARSER CLEAN: true
+TEST RESULT: PASS
+
+========================================
+TEST 6 - TRY WITH MULTIPLE RESOURCES
+========================================
+SOURCE:
+class Sample {     void test() throws Exception {         try (             java.io.ByteArrayInputStream first =                 new java.io.ByteArrayInputStream(new byte[10]);             java.io.ByteArrayInputStream second =                 new java.io.ByteArrayInputStream(new byte[20])         ) {             first.read();             second.read();         } catch (Exception e) {             handle(e);         } finally {             cleanup();         }     }     void handle(Exception e) {}     void cleanup() {} }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+AST NODE COUNTS
+----------------------------------------
+TryStatement: 1
+CatchClause: 1
+Resource VariableDeclarationExpression: 2
+Block: 6
+VariableDeclarationStatement: 0
+
+TRY STATEMENTS
+----------------------------------------
+
+TRY STATEMENT #1
+NODE CLASS: TryStatement
+TEXT: try (java.io.ByteArrayInputStream first=new java.io.ByteArrayInputStream(new byte[10]);java.io.ByteArrayInputStream second=new java.io.ByteArrayInputStream(new byte[20])){
+  first.read();
+  second.read();
+}
+ catch (Exception e) {
+  handle(e);
+}
+ finally {
+  cleanup();
+}
+BODY CLASS: Block
+BODY PARENT: TryStatement
+BODY LOCATION: body
+RESOURCE COUNT: 2
+CATCH COUNT: 1
+FINALLY: Block
+FINALLY PARENT: TryStatement
+FINALLY LOCATION: finally
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+CATCH CLAUSES
+----------------------------------------
+
+CATCH CLAUSE #1
+NODE CLASS: CatchClause
+TEXT: catch (Exception e) {
+  handle(e);
+}
+EXCEPTION NODE: SingleVariableDeclaration
+EXCEPTION TYPE: SimpleType
+EXCEPTION TYPE TEXT: Exception
+EXCEPTION NAME: e
+CATCH BODY: Block
+CATCH BODY PARENT: CatchClause
+CATCH BODY LOCATION: body
+PARENT CLASS: TryStatement
+LOCATION IN PARENT: catchClauses
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+RESOURCE DECLARATIONS
+----------------------------------------
+
+RESOURCE DECLARATION #1
+NODE CLASS: VariableDeclarationExpression
+TEXT: java.io.ByteArrayInputStream first=new java.io.ByteArrayInputStream(new byte[10])
+DECLARED TYPE: SimpleType
+DECLARED TYPE TEXT: java.io.ByteArrayInputStream
+FRAGMENT COUNT: 1
+FRAGMENT #1: first
+INITIALIZER: ClassInstanceCreation
+INITIALIZER TEXT: new java.io.ByteArrayInputStream(new byte[10])
+MODIFIER COUNT: 0
+PARENT CLASS: TryStatement
+LOCATION IN PARENT: resources
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+RESOURCE DECLARATION #2
+NODE CLASS: VariableDeclarationExpression
+TEXT: java.io.ByteArrayInputStream second=new java.io.ByteArrayInputStream(new byte[20])
+DECLARED TYPE: SimpleType
+DECLARED TYPE TEXT: java.io.ByteArrayInputStream
+FRAGMENT COUNT: 1
+FRAGMENT #1: second
+INITIALIZER: ClassInstanceCreation
+INITIALIZER TEXT: new java.io.ByteArrayInputStream(new byte[20])
+MODIFIER COUNT: 0
+PARENT CLASS: TryStatement
+LOCATION IN PARENT: resources
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+EXPECTED COUNTS
+----------------------------------------
+Expected TryStatement: 1
+Expected CatchClause: 1
+Expected Resource VariableDeclarationExpression: 2
+Expected Block: 6
+
+COUNTS CORRECT: true
+PARSER CLEAN: true
+TEST RESULT: PASS
+
+========================================
+TEST 7 - MULTI CATCH JAVA 7
+========================================
+SOURCE:
+class Sample {     void test() {         try {             work();         } catch (IllegalArgumentException |                  NullPointerException e) {             handle(e);         }     }     void work() {}     void handle(RuntimeException e) {} }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+AST NODE COUNTS
+----------------------------------------
+TryStatement: 1
+CatchClause: 1
+Resource VariableDeclarationExpression: 0
+Block: 5
+VariableDeclarationStatement: 0
+
+TRY STATEMENTS
+----------------------------------------
+
+TRY STATEMENT #1
+NODE CLASS: TryStatement
+TEXT: try {
+  work();
+}
+ catch (IllegalArgumentException|NullPointerException e) {
+  handle(e);
+}
+BODY CLASS: Block
+BODY PARENT: TryStatement
+BODY LOCATION: body
+RESOURCE COUNT: 0
+CATCH COUNT: 1
+FINALLY: null
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+CATCH CLAUSES
+----------------------------------------
+
+CATCH CLAUSE #1
+NODE CLASS: CatchClause
+TEXT: catch (IllegalArgumentException|NullPointerException e) {
+  handle(e);
+}
+EXCEPTION NODE: SingleVariableDeclaration
+EXCEPTION TYPE: UnionType
+EXCEPTION TYPE TEXT: IllegalArgumentException|NullPointerException
+EXCEPTION NAME: e
+CATCH BODY: Block
+CATCH BODY PARENT: CatchClause
+CATCH BODY LOCATION: body
+PARENT CLASS: TryStatement
+LOCATION IN PARENT: catchClauses
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+RESOURCE DECLARATIONS
+----------------------------------------
+
+EXPECTED COUNTS
+----------------------------------------
+Expected TryStatement: 1
+Expected CatchClause: 1
+Expected Resource VariableDeclarationExpression: 0
+Expected Block: 5
+
+COUNTS CORRECT: true
+PARSER CLEAN: true
+TEST RESULT: PASS
+
+========================================
+FINAL SUMMARY
+========================================
+TOTAL TESTS: 7
+PASSED: 7
+FAILED: 0
+
+RESULT: PASS

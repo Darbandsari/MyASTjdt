@@ -1,0 +1,309 @@
+# JDT CONSTRAINT ANALYSIS SUMMARY
+================================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+Runtime: Java 11
+Compiler: javax.tools.JavaCompiler
+Compiler Target: --release 7
+
+PURPOSE
+-------
+Consolidate the findings from Stage 8 experiments.
+
+Identify the different categories of constraints
+that affect Java AST structures and Java 7 validity.
+
+This report is an analysis of experimental evidence.
+It is not the final XML specification.
+
+----------------------------------------
+1. STRUCTURAL CONSTRAINTS
+----------------------------------------
+
+Source:
+08a_constraint_api_inspection.txt
+08b_structural_constraint_test.txt
+
+Findings:
+
+1. Structural properties have descriptors.
+2. Simple properties expose their value type.
+3. Child properties expose their expected child type.
+4. Child list properties expose their element type.
+5. Mandatory and optional metadata is available
+   for Simple and Child properties.
+6. Child and Child List assignments enforce type
+   compatibility.
+7. A child must belong to the same AST instance.
+8. A child cannot have multiple parents.
+9. AST structural cycles are rejected.
+10. A node cannot use a descriptor belonging
+    to another node type.
+
+XML Implications:
+
+- Record property kind.
+- Record expected child type.
+- Record list element type.
+- Record mandatory/optional metadata where available.
+- Record default values separately.
+- Do not infer list cardinality from empty lists.
+- Do not confuse schema type recursion with
+  cycles in an actual AST instance.
+
+----------------------------------------
+2. PROPERTY DEPENDENCY CONSTRAINTS
+----------------------------------------
+
+Source:
+08c_property_dependency_test.txt
+
+Findings:
+
+The tested combinations of these properties
+were accepted by AST setters:
+
+MethodDeclaration:
+- constructor
+- returnType2
+
+TypeDeclaration:
+- interface
+- superclassType
+
+The setters did not enforce dependencies
+between these properties.
+
+XML Implications:
+
+- Structural descriptors alone are insufficient
+  to describe all declaration validity rules.
+- Cross-property constraints may require
+  separate metadata.
+- Setter acceptance must not be interpreted
+  as Java language validity.
+
+----------------------------------------
+3. MODIFIER CONSTRAINTS
+----------------------------------------
+
+Sources:
+08e_a_modifier_context_test.txt
+08e_b_modifier_declaration_context_test.txt
+
+Findings:
+
+1. A modifier may be valid individually
+   but invalid in combination with another modifier.
+2. Modifier validity depends on declaration type.
+3. The same modifier may be allowed in one context
+   and rejected in another.
+4. Some modifier combinations are rejected
+   only during compilation.
+5. JDT API constant availability does not prove
+   Java 7 compatibility.
+
+Examples:
+
+- volatile is valid for fields but not methods.
+- transient is valid for fields but not methods.
+- static is valid for nested classes but not
+  top-level classes.
+- final and abstract cannot be combined
+  in the tested class and method contexts.
+- DEFAULT_KEYWORD exists in JDT 3.10.0
+  but is not compatible with Java 7.
+
+XML Implications:
+
+- Modifier values and declaration contexts
+  must be represented separately.
+- Modifier combinations may require
+  additional constraints.
+- Language-version compatibility must be explicit.
+
+----------------------------------------
+4. DECLARATION-SPECIFIC CONSTRAINTS
+----------------------------------------
+
+Source:
+08e_c_declaration_specific_constraint_test.txt
+
+Findings:
+
+INTERFACE FIELDS:
+- Fields are implicitly public, static and final.
+- private is rejected.
+- volatile is rejected.
+
+INTERFACE METHODS:
+- Ordinary abstract methods are accepted.
+- protected methods are rejected.
+- Static interface methods are not available
+  in Java 7.
+- Interface abstract methods cannot have bodies.
+
+ABSTRACT METHODS:
+- Abstract methods are valid in abstract classes.
+- Abstract methods are invalid in concrete classes.
+- Abstract methods cannot have bodies.
+- Concrete methods require bodies.
+
+INITIALIZERS:
+- Instance initializers are valid in classes.
+- Static initializers are valid in classes.
+- Initializers are not allowed in interfaces.
+
+ENUM:
+- Basic enum declarations are accepted.
+- Private enum constructors are accepted.
+- Public and protected enum constructors
+  are rejected.
+
+ANNOTATION:
+- Basic annotation elements are accepted.
+- Annotation elements cannot declare parameters.
+- Annotation elements cannot have void return type.
+
+XML Implications:
+
+- Declaration context must be represented.
+- Parent declaration type can affect child validity.
+- Some constraints involve both node properties
+  and the containing declaration.
+- Java version must be considered when validating
+  declaration features.
+
+----------------------------------------
+5. COMPILER VALIDATION
+----------------------------------------
+
+Source:
+08d_compilation_validation.txt
+08e_a_modifier_context_test.txt
+08e_b_modifier_declaration_context_test.txt
+08e_c_declaration_specific_constraint_test.txt
+
+Findings:
+
+JDT Parser acceptance is not equivalent to
+Java compilation validity.
+
+The parser can construct an AST for some sources
+that the Java compiler subsequently rejects.
+
+The compiler detects additional constraints,
+including:
+
+- Invalid modifier placement.
+- Invalid modifier combinations.
+- Missing method bodies.
+- Invalid abstract method contexts.
+- Invalid interface declarations.
+- Invalid enum constructors.
+- Invalid annotation elements.
+
+XML Implications:
+
+- Parsing and compilation validity are separate concepts.
+- XML structural validation cannot replace
+  Java semantic validation.
+- A future validator may need multiple validation
+  levels.
+
+----------------------------------------
+6. CONSTRAINT CLASSIFICATION
+----------------------------------------
+
+The experimental evidence supports
+the following classification:
+
+A. Structural Constraints
+   Derived primarily from JDT descriptors
+   and AST structural operations.
+
+B. Property Dependency Constraints
+   Relationships between multiple properties
+   of the same node.
+
+C. Declaration Context Constraints
+   Rules depending on the declaration type
+   and containing declaration.
+
+D. Modifier Combination Constraints
+   Rules involving multiple modifiers.
+
+E. Language Version Constraints
+   Rules depending on the selected Java version.
+
+F. Semantic and Compilation Constraints
+   Rules that require compiler-level validation
+   or additional semantic analysis.
+
+----------------------------------------
+7. IMPORTANT DESIGN PRINCIPLES
+----------------------------------------
+
+1. Do not treat all constraints as AST properties.
+
+2. Do not assume that AST setters enforce
+   all Java language rules.
+
+3. Do not assume that parser acceptance
+   proves compilation validity.
+
+4. Do not treat API constants as automatically
+   valid Java 7 values.
+
+5. Do not confuse Java class inheritance
+   with AST parent-child relationships.
+
+6. Keep property defaults separate from
+   allowed value domains.
+
+7. Keep Child List semantics separate from
+   cardinality constraints.
+
+8. Keep structural schema recursion separate
+   from actual AST cycles.
+
+9. Keep Java version compatibility separate
+   from JDT API availability.
+
+----------------------------------------
+8. CONCLUSION
+----------------------------------------
+
+The JDT structural API provides a substantial
+part of the information required to describe
+Java AST nodes.
+
+However, a complete Java AST description
+requires more than structural properties.
+
+The future XML model should distinguish:
+
+- Node definitions.
+- Structural properties.
+- Property types.
+- Default values.
+- Value domains.
+- Declaration contexts.
+- Language-version compatibility.
+- Additional constraints.
+
+The XML specification must be based on
+the complete Java 7 feature inventory
+and the actual JDT API evidence.
+
+Stage 8 is complete for the tested areas.
+
+The next stage is:
+
+STAGE 9:
+COMPLETE JAVA 7 LANGUAGE FEATURE COVERAGE
+AND AST NODE MAPPING.
+
+END OF REPORT

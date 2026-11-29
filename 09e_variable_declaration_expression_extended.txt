@@ -1,0 +1,142 @@
+JDT VARIABLE DECLARATION EXPRESSION
+EXTENDED INITIALIZER TEST
+========================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+========================================
+TEST 1 - FOR INITIALIZER WITH METHOD INVOCATION
+========================================
+PARSER DIAGNOSTICS:
+NO PARSER DIAGNOSTICS
+----------------------------------------
+VARIABLE DECLARATION EXPRESSION #1
+TEXT: Object a=makeObject(), b=makeObject()
+PARENT: ForStatement
+PARENT PROPERTY: initializers
+TYPE: SimpleType
+TYPE TEXT: Object
+FRAGMENT COUNT: 2
+
+FRAGMENT #1
+NAME: a
+INITIALIZER: MethodInvocation
+INITIALIZER TEXT: makeObject()
+NESTED EXPRESSION NODES:
+  MethodInvocation : makeObject()
+  SimpleName : makeObject
+
+FRAGMENT #2
+NAME: b
+INITIALIZER: MethodInvocation
+INITIALIZER TEXT: makeObject()
+NESTED EXPRESSION NODES:
+  MethodInvocation : makeObject()
+  SimpleName : makeObject
+
+========================================
+TEST 2 - FOR INITIALIZER WITH CLASS INSTANCE CREATION
+========================================
+PARSER DIAGNOSTICS:
+NO PARSER DIAGNOSTICS
+----------------------------------------
+VARIABLE DECLARATION EXPRESSION #2
+TEXT: Object a=new Box(), b=new Box()
+PARENT: ForStatement
+PARENT PROPERTY: initializers
+TYPE: SimpleType
+TYPE TEXT: Object
+FRAGMENT COUNT: 2
+
+FRAGMENT #1
+NAME: a
+INITIALIZER: ClassInstanceCreation
+INITIALIZER TEXT: new Box()
+NESTED EXPRESSION NODES:
+  ClassInstanceCreation : new Box()
+  SimpleName : Box
+
+FRAGMENT #2
+NAME: b
+INITIALIZER: ClassInstanceCreation
+INITIALIZER TEXT: new Box()
+NESTED EXPRESSION NODES:
+  ClassInstanceCreation : new Box()
+  SimpleName : Box
+
+========================================
+TEST 3 - FOR INITIALIZER WITH ARRAY CREATION
+========================================
+PARSER DIAGNOSTICS:
+NO PARSER DIAGNOSTICS
+----------------------------------------
+VARIABLE DECLARATION EXPRESSION #3
+TEXT: int[] values=new int[getSize()]
+PARENT: ForStatement
+PARENT PROPERTY: initializers
+TYPE: ArrayType
+TYPE TEXT: int[]
+FRAGMENT COUNT: 1
+
+FRAGMENT #1
+NAME: values
+INITIALIZER: ArrayCreation
+INITIALIZER TEXT: new int[getSize()]
+NESTED EXPRESSION NODES:
+  ArrayCreation : new int[getSize()]
+  MethodInvocation : getSize()
+  SimpleName : getSize
+
+========================================
+TEST 4 - TRY RESOURCES WITH COMPLEX INITIALIZERS
+========================================
+PARSER DIAGNOSTICS:
+NO PARSER DIAGNOSTICS
+----------------------------------------
+VARIABLE DECLARATION EXPRESSION #4
+TEXT: java.io.ByteArrayInputStream first=createStream()
+PARENT: TryStatement
+PARENT PROPERTY: resources
+TYPE: SimpleType
+TYPE TEXT: java.io.ByteArrayInputStream
+FRAGMENT COUNT: 1
+
+FRAGMENT #1
+NAME: first
+INITIALIZER: MethodInvocation
+INITIALIZER TEXT: createStream()
+NESTED EXPRESSION NODES:
+  MethodInvocation : createStream()
+  SimpleName : createStream
+----------------------------------------
+VARIABLE DECLARATION EXPRESSION #5
+TEXT: java.io.ByteArrayInputStream second=new java.io.ByteArrayInputStream(new byte[0])
+PARENT: TryStatement
+PARENT PROPERTY: resources
+TYPE: SimpleType
+TYPE TEXT: java.io.ByteArrayInputStream
+FRAGMENT COUNT: 1
+
+FRAGMENT #1
+NAME: second
+INITIALIZER: ClassInstanceCreation
+INITIALIZER TEXT: new java.io.ByteArrayInputStream(new byte[0])
+NESTED EXPRESSION NODES:
+  ClassInstanceCreation : new java.io.ByteArrayInputStream(new byte[0])
+  QualifiedName : java.io.ByteArrayInputStream
+  QualifiedName : java.io
+  SimpleName : java
+  SimpleName : io
+  SimpleName : ByteArrayInputStream
+  ArrayCreation : new byte[0]
+  NumberLiteral : 0
+
+========================================
+FINAL SUMMARY
+========================================
+VARIABLE DECLARATION EXPRESSIONS: 5
+VARIABLE DECLARATION FRAGMENTS: 7
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+FINAL RESULT: PASS

@@ -1,0 +1,286 @@
+JDT ARRAY CREATION AND INITIALIZER
+EXTENDED TEST
+========================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+========================================
+TEST 1 - ARRAY DIMENSION WITH METHOD INVOCATION
+========================================
+SOURCE:
+class Sample {
+    int getSize() { return 5; }
+    void test() {
+        int[] values = new int[getSize()];
+    }
+}
+PARSER DIAGNOSTICS: NONE
+----------------------------------------
+ARRAY CREATION #1
+TEXT: new int[getSize()]
+TYPE: ArrayType
+TYPE TEXT: int[]
+DIMENSION EXPRESSION COUNT: 1
+DIMENSION #1
+NODE: MethodInvocation
+TEXT: getSize()
+HAS INITIALIZER: false
+
+TEST NODE COUNTS:
+ArrayCreation: 1
+ArrayInitializer: 0
+ArrayAccess: 0
+Expression Nodes: 8
+TEST RESULT: PASS
+
+========================================
+TEST 2 - MIXED ARRAY DIMENSIONS
+========================================
+SOURCE:
+class Sample {
+    int getSize() { return 5; }
+    int calculate() { return 3; }
+    void test() {
+        int[][][] values = new int[getSize()][calculate()][];
+    }
+}
+PARSER DIAGNOSTICS: NONE
+----------------------------------------
+ARRAY CREATION #1
+TEXT: new int[getSize()][calculate()][]
+TYPE: ArrayType
+TYPE TEXT: int[][][]
+DIMENSION EXPRESSION COUNT: 2
+DIMENSION #1
+NODE: MethodInvocation
+TEXT: getSize()
+DIMENSION #2
+NODE: MethodInvocation
+TEXT: calculate()
+HAS INITIALIZER: false
+
+TEST NODE COUNTS:
+ArrayCreation: 1
+ArrayInitializer: 0
+ArrayAccess: 0
+Expression Nodes: 12
+TEST RESULT: PASS
+
+========================================
+TEST 3 - INITIALIZER WITH METHOD INVOCATIONS
+========================================
+SOURCE:
+class Sample {
+    int first() { return 1; }
+    int second() { return 2; }
+    void test() {
+        int[] values = { first(), second() };
+    }
+}
+PARSER DIAGNOSTICS: NONE
+----------------------------------------
+ARRAY INITIALIZER #1
+TEXT: {first(),second()}
+EXPRESSION COUNT: 2
+ELEMENT #1
+NODE: MethodInvocation
+TEXT: first()
+ELEMENT #2
+NODE: MethodInvocation
+TEXT: second()
+
+TEST NODE COUNTS:
+ArrayCreation: 0
+ArrayInitializer: 1
+ArrayAccess: 0
+Expression Nodes: 12
+TEST RESULT: PASS
+
+========================================
+TEST 4 - INITIALIZER WITH CLASS INSTANCE CREATION
+========================================
+SOURCE:
+class Box {}
+class Sample {
+    void test() {
+        Box[] values = { new Box(), new Box() };
+    }
+}
+PARSER DIAGNOSTICS: NONE
+----------------------------------------
+ARRAY INITIALIZER #1
+TEXT: {new Box(),new Box()}
+EXPRESSION COUNT: 2
+ELEMENT #1
+NODE: ClassInstanceCreation
+TEXT: new Box()
+ELEMENT #2
+NODE: ClassInstanceCreation
+TEXT: new Box()
+
+TEST NODE COUNTS:
+ArrayCreation: 0
+ArrayInitializer: 1
+ArrayAccess: 0
+Expression Nodes: 10
+TEST RESULT: PASS
+
+========================================
+TEST 5 - INITIALIZER WITH CONDITIONAL AND INFIX
+========================================
+SOURCE:
+class Sample {
+    void test(int a, int b, boolean condition) {
+        int[] values = {
+            condition ? a + b : a - b,
+            condition ? a * b : a / b
+        };
+    }
+}
+PARSER DIAGNOSTICS: NONE
+----------------------------------------
+ARRAY INITIALIZER #1
+TEXT: {condition ? a + b : a - b,condition ? a * b : a / b}
+EXPRESSION COUNT: 2
+ELEMENT #1
+NODE: ConditionalExpression
+TEXT: condition ? a + b : a - b
+ELEMENT #2
+NODE: ConditionalExpression
+TEXT: condition ? a * b : a / b
+
+TEST NODE COUNTS:
+ArrayCreation: 0
+ArrayInitializer: 1
+ArrayAccess: 0
+Expression Nodes: 23
+TEST RESULT: PASS
+
+========================================
+TEST 6 - INITIALIZER WITH ASSIGNMENTS
+========================================
+SOURCE:
+class Sample {
+    void test() {
+        int a = 0;
+        int b = 0;
+        int[] values = { a = 10, b = a + 5 };
+    }
+}
+PARSER DIAGNOSTICS: NONE
+----------------------------------------
+ARRAY INITIALIZER #1
+TEXT: {a=10,b=a + 5}
+EXPRESSION COUNT: 2
+ELEMENT #1
+NODE: Assignment
+TEXT: a=10
+ELEMENT #2
+NODE: Assignment
+TEXT: b=a + 5
+
+TEST NODE COUNTS:
+ArrayCreation: 0
+ArrayInitializer: 1
+ArrayAccess: 0
+Expression Nodes: 16
+TEST RESULT: PASS
+
+========================================
+TEST 7 - NESTED MULTIDIMENSIONAL INITIALIZER
+========================================
+SOURCE:
+class Sample {
+    int getValue() { return 10; }
+    void test(int condition) {
+        int[][] values = {
+            { getValue(), condition + 1 },
+            { condition > 0 ? 20 : 30, getValue() }
+        };
+    }
+}
+PARSER DIAGNOSTICS: NONE
+----------------------------------------
+ARRAY INITIALIZER #1
+TEXT: {{getValue(),condition + 1},{condition > 0 ? 20 : 30,getValue()}}
+EXPRESSION COUNT: 2
+ELEMENT #1
+NODE: ArrayInitializer
+TEXT: {getValue(),condition + 1}
+ELEMENT #2
+NODE: ArrayInitializer
+TEXT: {condition > 0 ? 20 : 30,getValue()}
+----------------------------------------
+ARRAY INITIALIZER #2
+TEXT: {getValue(),condition + 1}
+EXPRESSION COUNT: 2
+ELEMENT #1
+NODE: MethodInvocation
+TEXT: getValue()
+ELEMENT #2
+NODE: InfixExpression
+TEXT: condition + 1
+----------------------------------------
+ARRAY INITIALIZER #3
+TEXT: {condition > 0 ? 20 : 30,getValue()}
+EXPRESSION COUNT: 2
+ELEMENT #1
+NODE: ConditionalExpression
+TEXT: condition > 0 ? 20 : 30
+ELEMENT #2
+NODE: MethodInvocation
+TEXT: getValue()
+
+TEST NODE COUNTS:
+ArrayCreation: 0
+ArrayInitializer: 3
+ArrayAccess: 0
+Expression Nodes: 22
+TEST RESULT: PASS
+
+========================================
+TEST 8 - ARRAY INITIALIZER WITHOUT NEW
+========================================
+SOURCE:
+class Sample {
+    int getValue() { return 10; }
+    void test() {
+        int[] values = { 1, getValue(), 2 + 3 };
+    }
+}
+PARSER DIAGNOSTICS: NONE
+----------------------------------------
+ARRAY INITIALIZER #1
+TEXT: {1,getValue(),2 + 3}
+EXPRESSION COUNT: 3
+ELEMENT #1
+NODE: NumberLiteral
+TEXT: 1
+ELEMENT #2
+NODE: MethodInvocation
+TEXT: getValue()
+ELEMENT #3
+NODE: InfixExpression
+TEXT: 2 + 3
+
+TEST NODE COUNTS:
+ArrayCreation: 0
+ArrayInitializer: 1
+ArrayAccess: 0
+Expression Nodes: 12
+TEST RESULT: PASS
+
+========================================
+FINAL SUMMARY
+========================================
+TOTAL TESTS: 8
+PASSED: 8
+FAILED: 0
+TOTAL ARRAY CREATIONS: 2
+TOTAL ARRAY INITIALIZERS: 8
+TOTAL ARRAY ACCESSES: 0
+TOTAL EXPRESSION NODES: 115
+TOTAL PARSER ERRORS: 0
+TOTAL PARSER WARNINGS: 0
+FINAL RESULT: PASS

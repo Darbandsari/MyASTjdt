@@ -1,0 +1,50 @@
+JDT LINE TERMINATOR AUDIT
+=========================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+TEST 1 - LINE FEED (LF)
+----------------------------------------
+SOURCE:
+class Sample {
+// line comment
+int value;
+}
+PARSER DIAGNOSTICS: NO DIAGNOSTICS
+LINE TERMINATOR: LF
+LINE COMMENT COUNT: 1
+COMMENT LINE: 2
+FIELD FOUND: true
+FIELD LINE: 3
+RESULT: PASS
+
+TEST 2 - CARRIAGE RETURN (CR)
+----------------------------------------
+SOURCE:
+class Sample {// line commentint value;}
+PARSER DIAGNOSTICS: NO DIAGNOSTICS
+LINE TERMINATOR: CR
+LINE COMMENT COUNT: 1
+COMMENT LINE: 2
+FIELD FOUND: true
+FIELD LINE: 3
+RESULT: PASS
+
+TEST 3 - CARRIAGE RETURN + LINE FEED (CRLF)
+----------------------------------------
+SOURCE:
+class Sample {
+// line comment
+int value;
+}
+PARSER DIAGNOSTICS: NO DIAGNOSTICS
+LINE TERMINATOR: CRLF
+LINE COMMENT COUNT: 1
+COMMENT LINE: 2
+FIELD FOUND: true
+FIELD LINE: 3
+RESULT: PASS
+
+=========================
+AUDIT FINISHED

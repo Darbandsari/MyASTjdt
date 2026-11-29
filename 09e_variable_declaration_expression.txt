@@ -1,0 +1,292 @@
+JDT VARIABLE DECLARATION EXPRESSION TEST
+========================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+SOURCE SENT TO PARSER:
+class Sample {
+    String[] values;
+    void test() throws Exception {
+        for (int i = 0; i < 10; i++) {
+        }
+        for (int a = 0, b = 1; a < 10; a++, b++) {
+        }
+        for (String text = "A"; text != null; ) {
+            break;
+        }
+        for (int array[] = null; false; ) {
+            break;
+        }
+        for (final int k = 0; k < 1; k++) {
+        }
+        for (@Deprecated int annotated = 0; annotated < 1; annotated++) {
+        }
+        try (java.io.InputStream in = null) {
+        }
+        try (
+            java.io.InputStream first = null;
+            java.io.InputStream second = null
+        ) {
+        }
+        try (java.io.ByteArrayInputStream stream = null) {
+        }
+        int local = 10;
+        int x = 1, y = 2;
+        for (String value : values) {
+        }
+    }
+}
+
+
+========================================
+VARIABLE DECLARATION EXPRESSION
+STRUCTURAL PROPERTIES
+========================================
+NODE CLASS: VariableDeclarationExpression
+PROPERTY COUNT: 3
+----------------------------------------
+PROPERTY ID: modifiers
+PROPERTY CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: IExtendedModifier
+----------------------------------------
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Type
+MANDATORY: true
+CYCLE RISK: false
+----------------------------------------
+PROPERTY ID: fragments
+PROPERTY CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: VariableDeclarationFragment
+
+========================================
+VARIABLE DECLARATION STATEMENT
+STRUCTURAL PROPERTIES
+========================================
+NODE CLASS: VariableDeclarationStatement
+PROPERTY COUNT: 3
+----------------------------------------
+PROPERTY ID: modifiers
+PROPERTY CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: IExtendedModifier
+----------------------------------------
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Type
+MANDATORY: true
+CYCLE RISK: false
+----------------------------------------
+PROPERTY ID: fragments
+PROPERTY CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: VariableDeclarationFragment
+
+========================================
+INHERITANCE COMPARISON
+========================================
+EXPRESSION EXTENDS Expression: true
+STATEMENT EXTENDS Statement: true
+EXPRESSION EXTENDS Statement: false
+STATEMENT EXTENDS Expression: false
+
+========================================
+PARSER DIAGNOSTICS
+========================================
+
+========================================
+VARIABLE DECLARATION EXPRESSIONS
+========================================
+----------------------------------------
+VARIABLE DECLARATION EXPRESSION #1
+TEXT: int i=0
+TYPE NODE: PrimitiveType
+TYPE TEXT: int
+MODIFIER COUNT: 0
+FRAGMENT COUNT: 1
+FRAGMENT #1
+NAME: i
+EXTRA DIMENSIONS: 0
+INITIALIZER: NumberLiteral
+PARENT NODE: ForStatement
+PARENT PROPERTY: initializers
+----------------------------------------
+VARIABLE DECLARATION EXPRESSION #2
+TEXT: int a=0, b=1
+TYPE NODE: PrimitiveType
+TYPE TEXT: int
+MODIFIER COUNT: 0
+FRAGMENT COUNT: 2
+FRAGMENT #1
+NAME: a
+EXTRA DIMENSIONS: 0
+INITIALIZER: NumberLiteral
+FRAGMENT #2
+NAME: b
+EXTRA DIMENSIONS: 0
+INITIALIZER: NumberLiteral
+PARENT NODE: ForStatement
+PARENT PROPERTY: initializers
+----------------------------------------
+VARIABLE DECLARATION EXPRESSION #3
+TEXT: String text="A"
+TYPE NODE: SimpleType
+TYPE TEXT: String
+MODIFIER COUNT: 0
+FRAGMENT COUNT: 1
+FRAGMENT #1
+NAME: text
+EXTRA DIMENSIONS: 0
+INITIALIZER: StringLiteral
+PARENT NODE: ForStatement
+PARENT PROPERTY: initializers
+----------------------------------------
+VARIABLE DECLARATION EXPRESSION #4
+TEXT: int array[]=null
+TYPE NODE: PrimitiveType
+TYPE TEXT: int
+MODIFIER COUNT: 0
+FRAGMENT COUNT: 1
+FRAGMENT #1
+NAME: array
+EXTRA DIMENSIONS: 1
+INITIALIZER: NullLiteral
+PARENT NODE: ForStatement
+PARENT PROPERTY: initializers
+----------------------------------------
+VARIABLE DECLARATION EXPRESSION #5
+TEXT: final int k=0
+TYPE NODE: PrimitiveType
+TYPE TEXT: int
+MODIFIER COUNT: 1
+MODIFIER #1
+MODIFIER NODE: Modifier
+MODIFIER TEXT: final
+IS MODIFIER: true
+IS ANNOTATION: false
+FRAGMENT COUNT: 1
+FRAGMENT #1
+NAME: k
+EXTRA DIMENSIONS: 0
+INITIALIZER: NumberLiteral
+PARENT NODE: ForStatement
+PARENT PROPERTY: initializers
+----------------------------------------
+VARIABLE DECLARATION EXPRESSION #6
+TEXT: @Deprecated int annotated=0
+TYPE NODE: PrimitiveType
+TYPE TEXT: int
+MODIFIER COUNT: 1
+MODIFIER #1
+MODIFIER NODE: MarkerAnnotation
+MODIFIER TEXT: @Deprecated
+IS MODIFIER: false
+IS ANNOTATION: true
+FRAGMENT COUNT: 1
+FRAGMENT #1
+NAME: annotated
+EXTRA DIMENSIONS: 0
+INITIALIZER: NumberLiteral
+PARENT NODE: ForStatement
+PARENT PROPERTY: initializers
+----------------------------------------
+VARIABLE DECLARATION EXPRESSION #7
+TEXT: java.io.InputStream in=null
+TYPE NODE: SimpleType
+TYPE TEXT: java.io.InputStream
+MODIFIER COUNT: 0
+FRAGMENT COUNT: 1
+FRAGMENT #1
+NAME: in
+EXTRA DIMENSIONS: 0
+INITIALIZER: NullLiteral
+PARENT NODE: TryStatement
+PARENT PROPERTY: resources
+----------------------------------------
+VARIABLE DECLARATION EXPRESSION #8
+TEXT: java.io.InputStream first=null
+TYPE NODE: SimpleType
+TYPE TEXT: java.io.InputStream
+MODIFIER COUNT: 0
+FRAGMENT COUNT: 1
+FRAGMENT #1
+NAME: first
+EXTRA DIMENSIONS: 0
+INITIALIZER: NullLiteral
+PARENT NODE: TryStatement
+PARENT PROPERTY: resources
+----------------------------------------
+VARIABLE DECLARATION EXPRESSION #9
+TEXT: java.io.InputStream second=null
+TYPE NODE: SimpleType
+TYPE TEXT: java.io.InputStream
+MODIFIER COUNT: 0
+FRAGMENT COUNT: 1
+FRAGMENT #1
+NAME: second
+EXTRA DIMENSIONS: 0
+INITIALIZER: NullLiteral
+PARENT NODE: TryStatement
+PARENT PROPERTY: resources
+----------------------------------------
+VARIABLE DECLARATION EXPRESSION #10
+TEXT: java.io.ByteArrayInputStream stream=null
+TYPE NODE: SimpleType
+TYPE TEXT: java.io.ByteArrayInputStream
+MODIFIER COUNT: 0
+FRAGMENT COUNT: 1
+FRAGMENT #1
+NAME: stream
+EXTRA DIMENSIONS: 0
+INITIALIZER: NullLiteral
+PARENT NODE: TryStatement
+PARENT PROPERTY: resources
+----------------------------------------
+VARIABLE DECLARATION STATEMENT #1
+TEXT: int local=10;
+
+TYPE NODE: PrimitiveType
+TYPE TEXT: int
+MODIFIER COUNT: 0
+FRAGMENT COUNT: 1
+FRAGMENT #1
+NAME: local
+EXTRA DIMENSIONS: 0
+INITIALIZER: NumberLiteral
+PARENT NODE: Block
+PARENT PROPERTY: statements
+----------------------------------------
+VARIABLE DECLARATION STATEMENT #2
+TEXT: int x=1, y=2;
+
+TYPE NODE: PrimitiveType
+TYPE TEXT: int
+MODIFIER COUNT: 0
+FRAGMENT COUNT: 2
+FRAGMENT #1
+NAME: x
+EXTRA DIMENSIONS: 0
+INITIALIZER: NumberLiteral
+FRAGMENT #2
+NAME: y
+EXTRA DIMENSIONS: 0
+INITIALIZER: NumberLiteral
+PARENT NODE: Block
+PARENT PROPERTY: statements
+----------------------------------------
+SINGLE VARIABLE DECLARATION
+TEXT: String value
+NAME: value
+TYPE: String
+EXTRA DIMENSIONS: 0
+VARARGS: false
+PARENT NODE: EnhancedForStatement
+PARENT PROPERTY: parameter
+
+========================================
+FINAL SUMMARY
+========================================
+VARIABLE DECLARATION EXPRESSION COUNT: 10
+VARIABLE DECLARATION STATEMENT COUNT: 2
+SINGLE VARIABLE DECLARATION COUNT: 1
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+FINAL RESULT: PASS

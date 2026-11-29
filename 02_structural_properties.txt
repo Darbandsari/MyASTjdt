@@ -1,0 +1,207 @@
+ECLIPSE JDT STRUCTURAL PROPERTY REPORT
+JDT Version: 3.10.0
+Java Language: 1.7
+AST Level: JLS4
+
+====================================
+NODE: CompilationUnit
+Node Class: org.eclipse.jdt.core.dom.CompilationUnit
+Node Type ID: 15
+Property Count: 3
+
+Property: package
+Descriptor Class: ChildPropertyDescriptor
+Category: CHILD
+Child Type: org.eclipse.jdt.core.dom.PackageDeclaration
+Mandatory: false
+Cycle Risk: false
+Current Value: NULL
+
+Property: imports
+Descriptor Class: ChildListPropertyDescriptor
+Category: CHILD_LIST
+Element Type: org.eclipse.jdt.core.dom.ImportDeclaration
+Cycle Risk: false
+Current Count: 0
+
+Property: types
+Descriptor Class: ChildListPropertyDescriptor
+Category: CHILD_LIST
+Element Type: org.eclipse.jdt.core.dom.AbstractTypeDeclaration
+Cycle Risk: true
+Current Count: 1
+
+====================================
+NODE: TypeDeclaration
+Node Class: org.eclipse.jdt.core.dom.TypeDeclaration
+Node Type ID: 55
+Property Count: 8
+
+Property: javadoc
+Descriptor Class: ChildPropertyDescriptor
+Category: CHILD
+Child Type: org.eclipse.jdt.core.dom.Javadoc
+Mandatory: false
+Cycle Risk: false
+Current Value: NULL
+
+Property: modifiers
+Descriptor Class: ChildListPropertyDescriptor
+Category: CHILD_LIST
+Element Type: org.eclipse.jdt.core.dom.IExtendedModifier
+Cycle Risk: true
+Current Count: 1
+
+Property: interface
+Descriptor Class: SimplePropertyDescriptor
+Category: SIMPLE
+Value Type: boolean
+Mandatory: true
+Current Value: false
+
+Property: name
+Descriptor Class: ChildPropertyDescriptor
+Category: CHILD
+Child Type: org.eclipse.jdt.core.dom.SimpleName
+Mandatory: true
+Cycle Risk: false
+Current Value: SimpleName
+
+Property: typeParameters
+Descriptor Class: ChildListPropertyDescriptor
+Category: CHILD_LIST
+Element Type: org.eclipse.jdt.core.dom.TypeParameter
+Cycle Risk: false
+Current Count: 0
+
+Property: superclassType
+Descriptor Class: ChildPropertyDescriptor
+Category: CHILD
+Child Type: org.eclipse.jdt.core.dom.Type
+Mandatory: false
+Cycle Risk: false
+Current Value: NULL
+
+Property: superInterfaceTypes
+Descriptor Class: ChildListPropertyDescriptor
+Category: CHILD_LIST
+Element Type: org.eclipse.jdt.core.dom.Type
+Cycle Risk: false
+Current Count: 0
+
+Property: bodyDeclarations
+Descriptor Class: ChildListPropertyDescriptor
+Category: CHILD_LIST
+Element Type: org.eclipse.jdt.core.dom.BodyDeclaration
+Cycle Risk: true
+Current Count: 3
+
+====================================
+NODE: MethodDeclaration
+Node Class: org.eclipse.jdt.core.dom.MethodDeclaration
+Node Type ID: 31
+Property Count: 10
+
+Property: javadoc
+Descriptor Class: ChildPropertyDescriptor
+Category: CHILD
+Child Type: org.eclipse.jdt.core.dom.Javadoc
+Mandatory: false
+Cycle Risk: false
+Current Value: NULL
+
+Property: modifiers
+Descriptor Class: ChildListPropertyDescriptor
+Category: CHILD_LIST
+Element Type: org.eclipse.jdt.core.dom.IExtendedModifier
+Cycle Risk: true
+Current Count: 1
+
+Property: constructor
+Descriptor Class: SimplePropertyDescriptor
+Category: SIMPLE
+Value Type: boolean
+Mandatory: true
+Current Value: false
+
+Property: typeParameters
+Descriptor Class: ChildListPropertyDescriptor
+Category: CHILD_LIST
+Element Type: org.eclipse.jdt.core.dom.TypeParameter
+Cycle Risk: false
+Current Count: 0
+
+Property: returnType2
+Descriptor Class: ChildPropertyDescriptor
+Category: CHILD
+Child Type: org.eclipse.jdt.core.dom.Type
+Mandatory: false
+Cycle Risk: false
+Current Value: PrimitiveType
+
+Property: name
+Descriptor Class: ChildPropertyDescriptor
+Category: CHILD
+Child Type: org.eclipse.jdt.core.dom.SimpleName
+Mandatory: true
+Cycle Risk: false
+Current Value: SimpleName
+
+Property: parameters
+Descriptor Class: ChildListPropertyDescriptor
+Category: CHILD_LIST
+Element Type: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+Cycle Risk: true
+Current Count: 1
+
+Property: extraDimensions
+Descriptor Class: SimplePropertyDescriptor
+Category: SIMPLE
+Value Type: int
+Mandatory: true
+Current Value: 0
+
+Property: thrownExceptions
+Descriptor Class: ChildListPropertyDescriptor
+Category: CHILD_LIST
+Element Type: org.eclipse.jdt.core.dom.Name
+Cycle Risk: false
+Current Count: 0
+
+Property: body
+Descriptor Class: ChildPropertyDescriptor
+Category: CHILD
+Child Type: org.eclipse.jdt.core.dom.Block
+Mandatory: false
+Cycle Risk: true
+Current Value: Block
+
+====================================
+NODE: IfStatement
+Node Class: org.eclipse.jdt.core.dom.IfStatement
+Node Type ID: 25
+Property Count: 3
+
+Property: expression
+Descriptor Class: ChildPropertyDescriptor
+Category: CHILD
+Child Type: org.eclipse.jdt.core.dom.Expression
+Mandatory: true
+Cycle Risk: true
+Current Value: InfixExpression
+
+Property: thenStatement
+Descriptor Class: ChildPropertyDescriptor
+Category: CHILD
+Child Type: org.eclipse.jdt.core.dom.Statement
+Mandatory: true
+Cycle Risk: true
+Current Value: Block
+
+Property: elseStatement
+Descriptor Class: ChildPropertyDescriptor
+Category: CHILD
+Child Type: org.eclipse.jdt.core.dom.Statement
+Mandatory: false
+Cycle Risk: true
+Current Value: NULL

@@ -1,0 +1,270 @@
+JDT COMPILATION UNIT STRUCTURE TEST
+===================================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+-----------------------------------
+TEST: 01 - DEFAULT PACKAGE
+-----------------------------------
+SOURCE:
+class Sample {}
+
+ROOT NODE:
+org.eclipse.jdt.core.dom.CompilationUnit
+
+PACKAGE:
+null
+
+IMPORTS:
+COUNT: 0
+
+TOP LEVEL TYPES:
+COUNT: 1
+TYPE #1
+CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+NAME: Sample
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST: 02 - PACKAGE DECLARATION
+-----------------------------------
+SOURCE:
+package demo.test; class Sample {}
+
+ROOT NODE:
+org.eclipse.jdt.core.dom.CompilationUnit
+
+PACKAGE:
+demo.test
+
+IMPORTS:
+COUNT: 0
+
+TOP LEVEL TYPES:
+COUNT: 1
+TYPE #1
+CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+NAME: Sample
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST: 03 - NORMAL IMPORT
+-----------------------------------
+SOURCE:
+import java.util.List; class Sample {}
+
+ROOT NODE:
+org.eclipse.jdt.core.dom.CompilationUnit
+
+PACKAGE:
+null
+
+IMPORTS:
+COUNT: 1
+IMPORT #1
+NAME: java.util.List
+STATIC: false
+ON DEMAND: false
+NODE: org.eclipse.jdt.core.dom.ImportDeclaration
+
+TOP LEVEL TYPES:
+COUNT: 1
+TYPE #1
+CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+NAME: Sample
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST: 04 - STATIC IMPORT
+-----------------------------------
+SOURCE:
+import static java.util.Collections.emptyList; class Sample {}
+
+ROOT NODE:
+org.eclipse.jdt.core.dom.CompilationUnit
+
+PACKAGE:
+null
+
+IMPORTS:
+COUNT: 1
+IMPORT #1
+NAME: java.util.Collections.emptyList
+STATIC: true
+ON DEMAND: false
+NODE: org.eclipse.jdt.core.dom.ImportDeclaration
+
+TOP LEVEL TYPES:
+COUNT: 1
+TYPE #1
+CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+NAME: Sample
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST: 05 - ON DEMAND IMPORT
+-----------------------------------
+SOURCE:
+import java.util.*; class Sample {}
+
+ROOT NODE:
+org.eclipse.jdt.core.dom.CompilationUnit
+
+PACKAGE:
+null
+
+IMPORTS:
+COUNT: 1
+IMPORT #1
+NAME: java.util
+STATIC: false
+ON DEMAND: true
+NODE: org.eclipse.jdt.core.dom.ImportDeclaration
+
+TOP LEVEL TYPES:
+COUNT: 1
+TYPE #1
+CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+NAME: Sample
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST: 06 - MULTIPLE IMPORTS
+-----------------------------------
+SOURCE:
+package demo.test; import java.util.List; import java.util.Map; import static java.util.Collections.*; class Sample {}
+
+ROOT NODE:
+org.eclipse.jdt.core.dom.CompilationUnit
+
+PACKAGE:
+demo.test
+
+IMPORTS:
+COUNT: 3
+IMPORT #1
+NAME: java.util.List
+STATIC: false
+ON DEMAND: false
+NODE: org.eclipse.jdt.core.dom.ImportDeclaration
+IMPORT #2
+NAME: java.util.Map
+STATIC: false
+ON DEMAND: false
+NODE: org.eclipse.jdt.core.dom.ImportDeclaration
+IMPORT #3
+NAME: java.util.Collections
+STATIC: true
+ON DEMAND: true
+NODE: org.eclipse.jdt.core.dom.ImportDeclaration
+
+TOP LEVEL TYPES:
+COUNT: 1
+TYPE #1
+CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+NAME: Sample
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST: 07 - MULTIPLE TOP LEVEL DECLARATIONS
+-----------------------------------
+SOURCE:
+class First {} interface Second {} enum Third { A, B } @interface Fourth {}
+
+ROOT NODE:
+org.eclipse.jdt.core.dom.CompilationUnit
+
+PACKAGE:
+null
+
+IMPORTS:
+COUNT: 0
+
+TOP LEVEL TYPES:
+COUNT: 4
+TYPE #1
+CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+NAME: First
+TYPE #2
+CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+NAME: Second
+TYPE #3
+CLASS: org.eclipse.jdt.core.dom.EnumDeclaration
+NAME: Third
+TYPE #4
+CLASS: org.eclipse.jdt.core.dom.AnnotationTypeDeclaration
+NAME: Fourth
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST: 08 - COMPLETE COMPILATION UNIT
+-----------------------------------
+SOURCE:
+package demo.complete; import java.util.List; import java.util.Map; import static java.util.Collections.*; class First {} interface Second {} enum Third { A, B } @interface Fourth {}
+
+ROOT NODE:
+org.eclipse.jdt.core.dom.CompilationUnit
+
+PACKAGE:
+demo.complete
+
+IMPORTS:
+COUNT: 3
+IMPORT #1
+NAME: java.util.List
+STATIC: false
+ON DEMAND: false
+NODE: org.eclipse.jdt.core.dom.ImportDeclaration
+IMPORT #2
+NAME: java.util.Map
+STATIC: false
+ON DEMAND: false
+NODE: org.eclipse.jdt.core.dom.ImportDeclaration
+IMPORT #3
+NAME: java.util.Collections
+STATIC: true
+ON DEMAND: true
+NODE: org.eclipse.jdt.core.dom.ImportDeclaration
+
+TOP LEVEL TYPES:
+COUNT: 4
+TYPE #1
+CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+NAME: First
+TYPE #2
+CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+NAME: Second
+TYPE #3
+CLASS: org.eclipse.jdt.core.dom.EnumDeclaration
+NAME: Third
+TYPE #4
+CLASS: org.eclipse.jdt.core.dom.AnnotationTypeDeclaration
+NAME: Fourth
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+

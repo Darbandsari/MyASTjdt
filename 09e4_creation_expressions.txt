@@ -1,0 +1,485 @@
+JDT OBJECT AND ARRAY CREATION TEST
+=================================
+
+JDT AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+
+========================================
+CLASS INSTANCE CREATION
+========================================
+
+----------------------------------------
+CLASS CREATION TEST 1
+----------------------------------------
+SOURCE:
+class Sample { void test() { Sample a = new Sample(); } }
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+CLASS INSTANCE CREATION:
+TEXT: new Sample()
+EXPRESSION: null
+TYPE ARGUMENT COUNT: 0
+TYPE: Sample
+ARGUMENT COUNT: 0
+ANONYMOUS CLASS: false
+ARGUMENTS:
+
+NODE COUNTS:
+ClassInstanceCreation: 1
+ArrayCreation: 0
+ArrayInitializer: 0
+
+----------------------------------------
+CLASS CREATION TEST 2
+----------------------------------------
+SOURCE:
+class Sample { void test() { Sample a = new Sample(10, "A"); } }
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+CLASS INSTANCE CREATION:
+TEXT: new Sample(10,"A")
+EXPRESSION: null
+TYPE ARGUMENT COUNT: 0
+TYPE: Sample
+ARGUMENT COUNT: 2
+ANONYMOUS CLASS: false
+ARGUMENTS:
+  [0] NumberLiteral : 10
+  [1] StringLiteral : "A"
+
+NODE COUNTS:
+ClassInstanceCreation: 1
+ArrayCreation: 0
+ArrayInitializer: 0
+
+----------------------------------------
+CLASS CREATION TEST 3
+----------------------------------------
+SOURCE:
+class Outer { class Inner {} void test(Outer outer) { Inner a = outer.new Inner(); } }
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+CLASS INSTANCE CREATION:
+TEXT: outer.new Inner()
+EXPRESSION: outer
+TYPE ARGUMENT COUNT: 0
+TYPE: Inner
+ARGUMENT COUNT: 0
+ANONYMOUS CLASS: false
+ARGUMENTS:
+
+NODE COUNTS:
+ClassInstanceCreation: 1
+ArrayCreation: 0
+ArrayInitializer: 0
+
+----------------------------------------
+CLASS CREATION TEST 4
+----------------------------------------
+SOURCE:
+class Box<T> {} class Sample { void test() { Box<String> a = new Box<String>(); } }
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+CLASS INSTANCE CREATION:
+TEXT: new Box<String>()
+EXPRESSION: null
+TYPE ARGUMENT COUNT: 0
+TYPE: Box<String>
+ARGUMENT COUNT: 0
+ANONYMOUS CLASS: false
+ARGUMENTS:
+
+NODE COUNTS:
+ClassInstanceCreation: 1
+ArrayCreation: 0
+ArrayInitializer: 0
+
+----------------------------------------
+CLASS CREATION TEST 5
+----------------------------------------
+SOURCE:
+import java.util.*; class Sample { void test() { List<String> a = new ArrayList<>(); } }
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+CLASS INSTANCE CREATION:
+TEXT: new ArrayList<>()
+EXPRESSION: null
+TYPE ARGUMENT COUNT: 0
+TYPE: ArrayList<>
+ARGUMENT COUNT: 0
+ANONYMOUS CLASS: false
+ARGUMENTS:
+
+NODE COUNTS:
+ClassInstanceCreation: 1
+ArrayCreation: 0
+ArrayInitializer: 0
+
+----------------------------------------
+CLASS CREATION TEST 6
+----------------------------------------
+SOURCE:
+class Sample { void test() { Object a = new Sample() {}; } }
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+CLASS INSTANCE CREATION:
+TEXT: new Sample(){
+}
+
+EXPRESSION: null
+TYPE ARGUMENT COUNT: 0
+TYPE: Sample
+ARGUMENT COUNT: 0
+ANONYMOUS CLASS: true
+ARGUMENTS:
+
+NODE COUNTS:
+ClassInstanceCreation: 1
+ArrayCreation: 0
+ArrayInitializer: 0
+
+----------------------------------------
+CLASS CREATION TEST 7
+----------------------------------------
+SOURCE:
+class Sample { Sample(int x) {} void test() { Object a = new Sample(10) {}; } }
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+CLASS INSTANCE CREATION:
+TEXT: new Sample(10){
+}
+
+EXPRESSION: null
+TYPE ARGUMENT COUNT: 0
+TYPE: Sample
+ARGUMENT COUNT: 1
+ANONYMOUS CLASS: true
+ARGUMENTS:
+  [0] NumberLiteral : 10
+
+NODE COUNTS:
+ClassInstanceCreation: 1
+ArrayCreation: 0
+ArrayInitializer: 0
+
+----------------------------------------
+CLASS CREATION TEST 8
+----------------------------------------
+SOURCE:
+class Outer { class Inner {} void test() { Outer.Inner a = new Outer().new Inner(); } }
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+CLASS INSTANCE CREATION:
+TEXT: new Outer().new Inner()
+EXPRESSION: new Outer()
+TYPE ARGUMENT COUNT: 0
+TYPE: Inner
+ARGUMENT COUNT: 0
+ANONYMOUS CLASS: false
+ARGUMENTS:
+
+CLASS INSTANCE CREATION:
+TEXT: new Outer()
+EXPRESSION: null
+TYPE ARGUMENT COUNT: 0
+TYPE: Outer
+ARGUMENT COUNT: 0
+ANONYMOUS CLASS: false
+ARGUMENTS:
+
+NODE COUNTS:
+ClassInstanceCreation: 2
+ArrayCreation: 0
+ArrayInitializer: 0
+
+========================================
+ARRAY CREATION
+========================================
+
+----------------------------------------
+ARRAY CREATION TEST 1
+----------------------------------------
+SOURCE:
+class Sample { void test() { int[] a = new int[5]; } }
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ARRAY CREATION:
+TEXT: new int[5]
+TYPE: int[]
+DIMENSION EXPRESSION COUNT: 1
+DIMENSIONS:
+  [0] NumberLiteral : 5
+HAS INITIALIZER: false
+
+NODE COUNTS:
+ClassInstanceCreation: 0
+ArrayCreation: 1
+ArrayInitializer: 0
+
+----------------------------------------
+ARRAY CREATION TEST 2
+----------------------------------------
+SOURCE:
+class Sample { void test() { int[][] a = new int[2][3]; } }
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ARRAY CREATION:
+TEXT: new int[2][3]
+TYPE: int[][]
+DIMENSION EXPRESSION COUNT: 2
+DIMENSIONS:
+  [0] NumberLiteral : 2
+  [1] NumberLiteral : 3
+HAS INITIALIZER: false
+
+NODE COUNTS:
+ClassInstanceCreation: 0
+ArrayCreation: 1
+ArrayInitializer: 0
+
+----------------------------------------
+ARRAY CREATION TEST 3
+----------------------------------------
+SOURCE:
+class Sample { void test() { int[][] a = new int[2][]; } }
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ARRAY CREATION:
+TEXT: new int[2][]
+TYPE: int[][]
+DIMENSION EXPRESSION COUNT: 1
+DIMENSIONS:
+  [0] NumberLiteral : 2
+HAS INITIALIZER: false
+
+NODE COUNTS:
+ClassInstanceCreation: 0
+ArrayCreation: 1
+ArrayInitializer: 0
+
+----------------------------------------
+ARRAY CREATION TEST 4
+----------------------------------------
+SOURCE:
+class Sample { void test() { int[][][] a = new int[2][3][]; } }
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ARRAY CREATION:
+TEXT: new int[2][3][]
+TYPE: int[][][]
+DIMENSION EXPRESSION COUNT: 2
+DIMENSIONS:
+  [0] NumberLiteral : 2
+  [1] NumberLiteral : 3
+HAS INITIALIZER: false
+
+NODE COUNTS:
+ClassInstanceCreation: 0
+ArrayCreation: 1
+ArrayInitializer: 0
+
+----------------------------------------
+ARRAY CREATION TEST 5
+----------------------------------------
+SOURCE:
+class Sample { void test() { int[] a = new int[] {1, 2, 3}; } }
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ARRAY CREATION:
+TEXT: new int[]{1,2,3}
+TYPE: int[]
+DIMENSION EXPRESSION COUNT: 0
+DIMENSIONS:
+HAS INITIALIZER: true
+
+ARRAY INITIALIZER:
+TEXT: {1,2,3}
+EXPRESSION COUNT: 3
+INITIALIZER EXPRESSIONS:
+  [0] NumberLiteral : 1
+  [1] NumberLiteral : 2
+  [2] NumberLiteral : 3
+
+NODE COUNTS:
+ClassInstanceCreation: 0
+ArrayCreation: 1
+ArrayInitializer: 1
+
+----------------------------------------
+ARRAY CREATION TEST 6
+----------------------------------------
+SOURCE:
+class Sample { void test() { int[][] a = new int[][] {{1,2},{3,4}}; } }
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ARRAY CREATION:
+TEXT: new int[][]{{1,2},{3,4}}
+TYPE: int[][]
+DIMENSION EXPRESSION COUNT: 0
+DIMENSIONS:
+HAS INITIALIZER: true
+
+ARRAY INITIALIZER:
+TEXT: {{1,2},{3,4}}
+EXPRESSION COUNT: 2
+INITIALIZER EXPRESSIONS:
+  [0] ArrayInitializer : {1,2}
+  [1] ArrayInitializer : {3,4}
+
+ARRAY INITIALIZER:
+TEXT: {1,2}
+EXPRESSION COUNT: 2
+INITIALIZER EXPRESSIONS:
+  [0] NumberLiteral : 1
+  [1] NumberLiteral : 2
+
+ARRAY INITIALIZER:
+TEXT: {3,4}
+EXPRESSION COUNT: 2
+INITIALIZER EXPRESSIONS:
+  [0] NumberLiteral : 3
+  [1] NumberLiteral : 4
+
+NODE COUNTS:
+ClassInstanceCreation: 0
+ArrayCreation: 1
+ArrayInitializer: 3
+
+----------------------------------------
+ARRAY CREATION TEST 7
+----------------------------------------
+SOURCE:
+class Sample { void test() { String[][] a = new String[2][3]; } }
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ARRAY CREATION:
+TEXT: new String[2][3]
+TYPE: String[][]
+DIMENSION EXPRESSION COUNT: 2
+DIMENSIONS:
+  [0] NumberLiteral : 2
+  [1] NumberLiteral : 3
+HAS INITIALIZER: false
+
+NODE COUNTS:
+ClassInstanceCreation: 0
+ArrayCreation: 1
+ArrayInitializer: 0
+
+----------------------------------------
+ARRAY CREATION TEST 8
+----------------------------------------
+SOURCE:
+class Sample { int[] create() { return new int[5]; } }
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ARRAY CREATION:
+TEXT: new int[5]
+TYPE: int[]
+DIMENSION EXPRESSION COUNT: 1
+DIMENSIONS:
+  [0] NumberLiteral : 5
+HAS INITIALIZER: false
+
+NODE COUNTS:
+ClassInstanceCreation: 0
+ArrayCreation: 1
+ArrayInitializer: 0
+
+----------------------------------------
+ARRAY CREATION TEST 9
+----------------------------------------
+SOURCE:
+class Sample { void consume(int[] a) {} void test() { consume(new int[] {1,2}); } }
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ARRAY CREATION:
+TEXT: new int[]{1,2}
+TYPE: int[]
+DIMENSION EXPRESSION COUNT: 0
+DIMENSIONS:
+HAS INITIALIZER: true
+
+ARRAY INITIALIZER:
+TEXT: {1,2}
+EXPRESSION COUNT: 2
+INITIALIZER EXPRESSIONS:
+  [0] NumberLiteral : 1
+  [1] NumberLiteral : 2
+
+NODE COUNTS:
+ClassInstanceCreation: 0
+ArrayCreation: 1
+ArrayInitializer: 1
+
+========================================
+STRUCTURAL PROPERTY METADATA
+========================================
+
+NODE: ClassInstanceCreation
+PROPERTY COUNT: 5
+
+PROPERTY ID: expression
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: false
+
+PROPERTY ID: typeArguments
+PROPERTY CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: Type
+
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Type
+MANDATORY: true
+
+PROPERTY ID: arguments
+PROPERTY CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: Expression
+
+PROPERTY ID: anonymousClassDeclaration
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: AnonymousClassDeclaration
+MANDATORY: false
+
+NODE: ArrayCreation
+PROPERTY COUNT: 3
+
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: ArrayType
+MANDATORY: true
+
+PROPERTY ID: dimensions
+PROPERTY CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: Expression
+
+PROPERTY ID: initializer
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: ArrayInitializer
+MANDATORY: false
+
+NODE: ArrayInitializer
+PROPERTY COUNT: 1
+
+PROPERTY ID: expressions
+PROPERTY CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: Expression

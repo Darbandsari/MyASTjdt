@@ -1,0 +1,418 @@
+JDT JAVADOC EXTENDED TEST
+=========================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+SOURCE CODE
+===========
+/**
+ * Extended Javadoc test.
+ *
+ * Link: {@link String}
+ * Link with label: {@link String#length() string length}
+ * Plain link: {@linkplain String string class}
+ * Literal: {@literal <sample>}
+ * Inherit: {@inheritDoc}
+ * Value: {@value #DEFAULT_SIZE}
+ * @param <T> generic type parameter
+ */
+class ExtendedDocumentation<T> {
+    /** Constant used by the value tag. */
+    public static final int DEFAULT_SIZE = 10;
+    /**
+     * Generic method documentation.
+     * @param <U> method type parameter
+     * @param value input value
+     * @return converted value
+     */
+    public <U> U convert(U value) {
+        return value;
+    }
+    /**
+     * Base method documentation.
+     * @return result
+     */
+    public String describe() {
+        return "base";
+    }
+    /**
+     * Overrides the parent method.
+     * {@inheritDoc}
+     */
+    public String inheritedDescription() {
+        return "child";
+    }
+    /** Enum documentation. */
+    enum State {
+        /** First state. */
+        READY,
+        /** Second state. */
+        RUNNING;
+    }
+    /** Annotation documentation. */
+    @interface Marker {
+        /** Annotation member documentation. */
+        String value() default "sample";
+    }
+    /** Static initializer documentation. */
+    static {
+        int local = DEFAULT_SIZE;
+    }
+    /** Instance initializer documentation. */
+    {
+        int local = 1;
+    }
+}
+
+
+PARSER DIAGNOSTICS
+==================
+NO DIAGNOSTICS
+ERRORS: 0
+WARNINGS: 0
+
+DECLARATION JAVADOC ASSOCIATION
+================================
+
+DECLARATION: TYPE
+NODE: TypeDeclaration
+HAS JAVADOC: true
+JAVADOC START: 0
+JAVADOC LENGTH: 294
+JAVADOC PARENT: TypeDeclaration
+JAVADOC LOCATION: javadoc
+
+DECLARATION: FIELD
+NODE: FieldDeclaration
+HAS JAVADOC: true
+JAVADOC START: 332
+JAVADOC LENGTH: 38
+JAVADOC PARENT: FieldDeclaration
+JAVADOC LOCATION: javadoc
+
+DECLARATION: METHOD
+NODE: MethodDeclaration
+HAS JAVADOC: true
+JAVADOC START: 422
+JAVADOC LENGTH: 151
+JAVADOC PARENT: MethodDeclaration
+JAVADOC LOCATION: javadoc
+
+DECLARATION: METHOD
+NODE: MethodDeclaration
+HAS JAVADOC: true
+JAVADOC START: 642
+JAVADOC LENGTH: 67
+JAVADOC PARENT: MethodDeclaration
+JAVADOC LOCATION: javadoc
+
+DECLARATION: METHOD
+NODE: MethodDeclaration
+HAS JAVADOC: true
+JAVADOC START: 774
+JAVADOC LENGTH: 68
+JAVADOC PARENT: MethodDeclaration
+JAVADOC LOCATION: javadoc
+
+DECLARATION: ENUM
+NODE: EnumDeclaration
+HAS JAVADOC: true
+JAVADOC START: 920
+JAVADOC LENGTH: 26
+JAVADOC PARENT: EnumDeclaration
+JAVADOC LOCATION: javadoc
+
+DECLARATION: ENUM CONSTANT
+NODE: EnumConstantDeclaration
+HAS JAVADOC: true
+JAVADOC START: 972
+JAVADOC LENGTH: 19
+JAVADOC PARENT: EnumConstantDeclaration
+JAVADOC LOCATION: javadoc
+
+DECLARATION: ENUM CONSTANT
+NODE: EnumConstantDeclaration
+HAS JAVADOC: true
+JAVADOC START: 1015
+JAVADOC LENGTH: 20
+JAVADOC PARENT: EnumConstantDeclaration
+JAVADOC LOCATION: javadoc
+
+DECLARATION: ANNOTATION TYPE
+NODE: AnnotationTypeDeclaration
+HAS JAVADOC: true
+JAVADOC START: 1063
+JAVADOC LENGTH: 32
+JAVADOC PARENT: AnnotationTypeDeclaration
+JAVADOC LOCATION: javadoc
+
+DECLARATION: ANNOTATION TYPE MEMBER
+NODE: AnnotationTypeMemberDeclaration
+HAS JAVADOC: true
+JAVADOC START: 1128
+JAVADOC LENGTH: 39
+JAVADOC PARENT: AnnotationTypeMemberDeclaration
+JAVADOC LOCATION: javadoc
+
+DECLARATION: INITIALIZER
+NODE: Initializer
+HAS JAVADOC: true
+JAVADOC START: 1219
+JAVADOC LENGTH: 40
+JAVADOC PARENT: Initializer
+JAVADOC LOCATION: javadoc
+
+DECLARATION: INITIALIZER
+NODE: Initializer
+HAS JAVADOC: true
+JAVADOC START: 1317
+JAVADOC LENGTH: 42
+JAVADOC PARENT: Initializer
+JAVADOC LOCATION: javadoc
+
+JAVADOC CONTENT
+================
+
+JAVADOC
+START: 0
+LENGTH: 294
+
+TAG: DESCRIPTION
+SOURCE: * Extended Javadoc test. Link:  {@link String}Link with label:  {@link String#length() string length}Plain link:  {@linkplain String string class}Literal:  {@literal <sample>}Inherit:  {@inheritDoc}Value:  {@value #DEFAULT_SIZE}
+FRAGMENT COUNT: 13
+FRAGMENT 1: TextElement | Extended Javadoc test.
+FRAGMENT 2: TextElement | Link:
+FRAGMENT 3: TagElement | {@link String}
+FRAGMENT 4: TextElement | Link with label:
+FRAGMENT 5: TagElement | {@link String#length() string length}
+FRAGMENT 6: TextElement | Plain link:
+FRAGMENT 7: TagElement | {@linkplain String string class}
+FRAGMENT 8: TextElement | Literal:
+FRAGMENT 9: TagElement | {@literal <sample>}
+FRAGMENT 10: TextElement | Inherit:
+FRAGMENT 11: TagElement | {@inheritDoc}
+FRAGMENT 12: TextElement | Value:
+FRAGMENT 13: TagElement | {@value #DEFAULT_SIZE}
+TEXT: Extended Javadoc test.
+TEXT: Link: 
+
+TAG: @link
+SOURCE: {@link String}
+FRAGMENT COUNT: 1
+FRAGMENT 1: SimpleName | String
+TEXT: Link with label: 
+
+TAG: @link
+SOURCE: {@link String#length() string length}
+FRAGMENT COUNT: 2
+FRAGMENT 1: MethodRef | String#length()
+FRAGMENT 2: TextElement | string length
+METHOD REF: String#length()
+TEXT:  string length
+TEXT: Plain link: 
+
+TAG: @linkplain
+SOURCE: {@linkplain String string class}
+FRAGMENT COUNT: 2
+FRAGMENT 1: SimpleName | String
+FRAGMENT 2: TextElement | string class
+TEXT:  string class
+TEXT: Literal: 
+
+TAG: @literal
+SOURCE: {@literal <sample>}
+FRAGMENT COUNT: 1
+FRAGMENT 1: TextElement | <sample>
+TEXT:  <sample>
+TEXT: Inherit: 
+
+TAG: @inheritDoc
+SOURCE: {@inheritDoc}
+FRAGMENT COUNT: 0
+TEXT: Value: 
+
+TAG: @value
+SOURCE: {@value #DEFAULT_SIZE}
+FRAGMENT COUNT: 1
+FRAGMENT 1: MemberRef | #DEFAULT_SIZE
+MEMBER REF: #DEFAULT_SIZE
+
+TAG: @param
+SOURCE: * @param < T > generic type parameter
+FRAGMENT COUNT: 4
+FRAGMENT 1: TextElement | <
+FRAGMENT 2: SimpleName | T
+FRAGMENT 3: TextElement | >
+FRAGMENT 4: TextElement | generic type parameter
+TEXT: <
+TEXT: >
+TEXT:  generic type parameter
+
+JAVADOC
+START: 332
+LENGTH: 38
+
+TAG: DESCRIPTION
+SOURCE: * Constant used by the value tag.
+FRAGMENT COUNT: 1
+FRAGMENT 1: TextElement | Constant used by the value tag.
+TEXT: Constant used by the value tag. 
+
+JAVADOC
+START: 422
+LENGTH: 151
+
+TAG: DESCRIPTION
+SOURCE: * Generic method documentation.
+FRAGMENT COUNT: 1
+FRAGMENT 1: TextElement | Generic method documentation.
+TEXT: Generic method documentation.
+
+TAG: @param
+SOURCE: * @param < U > method type parameter
+FRAGMENT COUNT: 4
+FRAGMENT 1: TextElement | <
+FRAGMENT 2: SimpleName | U
+FRAGMENT 3: TextElement | >
+FRAGMENT 4: TextElement | method type parameter
+TEXT: <
+TEXT: >
+TEXT:  method type parameter
+
+TAG: @param
+SOURCE: * @param value input value
+FRAGMENT COUNT: 2
+FRAGMENT 1: SimpleName | value
+FRAGMENT 2: TextElement | input value
+TEXT:  input value
+
+TAG: @return
+SOURCE: * @return converted value
+FRAGMENT COUNT: 1
+FRAGMENT 1: TextElement | converted value
+TEXT:  converted value
+
+JAVADOC
+START: 642
+LENGTH: 67
+
+TAG: DESCRIPTION
+SOURCE: * Base method documentation.
+FRAGMENT COUNT: 1
+FRAGMENT 1: TextElement | Base method documentation.
+TEXT: Base method documentation.
+
+TAG: @return
+SOURCE: * @return result
+FRAGMENT COUNT: 1
+FRAGMENT 1: TextElement | result
+TEXT:  result
+
+JAVADOC
+START: 774
+LENGTH: 68
+
+TAG: DESCRIPTION
+SOURCE: * Overrides the parent method. {@inheritDoc}
+FRAGMENT COUNT: 2
+FRAGMENT 1: TextElement | Overrides the parent method.
+FRAGMENT 2: TagElement | {@inheritDoc}
+TEXT: Overrides the parent method.
+
+TAG: @inheritDoc
+SOURCE: {@inheritDoc}
+FRAGMENT COUNT: 0
+
+JAVADOC
+START: 920
+LENGTH: 26
+
+TAG: DESCRIPTION
+SOURCE: * Enum documentation.
+FRAGMENT COUNT: 1
+FRAGMENT 1: TextElement | Enum documentation.
+TEXT: Enum documentation. 
+
+JAVADOC
+START: 972
+LENGTH: 19
+
+TAG: DESCRIPTION
+SOURCE: * First state.
+FRAGMENT COUNT: 1
+FRAGMENT 1: TextElement | First state.
+TEXT: First state. 
+
+JAVADOC
+START: 1015
+LENGTH: 20
+
+TAG: DESCRIPTION
+SOURCE: * Second state.
+FRAGMENT COUNT: 1
+FRAGMENT 1: TextElement | Second state.
+TEXT: Second state. 
+
+JAVADOC
+START: 1063
+LENGTH: 32
+
+TAG: DESCRIPTION
+SOURCE: * Annotation documentation.
+FRAGMENT COUNT: 1
+FRAGMENT 1: TextElement | Annotation documentation.
+TEXT: Annotation documentation. 
+
+JAVADOC
+START: 1128
+LENGTH: 39
+
+TAG: DESCRIPTION
+SOURCE: * Annotation member documentation.
+FRAGMENT COUNT: 1
+FRAGMENT 1: TextElement | Annotation member documentation.
+TEXT: Annotation member documentation. 
+
+JAVADOC
+START: 1219
+LENGTH: 40
+
+TAG: DESCRIPTION
+SOURCE: * Static initializer documentation.
+FRAGMENT COUNT: 1
+FRAGMENT 1: TextElement | Static initializer documentation.
+TEXT: Static initializer documentation. 
+
+JAVADOC
+START: 1317
+LENGTH: 42
+
+TAG: DESCRIPTION
+SOURCE: * Instance initializer documentation.
+FRAGMENT COUNT: 1
+FRAGMENT 1: TextElement | Instance initializer documentation.
+TEXT: Instance initializer documentation. 
+
+DISCOVERED JAVADOC NODE CLASSES
+===============================
+Javadoc
+TagElement
+TextElement
+SimpleName
+MethodRef
+MemberRef
+
+FINAL SUMMARY
+=============
+JAVADOC COUNT: 12
+TAG ELEMENT COUNT: 24
+TEXT ELEMENT COUNT: 30
+MEMBER REF COUNT: 1
+METHOD REF COUNT: 1
+METHOD REF PARAMETER COUNT: 0
+DECLARATION COUNT: 12
+DECLARATIONS WITH JAVADOC: 12
+DISCOVERED NODE CLASSES: 6
+
+TEST COMPLETED

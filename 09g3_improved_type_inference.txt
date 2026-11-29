@@ -1,0 +1,72 @@
+JDT IMPROVED TYPE INFERENCE TEST
+================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+
+================================
+TEST 1
+================================
+SOURCE:
+import java.util.*;class InferenceCase1 {  static <T> List<T> emptyList() {    return new ArrayList<T>();  }  void test() {    List<String> names = emptyList();  }}
+
+JDT PARSER
+----------
+NO DIAGNOSTICS
+ERRORS: 0
+WARNINGS: 0
+
+AST STRUCTURE
+-------------
+VARIABLE INITIALIZER
+VARIABLE: names
+INVOCATION: emptyList
+TYPE ARGUMENT COUNT: 0
+
+JAVA COMPILER
+-------------
+EXIT CODE: 0
+
+EXPECTED: PASS
+ACTUAL: PASS
+TEST RESULT: PASS
+
+================================
+TEST 2
+================================
+SOURCE:
+import java.util.*;class InferenceCase2 {  static <T> List<T> emptyList() {    return new ArrayList<T>();  }  static void consume(List<String> values) {}  void test() {    consume(emptyList());  }}
+
+JDT PARSER
+----------
+NO DIAGNOSTICS
+ERRORS: 0
+WARNINGS: 0
+
+AST STRUCTURE
+-------------
+OUTER INVOCATION: consume
+ARGUMENT NODE: MethodInvocation
+NESTED INVOCATION: emptyList
+NESTED TYPE ARGUMENT COUNT: 0
+
+JAVA COMPILER
+-------------
+EXIT CODE: 1
+C:\AndroidLibgdxProjects\NewJustCore\RtlNodeEditorBase\assets\type_inference_cases\InferenceCase2.java:1: error: incompatible types: List<Object> cannot be converted to List<String>
+import java.util.*;class InferenceCase2 {  static <T> List<T> emptyList() {    return new ArrayList<T>();  }  static void consume(List<String> values) {}  void test() {    consume(emptyList());  }}
+                                                                                                                                                                                             ^
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+1 error
+
+EXPECTED: FAIL
+ACTUAL: FAIL
+TEST RESULT: PASS
+
+================================
+FINAL SUMMARY
+================================
+PARSER ERRORS: 0
+COMPILER ACCEPTED: 1
+COMPILER REJECTED: 1

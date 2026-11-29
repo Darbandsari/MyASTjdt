@@ -1,0 +1,180 @@
+JDT PRIMITIVE TYPE TEST
+=======================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+-----------------------------------
+PRIMITIVE TYPE STRUCTURAL METADATA
+-----------------------------------
+PROPERTY ID: primitiveTypeCode
+PROPERTY CLASS: SimplePropertyDescriptor
+VALUE TYPE: org.eclipse.jdt.core.dom.PrimitiveType$Code
+MANDATORY: true
+DEFAULT VALUE: int
+
+PROPERTY COUNT: 1
+
+-----------------------------------
+TEST 1 - boolean
+-----------------------------------
+SOURCE:
+class Sample { boolean value; }
+
+ROOT NODE: CompilationUnit
+TYPE NODES:
+NODE: PrimitiveType
+TYPE CODE: boolean
+TYPE VALUE: boolean
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 2 - byte
+-----------------------------------
+SOURCE:
+class Sample { byte value; }
+
+ROOT NODE: CompilationUnit
+TYPE NODES:
+NODE: PrimitiveType
+TYPE CODE: byte
+TYPE VALUE: byte
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 3 - short
+-----------------------------------
+SOURCE:
+class Sample { short value; }
+
+ROOT NODE: CompilationUnit
+TYPE NODES:
+NODE: PrimitiveType
+TYPE CODE: short
+TYPE VALUE: short
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 4 - int
+-----------------------------------
+SOURCE:
+class Sample { int value; }
+
+ROOT NODE: CompilationUnit
+TYPE NODES:
+NODE: PrimitiveType
+TYPE CODE: int
+TYPE VALUE: int
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 5 - long
+-----------------------------------
+SOURCE:
+class Sample { long value; }
+
+ROOT NODE: CompilationUnit
+TYPE NODES:
+NODE: PrimitiveType
+TYPE CODE: long
+TYPE VALUE: long
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 6 - char
+-----------------------------------
+SOURCE:
+class Sample { char value; }
+
+ROOT NODE: CompilationUnit
+TYPE NODES:
+NODE: PrimitiveType
+TYPE CODE: char
+TYPE VALUE: char
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 7 - float
+-----------------------------------
+SOURCE:
+class Sample { float value; }
+
+ROOT NODE: CompilationUnit
+TYPE NODES:
+NODE: PrimitiveType
+TYPE CODE: float
+TYPE VALUE: float
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 8 - double
+-----------------------------------
+SOURCE:
+class Sample { double value; }
+
+ROOT NODE: CompilationUnit
+TYPE NODES:
+NODE: PrimitiveType
+TYPE CODE: double
+TYPE VALUE: double
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 9 - void
+-----------------------------------
+SOURCE:
+class Sample { void test() {} }
+
+ROOT NODE: CompilationUnit
+TYPE NODES:
+NODE: PrimitiveType
+TYPE CODE: void
+TYPE VALUE: void
+PARENT: MethodDeclaration
+LOCATION IN PARENT: returnType2
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+

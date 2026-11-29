@@ -1,0 +1,85 @@
+JDT VARIABLE DECLARATION POSITION TEST
+======================================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+-----------------------------------
+TEST: 01 - FOR INITIALIZER
+-----------------------------------
+SOURCE:
+class Sample { void test() {  for (int i = 0; i < 10; i++) {} }}
+
+VARIABLE DECLARATION NODES:
+VARIABLE DECLARATION EXPRESSION | NAME: [i=0] | NODE: VariableDeclarationExpression | PARENT: ForStatement
+VARIABLE FRAGMENT | NAME: i | NODE: VariableDeclarationFragment | PARENT: VariableDeclarationExpression
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST: 02 - ENHANCED FOR
+-----------------------------------
+SOURCE:
+class Sample { void test(int[] values) {  for (int value : values) {} }}
+
+VARIABLE DECLARATION NODES:
+SINGLE VARIABLE DECLARATION | NAME: values | NODE: SingleVariableDeclaration | PARENT: MethodDeclaration
+SINGLE VARIABLE DECLARATION | NAME: value | NODE: SingleVariableDeclaration | PARENT: EnhancedForStatement
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST: 03 - TRY WITH RESOURCES
+-----------------------------------
+SOURCE:
+class Sample { void test() throws Exception {  try (java.io.InputStream input =       new java.io.FileInputStream("a")) {  } }}
+
+VARIABLE DECLARATION NODES:
+TRY RESOURCES COUNT: 1
+RESOURCE #1 | NODE: VariableDeclarationExpression | PARENT: TryStatement
+VARIABLE DECLARATION EXPRESSION | NAME: [input=new java.io.FileInputStream("a")] | NODE: VariableDeclarationExpression | PARENT: TryStatement
+VARIABLE FRAGMENT | NAME: input | NODE: VariableDeclarationFragment | PARENT: VariableDeclarationExpression
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST: 04 - MULTIPLE FOR VARIABLES
+-----------------------------------
+SOURCE:
+class Sample { void test() {  for (int first = 0, second = 10;       first < second;       first++, second--) {} }}
+
+VARIABLE DECLARATION NODES:
+VARIABLE DECLARATION EXPRESSION | NAME: [first=0, second=10] | NODE: VariableDeclarationExpression | PARENT: ForStatement
+VARIABLE FRAGMENT | NAME: first | NODE: VariableDeclarationFragment | PARENT: VariableDeclarationExpression
+VARIABLE FRAGMENT | NAME: second | NODE: VariableDeclarationFragment | PARENT: VariableDeclarationExpression
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST: 05 - MULTIPLE TRY RESOURCES
+-----------------------------------
+SOURCE:
+class Sample { void test() throws Exception {  try (   java.io.InputStream first =    new java.io.FileInputStream("a");   java.io.InputStream second =    new java.io.FileInputStream("b")  ) {} }}
+
+VARIABLE DECLARATION NODES:
+TRY RESOURCES COUNT: 2
+RESOURCE #1 | NODE: VariableDeclarationExpression | PARENT: TryStatement
+RESOURCE #2 | NODE: VariableDeclarationExpression | PARENT: TryStatement
+VARIABLE DECLARATION EXPRESSION | NAME: [first=new java.io.FileInputStream("a")] | NODE: VariableDeclarationExpression | PARENT: TryStatement
+VARIABLE FRAGMENT | NAME: first | NODE: VariableDeclarationFragment | PARENT: VariableDeclarationExpression
+VARIABLE DECLARATION EXPRESSION | NAME: [second=new java.io.FileInputStream("b")] | NODE: VariableDeclarationExpression | PARENT: TryStatement
+VARIABLE FRAGMENT | NAME: second | NODE: VariableDeclarationFragment | PARENT: VariableDeclarationExpression
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+

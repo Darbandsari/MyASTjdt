@@ -1,0 +1,783 @@
+JDT TYPE POSITIONS TEST
+=======================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+----------------------------------------
+TEST: 01 - FIELD AND LOCAL VARIABLE TYPES
+----------------------------------------
+SOURCE:
+class Sample {
+    java.lang.String name;
+    int count;
+    void test() {
+        java.util.List<String> values;
+        int number;
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+TYPE DECLARATION
+NAME: Sample
+INTERFACE COUNT: 0
+----------------------------------------
+
+TYPE NODE #1
+TYPE CLASS: SimpleType
+TYPE TEXT: java.lang.String
+PARENT CLASS: FieldDeclaration
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #2
+TYPE CLASS: PrimitiveType
+TYPE TEXT: int
+PARENT CLASS: FieldDeclaration
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #3
+TYPE CLASS: PrimitiveType
+TYPE TEXT: void
+PARENT CLASS: MethodDeclaration
+PROPERTY ID: returnType2
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #4
+TYPE CLASS: ParameterizedType
+TYPE TEXT: java.util.List<String>
+PARENT CLASS: VariableDeclarationStatement
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #5
+TYPE CLASS: SimpleType
+TYPE TEXT: java.util.List
+PARENT CLASS: ParameterizedType
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #6
+TYPE CLASS: SimpleType
+TYPE TEXT: String
+PARENT CLASS: ParameterizedType
+PROPERTY ID: typeArguments
+PROPERTY CLASS: ChildListPropertyDescriptor
+LIST ELEMENT TYPE: Type
+----------------------------------------
+
+TYPE NODE #7
+TYPE CLASS: PrimitiveType
+TYPE TEXT: int
+PARENT CLASS: VariableDeclarationStatement
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+----------------------------------------
+TEST: 02 - METHOD RETURN AND PARAMETER TYPES
+----------------------------------------
+SOURCE:
+class Sample {
+    java.lang.String test(
+        int number,
+        java.util.List<String> values,
+        String... names
+    ) {
+        return null;
+    }
+    void another() throws java.io.IOException,
+        java.sql.SQLException {
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+TYPE DECLARATION
+NAME: Sample
+INTERFACE COUNT: 0
+----------------------------------------
+
+TYPE NODE #8
+TYPE CLASS: SimpleType
+TYPE TEXT: java.lang.String
+PARENT CLASS: MethodDeclaration
+PROPERTY ID: returnType2
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #9
+TYPE CLASS: PrimitiveType
+TYPE TEXT: int
+PARENT CLASS: SingleVariableDeclaration
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #10
+TYPE CLASS: ParameterizedType
+TYPE TEXT: java.util.List<String>
+PARENT CLASS: SingleVariableDeclaration
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #11
+TYPE CLASS: SimpleType
+TYPE TEXT: java.util.List
+PARENT CLASS: ParameterizedType
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #12
+TYPE CLASS: SimpleType
+TYPE TEXT: String
+PARENT CLASS: ParameterizedType
+PROPERTY ID: typeArguments
+PROPERTY CLASS: ChildListPropertyDescriptor
+LIST ELEMENT TYPE: Type
+----------------------------------------
+
+TYPE NODE #13
+TYPE CLASS: SimpleType
+TYPE TEXT: String
+PARENT CLASS: SingleVariableDeclaration
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+METHOD THROWN EXCEPTIONS
+METHOD NAME: another
+EXCEPTION COUNT: 2
+EXCEPTION #1
+CLASS: QualifiedName
+TEXT: java.io.IOException
+PARENT CLASS: MethodDeclaration
+PROPERTY ID: thrownExceptions
+PROPERTY CLASS: ChildListPropertyDescriptor
+EXCEPTION #2
+CLASS: QualifiedName
+TEXT: java.sql.SQLException
+PARENT CLASS: MethodDeclaration
+PROPERTY ID: thrownExceptions
+PROPERTY CLASS: ChildListPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #14
+TYPE CLASS: PrimitiveType
+TYPE TEXT: void
+PARENT CLASS: MethodDeclaration
+PROPERTY ID: returnType2
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+----------------------------------------
+TEST: 03 - INHERITANCE TYPES
+----------------------------------------
+SOURCE:
+interface First {}
+interface Second {}
+class Base {}
+class Sample extends Base implements First, Second {
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+TYPE DECLARATION
+NAME: First
+INTERFACE COUNT: 0
+----------------------------------------
+
+TYPE DECLARATION
+NAME: Second
+INTERFACE COUNT: 0
+----------------------------------------
+
+TYPE DECLARATION
+NAME: Base
+INTERFACE COUNT: 0
+----------------------------------------
+
+TYPE DECLARATION
+NAME: Sample
+SUPERCLASS TYPE: SimpleType
+SUPERCLASS TEXT: Base
+INTERFACE COUNT: 2
+INTERFACE #1
+CLASS: SimpleType
+TEXT: First
+INTERFACE #2
+CLASS: SimpleType
+TEXT: Second
+----------------------------------------
+
+TYPE NODE #15
+TYPE CLASS: SimpleType
+TYPE TEXT: Base
+PARENT CLASS: TypeDeclaration
+PROPERTY ID: superclassType
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #16
+TYPE CLASS: SimpleType
+TYPE TEXT: First
+PARENT CLASS: TypeDeclaration
+PROPERTY ID: superInterfaceTypes
+PROPERTY CLASS: ChildListPropertyDescriptor
+LIST ELEMENT TYPE: Type
+----------------------------------------
+
+TYPE NODE #17
+TYPE CLASS: SimpleType
+TYPE TEXT: Second
+PARENT CLASS: TypeDeclaration
+PROPERTY ID: superInterfaceTypes
+PROPERTY CLASS: ChildListPropertyDescriptor
+LIST ELEMENT TYPE: Type
+----------------------------------------
+
+----------------------------------------
+TEST: 04 - CAST AND INSTANCEOF TYPES
+----------------------------------------
+SOURCE:
+class Sample {
+    void test(Object value) {
+        String text = (String) value;
+        boolean result = value instanceof String;
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+TYPE DECLARATION
+NAME: Sample
+INTERFACE COUNT: 0
+----------------------------------------
+
+TYPE NODE #18
+TYPE CLASS: PrimitiveType
+TYPE TEXT: void
+PARENT CLASS: MethodDeclaration
+PROPERTY ID: returnType2
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #19
+TYPE CLASS: SimpleType
+TYPE TEXT: Object
+PARENT CLASS: SingleVariableDeclaration
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #20
+TYPE CLASS: SimpleType
+TYPE TEXT: String
+PARENT CLASS: VariableDeclarationStatement
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #21
+TYPE CLASS: SimpleType
+TYPE TEXT: String
+PARENT CLASS: CastExpression
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #22
+TYPE CLASS: PrimitiveType
+TYPE TEXT: boolean
+PARENT CLASS: VariableDeclarationStatement
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #23
+TYPE CLASS: SimpleType
+TYPE TEXT: String
+PARENT CLASS: InstanceofExpression
+PROPERTY ID: rightOperand
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+----------------------------------------
+TEST: 05 - OBJECT CREATION TYPES
+----------------------------------------
+SOURCE:
+class Sample {
+    void test() {
+        String text = new String();
+        java.util.ArrayList<String> values =
+            new java.util.ArrayList<String>();
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+TYPE DECLARATION
+NAME: Sample
+INTERFACE COUNT: 0
+----------------------------------------
+
+TYPE NODE #24
+TYPE CLASS: PrimitiveType
+TYPE TEXT: void
+PARENT CLASS: MethodDeclaration
+PROPERTY ID: returnType2
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #25
+TYPE CLASS: SimpleType
+TYPE TEXT: String
+PARENT CLASS: VariableDeclarationStatement
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #26
+TYPE CLASS: SimpleType
+TYPE TEXT: String
+PARENT CLASS: ClassInstanceCreation
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #27
+TYPE CLASS: ParameterizedType
+TYPE TEXT: java.util.ArrayList<String>
+PARENT CLASS: VariableDeclarationStatement
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #28
+TYPE CLASS: SimpleType
+TYPE TEXT: java.util.ArrayList
+PARENT CLASS: ParameterizedType
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #29
+TYPE CLASS: SimpleType
+TYPE TEXT: String
+PARENT CLASS: ParameterizedType
+PROPERTY ID: typeArguments
+PROPERTY CLASS: ChildListPropertyDescriptor
+LIST ELEMENT TYPE: Type
+----------------------------------------
+
+TYPE NODE #30
+TYPE CLASS: ParameterizedType
+TYPE TEXT: java.util.ArrayList<String>
+PARENT CLASS: ClassInstanceCreation
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #31
+TYPE CLASS: SimpleType
+TYPE TEXT: java.util.ArrayList
+PARENT CLASS: ParameterizedType
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #32
+TYPE CLASS: SimpleType
+TYPE TEXT: String
+PARENT CLASS: ParameterizedType
+PROPERTY ID: typeArguments
+PROPERTY CLASS: ChildListPropertyDescriptor
+LIST ELEMENT TYPE: Type
+----------------------------------------
+
+----------------------------------------
+TEST: 06 - ARRAY CREATION TYPES
+----------------------------------------
+SOURCE:
+class Sample {
+    void test() {
+        int[] numbers = new int[10];
+        String[][] names = new String[2][3];
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+TYPE DECLARATION
+NAME: Sample
+INTERFACE COUNT: 0
+----------------------------------------
+
+TYPE NODE #33
+TYPE CLASS: PrimitiveType
+TYPE TEXT: void
+PARENT CLASS: MethodDeclaration
+PROPERTY ID: returnType2
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #34
+TYPE CLASS: ArrayType
+TYPE TEXT: int[]
+PARENT CLASS: VariableDeclarationStatement
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #35
+TYPE CLASS: PrimitiveType
+TYPE TEXT: int
+PARENT CLASS: ArrayType
+PROPERTY ID: componentType
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #36
+TYPE CLASS: ArrayType
+TYPE TEXT: int[]
+PARENT CLASS: ArrayCreation
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #37
+TYPE CLASS: PrimitiveType
+TYPE TEXT: int
+PARENT CLASS: ArrayType
+PROPERTY ID: componentType
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #38
+TYPE CLASS: ArrayType
+TYPE TEXT: String[][]
+PARENT CLASS: VariableDeclarationStatement
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #39
+TYPE CLASS: ArrayType
+TYPE TEXT: String[]
+PARENT CLASS: ArrayType
+PROPERTY ID: componentType
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #40
+TYPE CLASS: SimpleType
+TYPE TEXT: String
+PARENT CLASS: ArrayType
+PROPERTY ID: componentType
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #41
+TYPE CLASS: ArrayType
+TYPE TEXT: String[][]
+PARENT CLASS: ArrayCreation
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #42
+TYPE CLASS: ArrayType
+TYPE TEXT: String[]
+PARENT CLASS: ArrayType
+PROPERTY ID: componentType
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #43
+TYPE CLASS: SimpleType
+TYPE TEXT: String
+PARENT CLASS: ArrayType
+PROPERTY ID: componentType
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+----------------------------------------
+TEST: 07 - CLASS LITERAL TYPES
+----------------------------------------
+SOURCE:
+class Sample {
+    Class<?> first = String.class;
+    Class<?> second = int.class;
+    Class<?> third = String[].class;
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+TYPE DECLARATION
+NAME: Sample
+INTERFACE COUNT: 0
+----------------------------------------
+
+TYPE NODE #44
+TYPE CLASS: ParameterizedType
+TYPE TEXT: Class<?>
+PARENT CLASS: FieldDeclaration
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #45
+TYPE CLASS: SimpleType
+TYPE TEXT: Class
+PARENT CLASS: ParameterizedType
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #46
+TYPE CLASS: WildcardType
+TYPE TEXT: ?
+PARENT CLASS: ParameterizedType
+PROPERTY ID: typeArguments
+PROPERTY CLASS: ChildListPropertyDescriptor
+LIST ELEMENT TYPE: Type
+----------------------------------------
+
+TYPE NODE #47
+TYPE CLASS: SimpleType
+TYPE TEXT: String
+PARENT CLASS: TypeLiteral
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #48
+TYPE CLASS: ParameterizedType
+TYPE TEXT: Class<?>
+PARENT CLASS: FieldDeclaration
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #49
+TYPE CLASS: SimpleType
+TYPE TEXT: Class
+PARENT CLASS: ParameterizedType
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #50
+TYPE CLASS: WildcardType
+TYPE TEXT: ?
+PARENT CLASS: ParameterizedType
+PROPERTY ID: typeArguments
+PROPERTY CLASS: ChildListPropertyDescriptor
+LIST ELEMENT TYPE: Type
+----------------------------------------
+
+TYPE NODE #51
+TYPE CLASS: PrimitiveType
+TYPE TEXT: int
+PARENT CLASS: TypeLiteral
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #52
+TYPE CLASS: ParameterizedType
+TYPE TEXT: Class<?>
+PARENT CLASS: FieldDeclaration
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #53
+TYPE CLASS: SimpleType
+TYPE TEXT: Class
+PARENT CLASS: ParameterizedType
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #54
+TYPE CLASS: WildcardType
+TYPE TEXT: ?
+PARENT CLASS: ParameterizedType
+PROPERTY ID: typeArguments
+PROPERTY CLASS: ChildListPropertyDescriptor
+LIST ELEMENT TYPE: Type
+----------------------------------------
+
+TYPE NODE #55
+TYPE CLASS: ArrayType
+TYPE TEXT: String[]
+PARENT CLASS: TypeLiteral
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #56
+TYPE CLASS: SimpleType
+TYPE TEXT: String
+PARENT CLASS: ArrayType
+PROPERTY ID: componentType
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+----------------------------------------
+TEST: 08 - ANNOTATION MEMBER TYPES
+----------------------------------------
+SOURCE:
+@interface Sample {
+    String name();
+    int count();
+    Class<?> type();
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+TYPE NODE #57
+TYPE CLASS: SimpleType
+TYPE TEXT: String
+PARENT CLASS: AnnotationTypeMemberDeclaration
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #58
+TYPE CLASS: PrimitiveType
+TYPE TEXT: int
+PARENT CLASS: AnnotationTypeMemberDeclaration
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #59
+TYPE CLASS: ParameterizedType
+TYPE TEXT: Class<?>
+PARENT CLASS: AnnotationTypeMemberDeclaration
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #60
+TYPE CLASS: SimpleType
+TYPE TEXT: Class
+PARENT CLASS: ParameterizedType
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #61
+TYPE CLASS: WildcardType
+TYPE TEXT: ?
+PARENT CLASS: ParameterizedType
+PROPERTY ID: typeArguments
+PROPERTY CLASS: ChildListPropertyDescriptor
+LIST ELEMENT TYPE: Type
+----------------------------------------
+
+----------------------------------------
+TEST: 09 - TRY RESOURCE TYPES
+----------------------------------------
+SOURCE:
+class Sample {
+    void test() {
+        try (java.io.InputStream input =
+                 new java.io.FileInputStream("test.txt")) {
+        } catch (java.io.IOException e) {
+        }
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+TYPE DECLARATION
+NAME: Sample
+INTERFACE COUNT: 0
+----------------------------------------
+
+TYPE NODE #62
+TYPE CLASS: PrimitiveType
+TYPE TEXT: void
+PARENT CLASS: MethodDeclaration
+PROPERTY ID: returnType2
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #63
+TYPE CLASS: SimpleType
+TYPE TEXT: java.io.InputStream
+PARENT CLASS: VariableDeclarationExpression
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #64
+TYPE CLASS: SimpleType
+TYPE TEXT: java.io.FileInputStream
+PARENT CLASS: ClassInstanceCreation
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+TYPE NODE #65
+TYPE CLASS: SimpleType
+TYPE TEXT: java.io.IOException
+PARENT CLASS: SingleVariableDeclaration
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+----------------------------------------
+
+
+========================================
+FINAL SUMMARY
+========================================
+TOTAL TESTS: 9
+SUCCESSFUL TESTS: 9
+FAILED TESTS: 0
+TOTAL TYPE NODES: 65
+TOTAL PARSER ERRORS: 0
+TOTAL PARSER WARNINGS: 0
+
+TEST EXECUTION CHECK: PASS
+PARSER ERROR CHECK: PASS
+========================================

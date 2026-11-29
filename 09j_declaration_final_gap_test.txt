@@ -1,0 +1,35 @@
+JDT DECLARATION FINAL GAP TEST
+==============================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+SOURCE:
+class Sample {
+    enum NestedEnum { FIRST, SECOND }
+    @interface NestedAnnotation {
+        String value();
+    }
+}
+
+
+NO PARSER ERRORS
+
+DECLARATION DETAILS
+===================
+TYPE: Sample
+IS_INTERFACE: false
+INTERFACE_COUNT: 0
+
+ENUM: NestedEnum
+PARENT: TypeDeclaration
+PROPERTY: bodyDeclarations
+
+ANNOTATION TYPE: NestedAnnotation
+PARENT: TypeDeclaration
+PROPERTY: bodyDeclarations
+
+SUMMARY
+=======
+PARSER ERRORS: 0
+RESULT: PASS

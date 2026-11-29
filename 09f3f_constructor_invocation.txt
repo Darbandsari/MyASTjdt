@@ -1,0 +1,283 @@
+JDT CONSTRUCTOR INVOCATION TEST
+========================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+
+========================================
+TEST 1 - THIS() CONSTRUCTOR CHAIN
+========================================
+SOURCE:
+class Sample {     Sample() {         this(10);     }     Sample(int value) {     } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+AST NODE COUNTS
+----------------------------------------
+ConstructorInvocation: 1
+SuperConstructorInvocation: 0
+Block: 2
+
+THIS CONSTRUCTOR INVOCATIONS
+----------------------------------------
+
+CONSTRUCTOR INVOCATION #1
+NODE CLASS: ConstructorInvocation
+TEXT: this(10);
+TYPE ARGUMENT COUNT: 0
+ARGUMENT COUNT: 1
+ARGUMENT #1: NumberLiteral | 10
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+SUPER CONSTRUCTOR INVOCATIONS
+----------------------------------------
+
+NODE CLASSIFICATION
+----------------------------------------
+ConstructorInvocation #1
+IS STATEMENT: true
+IS EXPRESSION: false
+
+EXPECTED COUNTS
+----------------------------------------
+Expected ConstructorInvocation: 1
+Expected SuperConstructorInvocation: 0
+Expected Block: 2
+
+COUNTS CORRECT: true
+PARSER CLEAN: true
+TEST RESULT: PASS
+
+========================================
+TEST 2 - THIS() WITH ARGUMENTS
+========================================
+SOURCE:
+class Sample {     Sample() {         this(10, "hello");     }     Sample(int number, String text) {     } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+AST NODE COUNTS
+----------------------------------------
+ConstructorInvocation: 1
+SuperConstructorInvocation: 0
+Block: 2
+
+THIS CONSTRUCTOR INVOCATIONS
+----------------------------------------
+
+CONSTRUCTOR INVOCATION #1
+NODE CLASS: ConstructorInvocation
+TEXT: this(10,"hello");
+TYPE ARGUMENT COUNT: 0
+ARGUMENT COUNT: 2
+ARGUMENT #1: NumberLiteral | 10
+ARGUMENT #2: StringLiteral | "hello"
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+SUPER CONSTRUCTOR INVOCATIONS
+----------------------------------------
+
+NODE CLASSIFICATION
+----------------------------------------
+ConstructorInvocation #1
+IS STATEMENT: true
+IS EXPRESSION: false
+
+EXPECTED COUNTS
+----------------------------------------
+Expected ConstructorInvocation: 1
+Expected SuperConstructorInvocation: 0
+Expected Block: 2
+
+COUNTS CORRECT: true
+PARSER CLEAN: true
+TEST RESULT: PASS
+
+========================================
+TEST 3 - SUPER() CONSTRUCTOR INVOCATIONS
+========================================
+SOURCE:
+class Parent {     Parent() {     }     Parent(int value) {     } } class Child extends Parent {     Child() {         super();     }     Child(int value) {         super(value);     } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+AST NODE COUNTS
+----------------------------------------
+ConstructorInvocation: 0
+SuperConstructorInvocation: 2
+Block: 4
+
+THIS CONSTRUCTOR INVOCATIONS
+----------------------------------------
+
+SUPER CONSTRUCTOR INVOCATIONS
+----------------------------------------
+
+SUPER CONSTRUCTOR INVOCATION #1
+NODE CLASS: SuperConstructorInvocation
+TEXT: super();
+QUALIFIER EXPRESSION: null
+TYPE ARGUMENT COUNT: 0
+ARGUMENT COUNT: 0
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+SUPER CONSTRUCTOR INVOCATION #2
+NODE CLASS: SuperConstructorInvocation
+TEXT: super(value);
+QUALIFIER EXPRESSION: null
+TYPE ARGUMENT COUNT: 0
+ARGUMENT COUNT: 1
+ARGUMENT #1: SimpleName | value
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+NODE CLASSIFICATION
+----------------------------------------
+SuperConstructorInvocation #1
+IS STATEMENT: true
+IS EXPRESSION: false
+SuperConstructorInvocation #2
+IS STATEMENT: true
+IS EXPRESSION: false
+
+EXPECTED COUNTS
+----------------------------------------
+Expected ConstructorInvocation: 0
+Expected SuperConstructorInvocation: 2
+Expected Block: 4
+
+COUNTS CORRECT: true
+PARSER CLEAN: true
+TEST RESULT: PASS
+
+========================================
+TEST 4 - EXPLICIT CONSTRUCTOR TYPE ARGUMENTS
+========================================
+SOURCE:
+class GenericThis {     <T> GenericThis(T value) {     }     GenericThis() {         <String>this("hello");     } } class GenericParent {     <T> GenericParent(T value) {     } } class GenericChild extends GenericParent {     GenericChild() {         <String>super("hello");     } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+AST NODE COUNTS
+----------------------------------------
+ConstructorInvocation: 1
+SuperConstructorInvocation: 1
+Block: 4
+
+THIS CONSTRUCTOR INVOCATIONS
+----------------------------------------
+
+CONSTRUCTOR INVOCATION #1
+NODE CLASS: ConstructorInvocation
+TEXT: <String>this("hello");
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT #1: SimpleType | String
+ARGUMENT COUNT: 1
+ARGUMENT #1: StringLiteral | "hello"
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+SUPER CONSTRUCTOR INVOCATIONS
+----------------------------------------
+
+SUPER CONSTRUCTOR INVOCATION #1
+NODE CLASS: SuperConstructorInvocation
+TEXT: <String>super("hello");
+QUALIFIER EXPRESSION: null
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT #1: SimpleType | String
+ARGUMENT COUNT: 1
+ARGUMENT #1: StringLiteral | "hello"
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+NODE CLASSIFICATION
+----------------------------------------
+ConstructorInvocation #1
+IS STATEMENT: true
+IS EXPRESSION: false
+SuperConstructorInvocation #1
+IS STATEMENT: true
+IS EXPRESSION: false
+
+EXPECTED COUNTS
+----------------------------------------
+Expected ConstructorInvocation: 1
+Expected SuperConstructorInvocation: 1
+Expected Block: 4
+
+COUNTS CORRECT: true
+PARSER CLEAN: true
+TEST RESULT: PASS
+
+========================================
+TEST 5 - QUALIFIED SUPER CONSTRUCTOR INVOCATION
+========================================
+SOURCE:
+class Outer {     class ParentInner {         ParentInner(int value) {         }     } } class Child extends Outer.ParentInner {     Child(Outer outer) {         outer.super(10);     } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+AST NODE COUNTS
+----------------------------------------
+ConstructorInvocation: 0
+SuperConstructorInvocation: 1
+Block: 2
+
+THIS CONSTRUCTOR INVOCATIONS
+----------------------------------------
+
+SUPER CONSTRUCTOR INVOCATIONS
+----------------------------------------
+
+SUPER CONSTRUCTOR INVOCATION #1
+NODE CLASS: SuperConstructorInvocation
+TEXT: outer.super(10);
+QUALIFIER EXPRESSION: SimpleName
+QUALIFIER TEXT: outer
+TYPE ARGUMENT COUNT: 0
+ARGUMENT COUNT: 1
+ARGUMENT #1: NumberLiteral | 10
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+NODE CLASSIFICATION
+----------------------------------------
+SuperConstructorInvocation #1
+IS STATEMENT: true
+IS EXPRESSION: false
+
+EXPECTED COUNTS
+----------------------------------------
+Expected ConstructorInvocation: 0
+Expected SuperConstructorInvocation: 1
+Expected Block: 2
+
+COUNTS CORRECT: true
+PARSER CLEAN: true
+TEST RESULT: PASS
+
+========================================
+FINAL SUMMARY
+========================================
+TOTAL TESTS: 5
+PASSED: 5
+FAILED: 0
+
+RESULT: PASS

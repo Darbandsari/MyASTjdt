@@ -1,0 +1,347 @@
+JDT BASIC STATEMENTS TEST
+========================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+
+========================================
+TEST 1 - EMPTY STATEMENTS
+========================================
+SOURCE:
+class Sample { void test() {  ;  if (true) ;  while (false) ; }}
+
+----------------------------------------
+BLOCK
+TEXT: {
+  ;
+  if (true)   ;
+  while (false)   ;
+}
+
+STATEMENT COUNT: 3
+STATEMENT #1
+CLASS: EmptyStatement
+TEXT: ;
+
+STATEMENT #2
+CLASS: IfStatement
+TEXT: if (true) ;
+
+STATEMENT #3
+CLASS: WhileStatement
+TEXT: while (false) ;
+
+PARENT CLASS: MethodDeclaration
+PARENT PROPERTY: body
+----------------------------------------
+EMPTY STATEMENT
+TEXT: ;
+
+NODE CLASS: EmptyStatement
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+EMPTY STATEMENT
+TEXT: ;
+
+NODE CLASS: EmptyStatement
+PARENT CLASS: IfStatement
+PARENT PROPERTY: thenStatement
+----------------------------------------
+EMPTY STATEMENT
+TEXT: ;
+
+NODE CLASS: EmptyStatement
+PARENT CLASS: WhileStatement
+PARENT PROPERTY: body
+
+TEST NODE COUNTS:
+EmptyStatement: 3
+ExpressionStatement: 0
+AssertStatement: 0
+Block: 1
+TEST RESULT: PASS
+
+========================================
+TEST 2 - EXPRESSION STATEMENTS
+========================================
+SOURCE:
+class Sample { int value; void test() {  value = 10;  value++;  call();  new Sample();  this.call(); } void call() {}}
+
+----------------------------------------
+BLOCK
+TEXT: {
+  value=10;
+  value++;
+  call();
+  new Sample();
+  this.call();
+}
+
+STATEMENT COUNT: 5
+STATEMENT #1
+CLASS: ExpressionStatement
+TEXT: value=10;
+
+STATEMENT #2
+CLASS: ExpressionStatement
+TEXT: value++;
+
+STATEMENT #3
+CLASS: ExpressionStatement
+TEXT: call();
+
+STATEMENT #4
+CLASS: ExpressionStatement
+TEXT: new Sample();
+
+STATEMENT #5
+CLASS: ExpressionStatement
+TEXT: this.call();
+
+PARENT CLASS: MethodDeclaration
+PARENT PROPERTY: body
+----------------------------------------
+EXPRESSION STATEMENT
+TEXT: value=10;
+
+NODE CLASS: ExpressionStatement
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+EXPRESSION STATEMENT
+TEXT: value++;
+
+NODE CLASS: ExpressionStatement
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+EXPRESSION STATEMENT
+TEXT: call();
+
+NODE CLASS: ExpressionStatement
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+EXPRESSION STATEMENT
+TEXT: new Sample();
+
+NODE CLASS: ExpressionStatement
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+EXPRESSION STATEMENT
+TEXT: this.call();
+
+NODE CLASS: ExpressionStatement
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+BLOCK
+TEXT: {
+}
+
+STATEMENT COUNT: 0
+PARENT CLASS: MethodDeclaration
+PARENT PROPERTY: body
+
+TEST NODE COUNTS:
+EmptyStatement: 0
+ExpressionStatement: 5
+AssertStatement: 0
+Block: 2
+TEST RESULT: PASS
+
+========================================
+TEST 3 - ASSERT STATEMENTS
+========================================
+SOURCE:
+class Sample { void test(boolean condition, int value) {  assert condition;  assert value > 0;  assert condition : value;  assert value > 0 : "invalid value"; }}
+
+----------------------------------------
+BLOCK
+TEXT: {
+  assert condition;
+  assert value > 0;
+  assert condition : value;
+  assert value > 0 : "invalid value";
+}
+
+STATEMENT COUNT: 4
+STATEMENT #1
+CLASS: AssertStatement
+TEXT: assert condition;
+
+STATEMENT #2
+CLASS: AssertStatement
+TEXT: assert value > 0;
+
+STATEMENT #3
+CLASS: AssertStatement
+TEXT: assert condition : value;
+
+STATEMENT #4
+CLASS: AssertStatement
+TEXT: assert value > 0 : "invalid value";
+
+PARENT CLASS: MethodDeclaration
+PARENT PROPERTY: body
+----------------------------------------
+ASSERT STATEMENT
+TEXT: assert condition;
+
+EXPRESSION NODE: SimpleName
+EXPRESSION TEXT: condition
+MESSAGE: null
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+ASSERT STATEMENT
+TEXT: assert value > 0;
+
+EXPRESSION NODE: InfixExpression
+EXPRESSION TEXT: value > 0
+MESSAGE: null
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+ASSERT STATEMENT
+TEXT: assert condition : value;
+
+EXPRESSION NODE: SimpleName
+EXPRESSION TEXT: condition
+MESSAGE NODE: SimpleName
+MESSAGE TEXT: value
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+ASSERT STATEMENT
+TEXT: assert value > 0 : "invalid value";
+
+EXPRESSION NODE: InfixExpression
+EXPRESSION TEXT: value > 0
+MESSAGE NODE: StringLiteral
+MESSAGE TEXT: "invalid value"
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+
+TEST NODE COUNTS:
+EmptyStatement: 0
+ExpressionStatement: 0
+AssertStatement: 4
+Block: 1
+TEST RESULT: PASS
+
+========================================
+TEST 4 - NESTED BLOCKS
+========================================
+SOURCE:
+class Sample { void test() {  {   int a = 10;   {    int b = 20;    call();   }  } } void call() {}}
+
+----------------------------------------
+BLOCK
+TEXT: {
+{
+    int a=10;
+{
+      int b=20;
+      call();
+    }
+  }
+}
+
+STATEMENT COUNT: 1
+STATEMENT #1
+CLASS: Block
+TEXT: {
+  int a=10;
+{
+    int b=20;
+    call();
+  }
+}
+
+PARENT CLASS: MethodDeclaration
+PARENT PROPERTY: body
+----------------------------------------
+BLOCK
+TEXT: {
+  int a=10;
+{
+    int b=20;
+    call();
+  }
+}
+
+STATEMENT COUNT: 2
+STATEMENT #1
+CLASS: VariableDeclarationStatement
+TEXT: int a=10;
+
+STATEMENT #2
+CLASS: Block
+TEXT: {
+  int b=20;
+  call();
+}
+
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+BLOCK
+TEXT: {
+  int b=20;
+  call();
+}
+
+STATEMENT COUNT: 2
+STATEMENT #1
+CLASS: VariableDeclarationStatement
+TEXT: int b=20;
+
+STATEMENT #2
+CLASS: ExpressionStatement
+TEXT: call();
+
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+EXPRESSION STATEMENT
+TEXT: call();
+
+NODE CLASS: ExpressionStatement
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+BLOCK
+TEXT: {
+}
+
+STATEMENT COUNT: 0
+PARENT CLASS: MethodDeclaration
+PARENT PROPERTY: body
+
+TEST NODE COUNTS:
+EmptyStatement: 0
+ExpressionStatement: 1
+AssertStatement: 0
+Block: 4
+TEST RESULT: PASS
+
+
+FINAL SUMMARY
+========================================
+TOTAL TESTS: 4
+PASSED: 4
+FAILED: 0
+
+TOTAL EMPTY STATEMENTS: 3
+TOTAL EXPRESSION STATEMENTS: 6
+TOTAL ASSERT STATEMENTS: 4
+TOTAL BLOCKS: 8
+
+TOTAL PARSER ERRORS: 0
+TOTAL PARSER WARNINGS: 0
+
+FINAL RESULT: PASS

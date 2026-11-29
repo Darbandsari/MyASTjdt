@@ -1,0 +1,39 @@
+JDT STRING IN SWITCH TEST
+========================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+SOURCE:
+class Sample {  void test(String command) {    switch (command) {      case "start":        start();        break;      case "stop":        stop();        break;      case "pause":        pause();        break;      default:        unknown();        break;    }  }  void start() {}  void stop() {}  void pause() {}  void unknown() {}}
+
+PARSER DIAGNOSTICS
+==================
+NO DIAGNOSTICS
+
+ERROR COUNT: 0
+WARNING COUNT: 0
+
+AST STRUCTURE
+=============
+
+SWITCH STATEMENT
+EXPRESSION NODE: SimpleName
+EXPRESSION TEXT: command
+STATEMENT COUNT: 12
+CASE 1: StringLiteral | "start"
+CASE 2: StringLiteral | "stop"
+CASE 3: StringLiteral | "pause"
+CASE 4: DEFAULT
+CASE NODE COUNT: 4
+DEFAULT COUNT: 1
+
+NODE COUNTS
+===========
+SwitchStatement: 1
+SwitchCase: 4
+StringLiteral: 3
+
+RESULT
+======
+PASS - PARSER CLEAN

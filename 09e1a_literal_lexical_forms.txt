@@ -1,0 +1,463 @@
+JDT LITERAL LEXICAL FORMS TEST
+==============================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+PURPOSE
+-------
+1. Test Java 7 character escape forms.
+2. Test Java 7 string escape forms.
+3. Test Unicode escape processing.
+4. Test floating-point lexical forms.
+5. Test numeric suffix variations.
+6. Inspect original literal tokens and values.
+
+SOURCE CODE
+===========
+class LiteralLexicalSample {
+
+    // Character escape tests
+    char cBackspace = '\b';
+    char cTab = '\t';
+    char cNewline = '\n';
+    char cFormFeed = '\f';
+    char cCarriageReturn = '\r';
+    char cDoubleQuote = '"';
+    char cSingleQuote = '\'';
+    char cBackslash = '\\';
+    char cOctal1 = '\141';
+    char cOctal2 = '\7';
+    char cOctal3 = '\377';
+    char cUnicode = '\u0041';
+
+    // String escape tests
+    String sBackspace = "A\bB";
+    String sTab = "A\tB";
+    String sNewline = "A\nB";
+    String sFormFeed = "A\fB";
+    String sCarriageReturn = "A\rB";
+    String sDoubleQuote = "A\"B";
+    String sSingleQuote = "A'B";
+    String sBackslash = "A\\B";
+    String sOctal = "\141\142\143";
+    String sUnicode = "\u0048ello";
+
+    // Floating point lexical tests
+    double fLeadingPoint = .5;
+    double fTrailingPoint = 5.;
+    double fExponent = 5e2;
+    double fNegativeExponent = 5e-2;
+    double fPositiveExponent = 5E+2;
+    double fHexadecimal = 0x1.8p2;
+    double fHexNegativeExponent = 0x1.8p-2;
+    double fUnderscore = 1_234.5_6;
+    double fExponentUnderscore = 1_2.3_4e5_6;
+
+    // Numeric suffix tests
+    long nLongLower = 10l;
+    long nLongUpper = 10L;
+    float nFloatLower = 2.5f;
+    float nFloatUpper = 2.5F;
+    double nDoubleLower = 2.5d;
+    double nDoubleUpper = 2.5D;
+    long nHexLongLower = 0xFFl;
+    long nHexLongUpper = 0xFFL;
+    float nExponentFloat = 1.5e2f;
+    long nBinaryLong = 0b1010L;
+    long nUnderscoreLong = 1_000_000L;
+}
+
+
+PARSER
+======
+PARSER PROBLEMS
+----------------
+No parser problems.
+
+LEXICAL NODE INSPECTION
+======================
+
+----------------------------------------
+NODE: CharacterLiteral
+TOKEN: '\b'
+CHARACTER CODE: 8
+SOURCE START: 82
+SOURCE LENGTH: 4
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: CharacterLiteral
+TOKEN: '\t'
+CHARACTER CODE: 9
+SOURCE START: 104
+SOURCE LENGTH: 4
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: CharacterLiteral
+TOKEN: '\n'
+CHARACTER CODE: 10
+SOURCE START: 130
+SOURCE LENGTH: 4
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: CharacterLiteral
+TOKEN: '\f'
+CHARACTER CODE: 12
+SOURCE START: 157
+SOURCE LENGTH: 4
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: CharacterLiteral
+TOKEN: '\r'
+CHARACTER CODE: 13
+SOURCE START: 190
+SOURCE LENGTH: 4
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: CharacterLiteral
+TOKEN: '"'
+CHARACTER CODE: 34
+SOURCE START: 220
+SOURCE LENGTH: 3
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: CharacterLiteral
+TOKEN: '\''
+CHARACTER CODE: 39
+SOURCE START: 249
+SOURCE LENGTH: 4
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: CharacterLiteral
+TOKEN: '\\'
+CHARACTER CODE: 92
+SOURCE START: 277
+SOURCE LENGTH: 4
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: CharacterLiteral
+TOKEN: '\141'
+CHARACTER CODE: 97
+SOURCE START: 302
+SOURCE LENGTH: 6
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: CharacterLiteral
+TOKEN: '\7'
+CHARACTER CODE: 7
+SOURCE START: 329
+SOURCE LENGTH: 4
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: CharacterLiteral
+TOKEN: '\377'
+CHARACTER CODE: 255
+SOURCE START: 354
+SOURCE LENGTH: 6
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: CharacterLiteral
+TOKEN: '\u0041'
+CHARACTER CODE: 65
+SOURCE START: 382
+SOURCE LENGTH: 8
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: StringLiteral
+TOKEN: "A\bB"
+LITERAL VALUE: "A\bB"
+VALUE LENGTH: 3
+SOURCE START: 444
+SOURCE LENGTH: 6
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: StringLiteral
+TOKEN: "A\tB"
+LITERAL VALUE: "A\tB"
+VALUE LENGTH: 3
+SOURCE START: 470
+SOURCE LENGTH: 6
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: StringLiteral
+TOKEN: "A\nB"
+LITERAL VALUE: "A\nB"
+VALUE LENGTH: 3
+SOURCE START: 500
+SOURCE LENGTH: 6
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: StringLiteral
+TOKEN: "A\fB"
+LITERAL VALUE: "A\fB"
+VALUE LENGTH: 3
+SOURCE START: 531
+SOURCE LENGTH: 6
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: StringLiteral
+TOKEN: "A\rB"
+LITERAL VALUE: "A\rB"
+VALUE LENGTH: 3
+SOURCE START: 568
+SOURCE LENGTH: 6
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: StringLiteral
+TOKEN: "A\"B"
+LITERAL VALUE: "A"B"
+VALUE LENGTH: 3
+SOURCE START: 602
+SOURCE LENGTH: 6
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: StringLiteral
+TOKEN: "A'B"
+LITERAL VALUE: "A'B"
+VALUE LENGTH: 3
+SOURCE START: 636
+SOURCE LENGTH: 5
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: StringLiteral
+TOKEN: "A\\B"
+LITERAL VALUE: "A\\B"
+VALUE LENGTH: 3
+SOURCE START: 667
+SOURCE LENGTH: 6
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: StringLiteral
+TOKEN: "\141\142\143"
+LITERAL VALUE: "abc"
+VALUE LENGTH: 3
+SOURCE START: 695
+SOURCE LENGTH: 14
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: StringLiteral
+TOKEN: "\u0048ello"
+LITERAL VALUE: "Hello"
+VALUE LENGTH: 5
+SOURCE START: 733
+SOURCE LENGTH: 12
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: NumberLiteral
+TOKEN: .5
+SOURCE START: 811
+SOURCE LENGTH: 2
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: NumberLiteral
+TOKEN: 5.
+SOURCE START: 843
+SOURCE LENGTH: 2
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: NumberLiteral
+TOKEN: 5e2
+SOURCE START: 870
+SOURCE LENGTH: 3
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: NumberLiteral
+TOKEN: 5e-2
+SOURCE START: 906
+SOURCE LENGTH: 4
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: NumberLiteral
+TOKEN: 5E+2
+SOURCE START: 943
+SOURCE LENGTH: 4
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: NumberLiteral
+TOKEN: 0x1.8p2
+SOURCE START: 975
+SOURCE LENGTH: 7
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: NumberLiteral
+TOKEN: 0x1.8p-2
+SOURCE START: 1018
+SOURCE LENGTH: 8
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: NumberLiteral
+TOKEN: 1_234.5_6
+SOURCE START: 1053
+SOURCE LENGTH: 9
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: NumberLiteral
+TOKEN: 1_2.3_4e5_6
+SOURCE START: 1097
+SOURCE LENGTH: 11
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: NumberLiteral
+TOKEN: 10l
+SOURCE START: 1161
+SOURCE LENGTH: 3
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: NumberLiteral
+TOKEN: 10L
+SOURCE START: 1188
+SOURCE LENGTH: 3
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: NumberLiteral
+TOKEN: 2.5f
+SOURCE START: 1217
+SOURCE LENGTH: 4
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: NumberLiteral
+TOKEN: 2.5F
+SOURCE START: 1247
+SOURCE LENGTH: 4
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: NumberLiteral
+TOKEN: 2.5d
+SOURCE START: 1279
+SOURCE LENGTH: 4
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: NumberLiteral
+TOKEN: 2.5D
+SOURCE START: 1311
+SOURCE LENGTH: 4
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: NumberLiteral
+TOKEN: 0xFFl
+SOURCE START: 1342
+SOURCE LENGTH: 5
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: NumberLiteral
+TOKEN: 0xFFL
+SOURCE START: 1374
+SOURCE LENGTH: 5
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: NumberLiteral
+TOKEN: 1.5e2f
+SOURCE START: 1408
+SOURCE LENGTH: 6
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: NumberLiteral
+TOKEN: 0b1010L
+SOURCE START: 1439
+SOURCE LENGTH: 7
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+----------------------------------------
+NODE: NumberLiteral
+TOKEN: 1_000_000L
+SOURCE START: 1475
+SOURCE LENGTH: 10
+PARENT: VariableDeclarationFragment
+PROPERTY: initializer
+
+========================================
+FINAL SUMMARY
+========================================
+
+CharacterLiteral: 12
+StringLiteral: 10
+NumberLiteral: 20
+
+TOTAL TESTED LITERALS: 42
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+PARSER STATUS: PASS

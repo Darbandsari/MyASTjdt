@@ -1,0 +1,257 @@
+JDT BLOCK AND LABELS TEST
+========================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+
+========================================
+TEST 1 - LABELED BLOCK
+========================================
+SOURCE:
+class Sample {  void test() {    work: {      int x = 1;    }  }}
+
+PARSER DIAGNOSTICS
+NO DIAGNOSTICS
+
+STRUCTURAL NODE DETAILS
+----------------------------------------
+NODE CLASS: LabeledStatement
+TEXT: work: {
+  int x=1;
+}
+
+LABEL CLASS: SimpleName
+LABEL TEXT: work
+BODY CLASS: Block
+BODY TEXT: {
+  int x=1;
+}
+
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+
+TEST NODE COUNTS
+LabeledStatement EXPECTED: 1 | ACTUAL: 1
+Block EXPECTED: 2 | ACTUAL: 2
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+TEST 2 - LABELED LOOP
+========================================
+SOURCE:
+class Sample {  void test(boolean flag) {    repeat: while (flag) {      break repeat;    }  }}
+
+PARSER DIAGNOSTICS
+NO DIAGNOSTICS
+
+STRUCTURAL NODE DETAILS
+----------------------------------------
+NODE CLASS: LabeledStatement
+TEXT: repeat: while (flag) {
+  break repeat;
+}
+
+LABEL CLASS: SimpleName
+LABEL TEXT: repeat
+BODY CLASS: WhileStatement
+BODY TEXT: while (flag) {
+  break repeat;
+}
+
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+
+TEST NODE COUNTS
+LabeledStatement EXPECTED: 1 | ACTUAL: 1
+WhileStatement EXPECTED: 1 | ACTUAL: 1
+BreakStatement EXPECTED: 1 | ACTUAL: 1
+Block EXPECTED: 2 | ACTUAL: 2
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+TEST 3 - NESTED LABELS
+========================================
+SOURCE:
+class Sample {  void test() {    first: second: for (;;) {      break first;    }  }}
+
+PARSER DIAGNOSTICS
+NO DIAGNOSTICS
+
+STRUCTURAL NODE DETAILS
+----------------------------------------
+NODE CLASS: LabeledStatement
+TEXT: first: second: for (; ; ) {
+  break first;
+}
+
+LABEL CLASS: SimpleName
+LABEL TEXT: first
+BODY CLASS: LabeledStatement
+BODY TEXT: second: for (; ; ) {
+  break first;
+}
+
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+NODE CLASS: LabeledStatement
+TEXT: second: for (; ; ) {
+  break first;
+}
+
+LABEL CLASS: SimpleName
+LABEL TEXT: second
+BODY CLASS: ForStatement
+BODY TEXT: for (; ; ) {
+  break first;
+}
+
+PARENT CLASS: LabeledStatement
+PARENT PROPERTY: body
+
+TEST NODE COUNTS
+LabeledStatement EXPECTED: 2 | ACTUAL: 2
+ForStatement EXPECTED: 1 | ACTUAL: 1
+BreakStatement EXPECTED: 1 | ACTUAL: 1
+Block EXPECTED: 2 | ACTUAL: 2
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+TEST 4 - SYNCHRONIZED EXPRESSIONS
+========================================
+SOURCE:
+class Sample {  Object lock;  Object getLock() { return lock; }  void test() {    synchronized (lock) {      work();    }    synchronized (this.lock) {      work();    }    synchronized (getLock()) {      work();    }  }  void work() {}}
+
+PARSER DIAGNOSTICS
+NO DIAGNOSTICS
+
+STRUCTURAL NODE DETAILS
+----------------------------------------
+NODE CLASS: SynchronizedStatement
+TEXT: synchronized (lock) {
+  work();
+}
+
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: lock
+BODY CLASS: Block
+BODY TEXT: {
+  work();
+}
+
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+NODE CLASS: SynchronizedStatement
+TEXT: synchronized (this.lock) {
+  work();
+}
+
+EXPRESSION CLASS: FieldAccess
+EXPRESSION TEXT: this.lock
+BODY CLASS: Block
+BODY TEXT: {
+  work();
+}
+
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+NODE CLASS: SynchronizedStatement
+TEXT: synchronized (getLock()) {
+  work();
+}
+
+EXPRESSION CLASS: MethodInvocation
+EXPRESSION TEXT: getLock()
+BODY CLASS: Block
+BODY TEXT: {
+  work();
+}
+
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+
+TEST NODE COUNTS
+SynchronizedStatement EXPECTED: 3 | ACTUAL: 3
+Block EXPECTED: 6 | ACTUAL: 6
+MethodInvocation EXPECTED: 4 | ACTUAL: 4
+FieldAccess EXPECTED: 1 | ACTUAL: 1
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+TEST 5 - NESTED SYNCHRONIZED
+========================================
+SOURCE:
+class Sample {  Object lock;  void test() {    synchronized (lock) {      synchronized (this) {        work();      }    }  }  void work() {}}
+
+PARSER DIAGNOSTICS
+NO DIAGNOSTICS
+
+STRUCTURAL NODE DETAILS
+----------------------------------------
+NODE CLASS: SynchronizedStatement
+TEXT: synchronized (lock) {
+synchronized (this) {
+    work();
+  }
+}
+
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: lock
+BODY CLASS: Block
+BODY TEXT: {
+synchronized (this) {
+    work();
+  }
+}
+
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+NODE CLASS: SynchronizedStatement
+TEXT: synchronized (this) {
+  work();
+}
+
+EXPRESSION CLASS: ThisExpression
+EXPRESSION TEXT: this
+BODY CLASS: Block
+BODY TEXT: {
+  work();
+}
+
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+
+TEST NODE COUNTS
+SynchronizedStatement EXPECTED: 2 | ACTUAL: 2
+Block EXPECTED: 4 | ACTUAL: 4
+ExpressionStatement EXPECTED: 1 | ACTUAL: 1
+MethodInvocation EXPECTED: 1 | ACTUAL: 1
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+========================================
+FINAL SUMMARY
+========================================
+PASSED: 5
+FAILED: 0
+TOTAL: 5
+
+FINAL RESULT: PASS

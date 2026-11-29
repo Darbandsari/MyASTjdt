@@ -1,0 +1,706 @@
+ECLIPSE JDT AST NODE CATALOG
+====================================
+
+JDT Version: 3.10.0
+Java Language Target: 1.7
+AST Level: JLS4
+
+Extraction Method:
+Reflection on ASTNode constants
+ASTNode.nodeClassForType(int)
+
+====================================
+
+TOTAL VALID NODE TYPES: 96
+
+====================================
+NODE LIST
+====================================
+
+INDEX: 1
+NODE TYPE ID: 1
+CONSTANT NAME: ANONYMOUS_CLASS_DECLARATION
+CLASS NAME: org.eclipse.jdt.core.dom.AnonymousClassDeclaration
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 2
+NODE TYPE ID: 1
+CONSTANT NAME: MALFORMED
+CLASS NAME: org.eclipse.jdt.core.dom.AnonymousClassDeclaration
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 3
+NODE TYPE ID: 2
+CONSTANT NAME: ARRAY_ACCESS
+CLASS NAME: org.eclipse.jdt.core.dom.ArrayAccess
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 4
+NODE TYPE ID: 2
+CONSTANT NAME: ORIGINAL
+CLASS NAME: org.eclipse.jdt.core.dom.ArrayAccess
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 5
+NODE TYPE ID: 3
+CONSTANT NAME: ARRAY_CREATION
+CLASS NAME: org.eclipse.jdt.core.dom.ArrayCreation
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 6
+NODE TYPE ID: 4
+CONSTANT NAME: ARRAY_INITIALIZER
+CLASS NAME: org.eclipse.jdt.core.dom.ArrayInitializer
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 7
+NODE TYPE ID: 4
+CONSTANT NAME: PROTECT
+CLASS NAME: org.eclipse.jdt.core.dom.ArrayInitializer
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 8
+NODE TYPE ID: 5
+CONSTANT NAME: ARRAY_TYPE
+CLASS NAME: org.eclipse.jdt.core.dom.ArrayType
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 9
+NODE TYPE ID: 6
+CONSTANT NAME: ASSERT_STATEMENT
+CLASS NAME: org.eclipse.jdt.core.dom.AssertStatement
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 10
+NODE TYPE ID: 7
+CONSTANT NAME: ASSIGNMENT
+CLASS NAME: org.eclipse.jdt.core.dom.Assignment
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 11
+NODE TYPE ID: 8
+CONSTANT NAME: BLOCK
+CLASS NAME: org.eclipse.jdt.core.dom.Block
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 12
+NODE TYPE ID: 8
+CONSTANT NAME: RECOVERED
+CLASS NAME: org.eclipse.jdt.core.dom.Block
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 13
+NODE TYPE ID: 9
+CONSTANT NAME: BOOLEAN_LITERAL
+CLASS NAME: org.eclipse.jdt.core.dom.BooleanLiteral
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 14
+NODE TYPE ID: 10
+CONSTANT NAME: BREAK_STATEMENT
+CLASS NAME: org.eclipse.jdt.core.dom.BreakStatement
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 15
+NODE TYPE ID: 11
+CONSTANT NAME: CAST_EXPRESSION
+CLASS NAME: org.eclipse.jdt.core.dom.CastExpression
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 16
+NODE TYPE ID: 12
+CONSTANT NAME: CATCH_CLAUSE
+CLASS NAME: org.eclipse.jdt.core.dom.CatchClause
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 17
+NODE TYPE ID: 13
+CONSTANT NAME: CHARACTER_LITERAL
+CLASS NAME: org.eclipse.jdt.core.dom.CharacterLiteral
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 18
+NODE TYPE ID: 14
+CONSTANT NAME: CLASS_INSTANCE_CREATION
+CLASS NAME: org.eclipse.jdt.core.dom.ClassInstanceCreation
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 19
+NODE TYPE ID: 15
+CONSTANT NAME: COMPILATION_UNIT
+CLASS NAME: org.eclipse.jdt.core.dom.CompilationUnit
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 20
+NODE TYPE ID: 16
+CONSTANT NAME: CONDITIONAL_EXPRESSION
+CLASS NAME: org.eclipse.jdt.core.dom.ConditionalExpression
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 21
+NODE TYPE ID: 17
+CONSTANT NAME: CONSTRUCTOR_INVOCATION
+CLASS NAME: org.eclipse.jdt.core.dom.ConstructorInvocation
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 22
+NODE TYPE ID: 18
+CONSTANT NAME: CONTINUE_STATEMENT
+CLASS NAME: org.eclipse.jdt.core.dom.ContinueStatement
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 23
+NODE TYPE ID: 19
+CONSTANT NAME: DO_STATEMENT
+CLASS NAME: org.eclipse.jdt.core.dom.DoStatement
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 24
+NODE TYPE ID: 20
+CONSTANT NAME: EMPTY_STATEMENT
+CLASS NAME: org.eclipse.jdt.core.dom.EmptyStatement
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 25
+NODE TYPE ID: 21
+CONSTANT NAME: EXPRESSION_STATEMENT
+CLASS NAME: org.eclipse.jdt.core.dom.ExpressionStatement
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 26
+NODE TYPE ID: 22
+CONSTANT NAME: FIELD_ACCESS
+CLASS NAME: org.eclipse.jdt.core.dom.FieldAccess
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 27
+NODE TYPE ID: 23
+CONSTANT NAME: FIELD_DECLARATION
+CLASS NAME: org.eclipse.jdt.core.dom.FieldDeclaration
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 28
+NODE TYPE ID: 24
+CONSTANT NAME: FOR_STATEMENT
+CLASS NAME: org.eclipse.jdt.core.dom.ForStatement
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 29
+NODE TYPE ID: 25
+CONSTANT NAME: IF_STATEMENT
+CLASS NAME: org.eclipse.jdt.core.dom.IfStatement
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 30
+NODE TYPE ID: 26
+CONSTANT NAME: IMPORT_DECLARATION
+CLASS NAME: org.eclipse.jdt.core.dom.ImportDeclaration
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 31
+NODE TYPE ID: 27
+CONSTANT NAME: INFIX_EXPRESSION
+CLASS NAME: org.eclipse.jdt.core.dom.InfixExpression
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 32
+NODE TYPE ID: 28
+CONSTANT NAME: INITIALIZER
+CLASS NAME: org.eclipse.jdt.core.dom.Initializer
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 33
+NODE TYPE ID: 29
+CONSTANT NAME: JAVADOC
+CLASS NAME: org.eclipse.jdt.core.dom.Javadoc
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 34
+NODE TYPE ID: 30
+CONSTANT NAME: LABELED_STATEMENT
+CLASS NAME: org.eclipse.jdt.core.dom.LabeledStatement
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 35
+NODE TYPE ID: 31
+CONSTANT NAME: METHOD_DECLARATION
+CLASS NAME: org.eclipse.jdt.core.dom.MethodDeclaration
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 36
+NODE TYPE ID: 32
+CONSTANT NAME: METHOD_INVOCATION
+CLASS NAME: org.eclipse.jdt.core.dom.MethodInvocation
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 37
+NODE TYPE ID: 33
+CONSTANT NAME: NULL_LITERAL
+CLASS NAME: org.eclipse.jdt.core.dom.NullLiteral
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 38
+NODE TYPE ID: 34
+CONSTANT NAME: NUMBER_LITERAL
+CLASS NAME: org.eclipse.jdt.core.dom.NumberLiteral
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 39
+NODE TYPE ID: 35
+CONSTANT NAME: PACKAGE_DECLARATION
+CLASS NAME: org.eclipse.jdt.core.dom.PackageDeclaration
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 40
+NODE TYPE ID: 36
+CONSTANT NAME: PARENTHESIZED_EXPRESSION
+CLASS NAME: org.eclipse.jdt.core.dom.ParenthesizedExpression
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 41
+NODE TYPE ID: 37
+CONSTANT NAME: POSTFIX_EXPRESSION
+CLASS NAME: org.eclipse.jdt.core.dom.PostfixExpression
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 42
+NODE TYPE ID: 38
+CONSTANT NAME: PREFIX_EXPRESSION
+CLASS NAME: org.eclipse.jdt.core.dom.PrefixExpression
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 43
+NODE TYPE ID: 39
+CONSTANT NAME: PRIMITIVE_TYPE
+CLASS NAME: org.eclipse.jdt.core.dom.PrimitiveType
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 44
+NODE TYPE ID: 40
+CONSTANT NAME: QUALIFIED_NAME
+CLASS NAME: org.eclipse.jdt.core.dom.QualifiedName
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 45
+NODE TYPE ID: 41
+CONSTANT NAME: RETURN_STATEMENT
+CLASS NAME: org.eclipse.jdt.core.dom.ReturnStatement
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 46
+NODE TYPE ID: 42
+CONSTANT NAME: SIMPLE_NAME
+CLASS NAME: org.eclipse.jdt.core.dom.SimpleName
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 47
+NODE TYPE ID: 43
+CONSTANT NAME: SIMPLE_TYPE
+CLASS NAME: org.eclipse.jdt.core.dom.SimpleType
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 48
+NODE TYPE ID: 44
+CONSTANT NAME: SINGLE_VARIABLE_DECLARATION
+CLASS NAME: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 49
+NODE TYPE ID: 45
+CONSTANT NAME: STRING_LITERAL
+CLASS NAME: org.eclipse.jdt.core.dom.StringLiteral
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 50
+NODE TYPE ID: 46
+CONSTANT NAME: SUPER_CONSTRUCTOR_INVOCATION
+CLASS NAME: org.eclipse.jdt.core.dom.SuperConstructorInvocation
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 51
+NODE TYPE ID: 47
+CONSTANT NAME: SUPER_FIELD_ACCESS
+CLASS NAME: org.eclipse.jdt.core.dom.SuperFieldAccess
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 52
+NODE TYPE ID: 48
+CONSTANT NAME: SUPER_METHOD_INVOCATION
+CLASS NAME: org.eclipse.jdt.core.dom.SuperMethodInvocation
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 53
+NODE TYPE ID: 49
+CONSTANT NAME: SWITCH_CASE
+CLASS NAME: org.eclipse.jdt.core.dom.SwitchCase
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 54
+NODE TYPE ID: 50
+CONSTANT NAME: SWITCH_STATEMENT
+CLASS NAME: org.eclipse.jdt.core.dom.SwitchStatement
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 55
+NODE TYPE ID: 51
+CONSTANT NAME: SYNCHRONIZED_STATEMENT
+CLASS NAME: org.eclipse.jdt.core.dom.SynchronizedStatement
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 56
+NODE TYPE ID: 52
+CONSTANT NAME: THIS_EXPRESSION
+CLASS NAME: org.eclipse.jdt.core.dom.ThisExpression
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 57
+NODE TYPE ID: 53
+CONSTANT NAME: THROW_STATEMENT
+CLASS NAME: org.eclipse.jdt.core.dom.ThrowStatement
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 58
+NODE TYPE ID: 54
+CONSTANT NAME: TRY_STATEMENT
+CLASS NAME: org.eclipse.jdt.core.dom.TryStatement
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 59
+NODE TYPE ID: 55
+CONSTANT NAME: TYPE_DECLARATION
+CLASS NAME: org.eclipse.jdt.core.dom.TypeDeclaration
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 60
+NODE TYPE ID: 56
+CONSTANT NAME: TYPE_DECLARATION_STATEMENT
+CLASS NAME: org.eclipse.jdt.core.dom.TypeDeclarationStatement
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 61
+NODE TYPE ID: 57
+CONSTANT NAME: TYPE_LITERAL
+CLASS NAME: org.eclipse.jdt.core.dom.TypeLiteral
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 62
+NODE TYPE ID: 58
+CONSTANT NAME: VARIABLE_DECLARATION_EXPRESSION
+CLASS NAME: org.eclipse.jdt.core.dom.VariableDeclarationExpression
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 63
+NODE TYPE ID: 59
+CONSTANT NAME: VARIABLE_DECLARATION_FRAGMENT
+CLASS NAME: org.eclipse.jdt.core.dom.VariableDeclarationFragment
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 64
+NODE TYPE ID: 60
+CONSTANT NAME: VARIABLE_DECLARATION_STATEMENT
+CLASS NAME: org.eclipse.jdt.core.dom.VariableDeclarationStatement
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 65
+NODE TYPE ID: 61
+CONSTANT NAME: WHILE_STATEMENT
+CLASS NAME: org.eclipse.jdt.core.dom.WhileStatement
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 66
+NODE TYPE ID: 62
+CONSTANT NAME: INSTANCEOF_EXPRESSION
+CLASS NAME: org.eclipse.jdt.core.dom.InstanceofExpression
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 67
+NODE TYPE ID: 63
+CONSTANT NAME: LINE_COMMENT
+CLASS NAME: org.eclipse.jdt.core.dom.LineComment
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 68
+NODE TYPE ID: 64
+CONSTANT NAME: BLOCK_COMMENT
+CLASS NAME: org.eclipse.jdt.core.dom.BlockComment
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 69
+NODE TYPE ID: 65
+CONSTANT NAME: TAG_ELEMENT
+CLASS NAME: org.eclipse.jdt.core.dom.TagElement
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 70
+NODE TYPE ID: 66
+CONSTANT NAME: TEXT_ELEMENT
+CLASS NAME: org.eclipse.jdt.core.dom.TextElement
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 71
+NODE TYPE ID: 67
+CONSTANT NAME: MEMBER_REF
+CLASS NAME: org.eclipse.jdt.core.dom.MemberRef
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 72
+NODE TYPE ID: 68
+CONSTANT NAME: METHOD_REF
+CLASS NAME: org.eclipse.jdt.core.dom.MethodRef
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 73
+NODE TYPE ID: 69
+CONSTANT NAME: METHOD_REF_PARAMETER
+CLASS NAME: org.eclipse.jdt.core.dom.MethodRefParameter
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 74
+NODE TYPE ID: 70
+CONSTANT NAME: ENHANCED_FOR_STATEMENT
+CLASS NAME: org.eclipse.jdt.core.dom.EnhancedForStatement
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 75
+NODE TYPE ID: 71
+CONSTANT NAME: ENUM_DECLARATION
+CLASS NAME: org.eclipse.jdt.core.dom.EnumDeclaration
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 76
+NODE TYPE ID: 72
+CONSTANT NAME: ENUM_CONSTANT_DECLARATION
+CLASS NAME: org.eclipse.jdt.core.dom.EnumConstantDeclaration
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 77
+NODE TYPE ID: 73
+CONSTANT NAME: TYPE_PARAMETER
+CLASS NAME: org.eclipse.jdt.core.dom.TypeParameter
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 78
+NODE TYPE ID: 74
+CONSTANT NAME: PARAMETERIZED_TYPE
+CLASS NAME: org.eclipse.jdt.core.dom.ParameterizedType
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 79
+NODE TYPE ID: 75
+CONSTANT NAME: QUALIFIED_TYPE
+CLASS NAME: org.eclipse.jdt.core.dom.QualifiedType
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 80
+NODE TYPE ID: 76
+CONSTANT NAME: WILDCARD_TYPE
+CLASS NAME: org.eclipse.jdt.core.dom.WildcardType
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 81
+NODE TYPE ID: 77
+CONSTANT NAME: NORMAL_ANNOTATION
+CLASS NAME: org.eclipse.jdt.core.dom.NormalAnnotation
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 82
+NODE TYPE ID: 78
+CONSTANT NAME: MARKER_ANNOTATION
+CLASS NAME: org.eclipse.jdt.core.dom.MarkerAnnotation
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 83
+NODE TYPE ID: 79
+CONSTANT NAME: SINGLE_MEMBER_ANNOTATION
+CLASS NAME: org.eclipse.jdt.core.dom.SingleMemberAnnotation
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 84
+NODE TYPE ID: 80
+CONSTANT NAME: MEMBER_VALUE_PAIR
+CLASS NAME: org.eclipse.jdt.core.dom.MemberValuePair
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 85
+NODE TYPE ID: 81
+CONSTANT NAME: ANNOTATION_TYPE_DECLARATION
+CLASS NAME: org.eclipse.jdt.core.dom.AnnotationTypeDeclaration
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 86
+NODE TYPE ID: 82
+CONSTANT NAME: ANNOTATION_TYPE_MEMBER_DECLARATION
+CLASS NAME: org.eclipse.jdt.core.dom.AnnotationTypeMemberDeclaration
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 87
+NODE TYPE ID: 83
+CONSTANT NAME: MODIFIER
+CLASS NAME: org.eclipse.jdt.core.dom.Modifier
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 88
+NODE TYPE ID: 84
+CONSTANT NAME: UNION_TYPE
+CLASS NAME: org.eclipse.jdt.core.dom.UnionType
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 89
+NODE TYPE ID: 85
+CONSTANT NAME: DIMENSION
+CLASS NAME: org.eclipse.jdt.core.dom.Dimension
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 90
+NODE TYPE ID: 86
+CONSTANT NAME: LAMBDA_EXPRESSION
+CLASS NAME: org.eclipse.jdt.core.dom.LambdaExpression
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 91
+NODE TYPE ID: 87
+CONSTANT NAME: INTERSECTION_TYPE
+CLASS NAME: org.eclipse.jdt.core.dom.IntersectionType
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 92
+NODE TYPE ID: 88
+CONSTANT NAME: NAME_QUALIFIED_TYPE
+CLASS NAME: org.eclipse.jdt.core.dom.NameQualifiedType
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 93
+NODE TYPE ID: 89
+CONSTANT NAME: CREATION_REFERENCE
+CLASS NAME: org.eclipse.jdt.core.dom.CreationReference
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 94
+NODE TYPE ID: 90
+CONSTANT NAME: EXPRESSION_METHOD_REFERENCE
+CLASS NAME: org.eclipse.jdt.core.dom.ExpressionMethodReference
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 95
+NODE TYPE ID: 91
+CONSTANT NAME: SUPER_METHOD_REFERENCE
+CLASS NAME: org.eclipse.jdt.core.dom.SuperMethodReference
+CLASS KIND: CONCRETE
+------------------------------------
+
+INDEX: 96
+NODE TYPE ID: 92
+CONSTANT NAME: TYPE_METHOD_REFERENCE
+CLASS NAME: org.eclipse.jdt.core.dom.TypeMethodReference
+CLASS KIND: CONCRETE
+------------------------------------
+
+====================================
+SUMMARY
+====================================
+
+Total Node Types: 96
+Abstract Classes: 0
+Concrete Classes: 96
+Rejected Integer Fields: 0
+
+====================================
+REJECTED FIELDS
+====================================
+
+
+END OF REPORT

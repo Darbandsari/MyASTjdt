@@ -1,0 +1,40 @@
+JDT PACKAGE ANNOTATION DESCRIPTOR TEST
+======================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+PARSER DIAGNOSTICS
+------------------
+NO DIAGNOSTICS
+
+PACKAGE CHECK
+-------------
+Package exists: true
+
+STRUCTURAL PROPERTY DESCRIPTORS
+--------------------------------
+Property ID: javadoc
+Descriptor class: ChildPropertyDescriptor
+Property ID: annotations
+Descriptor class: ChildListPropertyDescriptor
+Property ID: name
+Descriptor class: ChildPropertyDescriptor
+
+ANNOTATIONS DESCRIPTOR DETAILS
+-------------------------------
+Element type: org.eclipse.jdt.core.dom.Annotation
+Expected Annotation: true
+
+RESULT CHECKS
+-------------
+Descriptor exists: true
+Is ChildListPropertyDescriptor: true
+Element type is Annotation: true
+Annotation count is 1: true
+First item is MarkerAnnotation: true
+Annotation parent is PackageDeclaration: true
+
+FINAL RESULT
+------------
+PASS

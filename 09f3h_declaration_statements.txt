@@ -1,0 +1,259 @@
+JDT DECLARATION STATEMENTS TEST
+================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+
+
+================================
+TEST 1 - SINGLE LOCAL VARIABLE
+================================
+SOURCE:
+class Sample {  void test() {    int health = 100;  }}
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+AST NODE COUNTS
+--------------------------------
+VariableDeclarationStatement: 1
+TypeDeclarationStatement: 0
+VariableDeclarationExpression: 0
+Block: 1
+
+VARIABLE DECLARATION STATEMENTS
+--------------------------------
+
+VARIABLE STATEMENT #1
+NODE CLASS: VariableDeclarationStatement
+TEXT: int health=100;
+
+TYPE CLASS: PrimitiveType
+TYPE TEXT: int
+MODIFIER COUNT: 0
+FRAGMENT COUNT: 1
+FRAGMENT #1: health
+INITIALIZER: NumberLiteral
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+TYPE DECLARATION STATEMENTS
+--------------------------------
+
+PARSER CLEAN: true
+TEST RESULT: PASS
+
+
+================================
+TEST 2 - MULTIPLE VARIABLES IN ONE STATEMENT
+================================
+SOURCE:
+class Sample {  void test() {    int x = 1, y = 2, z = 3;  }}
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+AST NODE COUNTS
+--------------------------------
+VariableDeclarationStatement: 1
+TypeDeclarationStatement: 0
+VariableDeclarationExpression: 0
+Block: 1
+
+VARIABLE DECLARATION STATEMENTS
+--------------------------------
+
+VARIABLE STATEMENT #1
+NODE CLASS: VariableDeclarationStatement
+TEXT: int x=1, y=2, z=3;
+
+TYPE CLASS: PrimitiveType
+TYPE TEXT: int
+MODIFIER COUNT: 0
+FRAGMENT COUNT: 3
+FRAGMENT #1: x
+INITIALIZER: NumberLiteral
+FRAGMENT #2: y
+INITIALIZER: NumberLiteral
+FRAGMENT #3: z
+INITIALIZER: NumberLiteral
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+TYPE DECLARATION STATEMENTS
+--------------------------------
+
+PARSER CLEAN: true
+TEST RESULT: PASS
+
+
+================================
+TEST 3 - FINAL AND DIFFERENT VARIABLE TYPES
+================================
+SOURCE:
+class Sample {  void test() {    final int count = 10;    String name = "Player";    double speed = 2.5;  }}
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+AST NODE COUNTS
+--------------------------------
+VariableDeclarationStatement: 3
+TypeDeclarationStatement: 0
+VariableDeclarationExpression: 0
+Block: 1
+
+VARIABLE DECLARATION STATEMENTS
+--------------------------------
+
+VARIABLE STATEMENT #1
+NODE CLASS: VariableDeclarationStatement
+TEXT: final int count=10;
+
+TYPE CLASS: PrimitiveType
+TYPE TEXT: int
+MODIFIER COUNT: 1
+MODIFIER #1: Modifier | final
+FRAGMENT COUNT: 1
+FRAGMENT #1: count
+INITIALIZER: NumberLiteral
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+VARIABLE STATEMENT #2
+NODE CLASS: VariableDeclarationStatement
+TEXT: String name="Player";
+
+TYPE CLASS: SimpleType
+TYPE TEXT: String
+MODIFIER COUNT: 0
+FRAGMENT COUNT: 1
+FRAGMENT #1: name
+INITIALIZER: StringLiteral
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+VARIABLE STATEMENT #3
+NODE CLASS: VariableDeclarationStatement
+TEXT: double speed=2.5;
+
+TYPE CLASS: PrimitiveType
+TYPE TEXT: double
+MODIFIER COUNT: 0
+FRAGMENT COUNT: 1
+FRAGMENT #1: speed
+INITIALIZER: NumberLiteral
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+TYPE DECLARATION STATEMENTS
+--------------------------------
+
+PARSER CLEAN: true
+TEST RESULT: PASS
+
+
+================================
+TEST 4 - LOCAL AND GENERIC CLASSES
+================================
+SOURCE:
+class Sample {  void test() {    class Local {      int value;    }    class Box<T> {      T item;    }    Local local = new Local();    Box<String> box = new Box<String>();  }}
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+AST NODE COUNTS
+--------------------------------
+VariableDeclarationStatement: 2
+TypeDeclarationStatement: 2
+VariableDeclarationExpression: 0
+Block: 1
+
+VARIABLE DECLARATION STATEMENTS
+--------------------------------
+
+VARIABLE STATEMENT #1
+NODE CLASS: VariableDeclarationStatement
+TEXT: Local local=new Local();
+
+TYPE CLASS: SimpleType
+TYPE TEXT: Local
+MODIFIER COUNT: 0
+FRAGMENT COUNT: 1
+FRAGMENT #1: local
+INITIALIZER: ClassInstanceCreation
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+VARIABLE STATEMENT #2
+NODE CLASS: VariableDeclarationStatement
+TEXT: Box<String> box=new Box<String>();
+
+TYPE CLASS: ParameterizedType
+TYPE TEXT: Box<String>
+MODIFIER COUNT: 0
+FRAGMENT COUNT: 1
+FRAGMENT #1: box
+INITIALIZER: ClassInstanceCreation
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+TYPE DECLARATION STATEMENTS
+--------------------------------
+
+TYPE DECLARATION STATEMENT #1
+NODE CLASS: TypeDeclarationStatement
+TEXT: class Local {
+  int value;
+}
+
+DECLARATION CLASS: TypeDeclaration
+DECLARATION NAME: Local
+DECLARATION TEXT: class Local {
+  int value;
+}
+
+IS INTERFACE: false
+TYPE PARAMETER COUNT: 0
+BODY DECLARATION COUNT: 1
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+TYPE DECLARATION STATEMENT #2
+NODE CLASS: TypeDeclarationStatement
+TEXT: class Box<T> {
+  T item;
+}
+
+DECLARATION CLASS: TypeDeclaration
+DECLARATION NAME: Box
+DECLARATION TEXT: class Box<T> {
+  T item;
+}
+
+IS INTERFACE: false
+TYPE PARAMETER COUNT: 1
+BODY DECLARATION COUNT: 1
+PARENT CLASS: Block
+LOCATION IN PARENT: statements
+PROPERTY CLASS: ChildListPropertyDescriptor
+
+PARSER CLEAN: true
+TEST RESULT: PASS
+
+================================
+FINAL SUMMARY
+================================
+TOTAL TESTS: 4
+PASSED: 4
+FAILED: 0
+RESULT: PASS

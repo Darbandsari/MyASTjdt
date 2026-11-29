@@ -1,0 +1,176 @@
+JDT OPERATOR DOMAIN COMPATIBILITY TEST
+======================================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+PURPOSE
+-------
+Test PrefixExpression.Operator and PostfixExpression.Operator constants.
+Each discovered operator is used in a suitable Java source snippet.
+The source is parsed using AST.JLS4 and Java 1.7 compiler options.
+
+
+----------------------------------------
+DOMAIN: PrefixExpression.Operator
+----------------------------------------
+Discovered Constants: 6
+
+CONSTANT: COMPLEMENT
+DOMAIN: PrefixExpression.Operator
+VALUE: ~
+SOURCE:
+package pure.jdt.test;
+
+public class OperatorTest {
+    public void test() {
+int number = 10;
+int result = ~number;
+    }
+}
+PARSER ERRORS: 0
+RESULT: COMPATIBLE
+
+----------------------------------------
+
+CONSTANT: DECREMENT
+DOMAIN: PrefixExpression.Operator
+VALUE: --
+SOURCE:
+package pure.jdt.test;
+
+public class OperatorTest {
+    public void test() {
+int number = 10;
+int result = --number;
+    }
+}
+PARSER ERRORS: 0
+RESULT: COMPATIBLE
+
+----------------------------------------
+
+CONSTANT: INCREMENT
+DOMAIN: PrefixExpression.Operator
+VALUE: ++
+SOURCE:
+package pure.jdt.test;
+
+public class OperatorTest {
+    public void test() {
+int number = 10;
+int result = ++number;
+    }
+}
+PARSER ERRORS: 0
+RESULT: COMPATIBLE
+
+----------------------------------------
+
+CONSTANT: MINUS
+DOMAIN: PrefixExpression.Operator
+VALUE: -
+SOURCE:
+package pure.jdt.test;
+
+public class OperatorTest {
+    public void test() {
+int number = 10;
+int result = -number;
+    }
+}
+PARSER ERRORS: 0
+RESULT: COMPATIBLE
+
+----------------------------------------
+
+CONSTANT: NOT
+DOMAIN: PrefixExpression.Operator
+VALUE: !
+SOURCE:
+package pure.jdt.test;
+
+public class OperatorTest {
+    public void test() {
+boolean flag = true;
+boolean result = !flag;
+    }
+}
+PARSER ERRORS: 0
+RESULT: COMPATIBLE
+
+----------------------------------------
+
+CONSTANT: PLUS
+DOMAIN: PrefixExpression.Operator
+VALUE: +
+SOURCE:
+package pure.jdt.test;
+
+public class OperatorTest {
+    public void test() {
+int number = 10;
+int result = +number;
+    }
+}
+PARSER ERRORS: 0
+RESULT: COMPATIBLE
+
+----------------------------------------
+
+
+----------------------------------------
+DOMAIN: PostfixExpression.Operator
+----------------------------------------
+Discovered Constants: 2
+
+CONSTANT: DECREMENT
+DOMAIN: PostfixExpression.Operator
+VALUE: --
+SOURCE:
+package pure.jdt.test;
+
+public class OperatorTest {
+    public void test() {
+int number = 10;
+int result = number--;
+    }
+}
+PARSER ERRORS: 0
+RESULT: COMPATIBLE
+
+----------------------------------------
+
+CONSTANT: INCREMENT
+DOMAIN: PostfixExpression.Operator
+VALUE: ++
+SOURCE:
+package pure.jdt.test;
+
+public class OperatorTest {
+    public void test() {
+int number = 10;
+int result = number++;
+    }
+}
+PARSER ERRORS: 0
+RESULT: COMPATIBLE
+
+----------------------------------------
+
+
+FINAL SUMMARY
+=============
+
+Total API Constants: 8
+Tested Constants: 8
+Compatible Constants: 8
+Incompatible Constants: 0
+Failed Tests: 0
+
+CONSTANT COUNT CHECK: PASS
+TEST COUNT CHECK: PASS
+
+NOTE:
+This test checks Java parser compatibility only. It does not constitute a complete semantic or type-binding validation.

@@ -1,0 +1,208 @@
+JDT DECLARATION COVERAGE GAP TEST
+=================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+SOURCE CODE
+===========
+import java.util.List;
+import java.util.*;
+import static java.lang.Math.PI;
+import static java.lang.Math.*;
+interface SampleInterface {
+    int VALUE = 10;
+    void execute();
+    class NestedClass {}
+    interface NestedInterface {}
+}
+enum SampleEnum {
+    FIRST {
+        void special() {}
+    },
+    SECOND;
+    int value;
+    SampleEnum() {}
+    void execute() {}
+}
+class Sample {
+    static { int a = 1; }
+    { int b = 2; }
+    class MemberClass {}
+    interface MemberInterface {}
+    void test() {
+        try {
+            int x = 1;
+        } catch (Exception exception) {
+            exception.printStackTrace();
+        }
+    }
+}
+
+
+PARSER DIAGNOSTICS
+==================
+NO DIAGNOSTICS
+
+ERRORS: 0
+WARNINGS: 0
+
+STRUCTURAL NODE AUDIT
+=====================
+IMPORT: ImportDeclaration
+  PARENT: CompilationUnit
+  PROPERTY: imports
+  NAME: java.util.List
+  STATIC: false
+  ON_DEMAND: false
+
+IMPORT: ImportDeclaration
+  PARENT: CompilationUnit
+  PROPERTY: imports
+  NAME: java.util
+  STATIC: false
+  ON_DEMAND: true
+
+IMPORT: ImportDeclaration
+  PARENT: CompilationUnit
+  PROPERTY: imports
+  NAME: java.lang.Math.PI
+  STATIC: true
+  ON_DEMAND: false
+
+IMPORT: ImportDeclaration
+  PARENT: CompilationUnit
+  PROPERTY: imports
+  NAME: java.lang.Math
+  STATIC: true
+  ON_DEMAND: true
+
+TYPE_INTERFACE: TypeDeclaration
+  PARENT: CompilationUnit
+  PROPERTY: types
+  NAME: SampleInterface
+
+FIELD: FieldDeclaration
+  PARENT: TypeDeclaration
+  PROPERTY: bodyDeclarations
+
+METHOD: MethodDeclaration
+  PARENT: TypeDeclaration
+  PROPERTY: bodyDeclarations
+  NAME: execute
+  CONSTRUCTOR: false
+
+TYPE_CLASS: TypeDeclaration
+  PARENT: TypeDeclaration
+  PROPERTY: bodyDeclarations
+  NAME: NestedClass
+
+TYPE_INTERFACE: TypeDeclaration
+  PARENT: TypeDeclaration
+  PROPERTY: bodyDeclarations
+  NAME: NestedInterface
+
+ENUM: EnumDeclaration
+  PARENT: CompilationUnit
+  PROPERTY: types
+  NAME: SampleEnum
+
+ENUM_CONSTANT: EnumConstantDeclaration
+  PARENT: EnumDeclaration
+  PROPERTY: enumConstants
+  NAME: FIRST
+  ANONYMOUS_BODY: true
+
+ANONYMOUS_CLASS: AnonymousClassDeclaration
+  PARENT: EnumConstantDeclaration
+  PROPERTY: anonymousClassDeclaration
+
+METHOD: MethodDeclaration
+  PARENT: AnonymousClassDeclaration
+  PROPERTY: bodyDeclarations
+  NAME: special
+  CONSTRUCTOR: false
+
+ENUM_CONSTANT: EnumConstantDeclaration
+  PARENT: EnumDeclaration
+  PROPERTY: enumConstants
+  NAME: SECOND
+  ANONYMOUS_BODY: false
+
+FIELD: FieldDeclaration
+  PARENT: EnumDeclaration
+  PROPERTY: bodyDeclarations
+
+METHOD: MethodDeclaration
+  PARENT: EnumDeclaration
+  PROPERTY: bodyDeclarations
+  NAME: SampleEnum
+  CONSTRUCTOR: true
+
+METHOD: MethodDeclaration
+  PARENT: EnumDeclaration
+  PROPERTY: bodyDeclarations
+  NAME: execute
+  CONSTRUCTOR: false
+
+TYPE_CLASS: TypeDeclaration
+  PARENT: CompilationUnit
+  PROPERTY: types
+  NAME: Sample
+
+STATIC_INITIALIZER: Initializer
+  PARENT: TypeDeclaration
+  PROPERTY: bodyDeclarations
+
+INSTANCE_INITIALIZER: Initializer
+  PARENT: TypeDeclaration
+  PROPERTY: bodyDeclarations
+
+TYPE_CLASS: TypeDeclaration
+  PARENT: TypeDeclaration
+  PROPERTY: bodyDeclarations
+  NAME: MemberClass
+
+TYPE_INTERFACE: TypeDeclaration
+  PARENT: TypeDeclaration
+  PROPERTY: bodyDeclarations
+  NAME: MemberInterface
+
+METHOD: MethodDeclaration
+  PARENT: TypeDeclaration
+  PROPERTY: bodyDeclarations
+  NAME: test
+  CONSTRUCTOR: false
+
+CATCH_CLAUSE: CatchClause
+  PARENT: TryStatement
+  PROPERTY: catchClauses
+  PARAMETER TYPE: SingleVariableDeclaration
+  PARAMETER NAME: exception
+
+SINGLE_VARIABLE: SingleVariableDeclaration
+  PARENT: CatchClause
+  PROPERTY: exception
+  NAME: exception
+
+
+SUMMARY
+=======
+IMPORTS: 4
+STATIC IMPORTS: 2
+ON-DEMAND IMPORTS: 2
+TYPE DECLARATIONS: 6
+ENUM DECLARATIONS: 1
+FIELDS: 2
+METHODS: 5
+ENUM CONSTANTS: 2
+INITIALIZERS: 2
+STATIC INITIALIZERS: 1
+INSTANCE INITIALIZERS: 1
+CATCH CLAUSES: 1
+SINGLE VARIABLES: 1
+ANONYMOUS CLASSES: 1
+
+RESULT
+======
+PARSER: PASS

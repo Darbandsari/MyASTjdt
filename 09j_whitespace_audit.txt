@@ -1,0 +1,48 @@
+JDT WHITESPACE AUDIT
+====================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+TEST 1 - SPACE
+--------------------------------
+SOURCE:
+class Sample { int value; }
+PARSER DIAGNOSTICS: NO DIAGNOSTICS
+WHITESPACE TYPE: SPACE
+CLASS FOUND: true
+FIELD FOUND: true
+RESULT: PASS
+
+TEST 2 - HORIZONTAL TAB
+--------------------------------
+SOURCE:
+class	Sample {	int	value;	}
+PARSER DIAGNOSTICS: NO DIAGNOSTICS
+WHITESPACE TYPE: TAB
+CLASS FOUND: true
+FIELD FOUND: true
+RESULT: PASS
+
+TEST 3 - FORM FEED
+--------------------------------
+SOURCE:
+classSample {intvalue;}
+PARSER DIAGNOSTICS: NO DIAGNOSTICS
+WHITESPACE TYPE: FORM FEED
+CLASS FOUND: true
+FIELD FOUND: true
+RESULT: PASS
+
+TEST 4 - MIXED WHITESPACE
+-------------------------
+SOURCE:
+class Sample {	intvalue;}
+PARSER DIAGNOSTICS: NO DIAGNOSTICS
+WHITESPACE TYPE: MIXED
+CLASS FOUND: true
+FIELD FOUND: true
+RESULT: PASS
+
+====================
+AUDIT FINISHED

@@ -1,0 +1,140 @@
+JDT SIMPLE TYPE TEST
+====================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+-----------------------------------
+SIMPLE TYPE STRUCTURAL METADATA
+-----------------------------------
+PROPERTY ID: name
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Name
+MANDATORY: true
+DEFAULT VALUE: String
+DEFAULT NODE CLASS: SimpleName
+
+PROPERTY COUNT: 1
+
+-----------------------------------
+TEST 1
+-----------------------------------
+SOURCE:
+class Sample { String value; }
+
+ROOT NODE: CompilationUnit
+SIMPLE TYPE NODES:
+NODE: SimpleType
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+NAME NODE: SimpleName
+NAME TEXT: String
+QUALIFIED NAME PARTS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 2
+-----------------------------------
+SOURCE:
+class Sample { java.lang.String value; }
+
+ROOT NODE: CompilationUnit
+SIMPLE TYPE NODES:
+NODE: SimpleType
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+NAME NODE: QualifiedName
+NAME TEXT: java.lang.String
+QUALIFIED NAME PARTS: 3
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 3
+-----------------------------------
+SOURCE:
+class Sample { Object value; }
+
+ROOT NODE: CompilationUnit
+SIMPLE TYPE NODES:
+NODE: SimpleType
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+NAME NODE: SimpleName
+NAME TEXT: Object
+QUALIFIED NAME PARTS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 4
+-----------------------------------
+SOURCE:
+class Sample { class Inner {} Inner value; }
+
+ROOT NODE: CompilationUnit
+SIMPLE TYPE NODES:
+NODE: SimpleType
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+NAME NODE: SimpleName
+NAME TEXT: Inner
+QUALIFIED NAME PARTS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 5
+-----------------------------------
+SOURCE:
+class Sample { java.util.Map.Entry value; }
+
+ROOT NODE: CompilationUnit
+SIMPLE TYPE NODES:
+NODE: SimpleType
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+NAME NODE: QualifiedName
+NAME TEXT: java.util.Map.Entry
+QUALIFIED NAME PARTS: 4
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 6
+-----------------------------------
+SOURCE:
+class Sample { String test(String value) { return value; } }
+
+ROOT NODE: CompilationUnit
+SIMPLE TYPE NODES:
+NODE: SimpleType
+PARENT: MethodDeclaration
+LOCATION IN PARENT: returnType2
+NAME NODE: SimpleName
+NAME TEXT: String
+QUALIFIED NAME PARTS: 1
+
+NODE: SimpleType
+PARENT: SingleVariableDeclaration
+LOCATION IN PARENT: type
+NAME NODE: SimpleName
+NAME TEXT: String
+QUALIFIED NAME PARTS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+

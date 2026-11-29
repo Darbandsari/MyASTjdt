@@ -1,0 +1,197 @@
+JDT QUALIFIED TYPE TEST
+======================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+-----------------------------------
+QUALIFIED TYPE STRUCTURAL METADATA
+-----------------------------------
+PROPERTY ID: qualifier
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Type
+MANDATORY: true
+DEFAULT VALUE: Outer
+DEFAULT NODE CLASS: SimpleType
+
+PROPERTY ID: name
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: SimpleName
+MANDATORY: true
+DEFAULT VALUE: Inner
+DEFAULT NODE CLASS: SimpleName
+
+PROPERTY COUNT: 2
+
+-----------------------------------
+TEST 1
+-----------------------------------
+SOURCE:
+class Sample { Outer.Inner value; }
+
+ROOT NODE: CompilationUnit
+TYPE NODES:
+NODE: SimpleType
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+NAME NODE: QualifiedName
+NAME TEXT: Outer.Inner
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 2
+-----------------------------------
+SOURCE:
+class Sample { Outer.Middle.Inner value; }
+
+ROOT NODE: CompilationUnit
+TYPE NODES:
+NODE: SimpleType
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+NAME NODE: QualifiedName
+NAME TEXT: Outer.Middle.Inner
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 3
+-----------------------------------
+SOURCE:
+class Sample { Outer.Inner.Deep value; }
+
+ROOT NODE: CompilationUnit
+TYPE NODES:
+NODE: SimpleType
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+NAME NODE: QualifiedName
+NAME TEXT: Outer.Inner.Deep
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 4
+-----------------------------------
+SOURCE:
+class Sample<T> { Outer<String>.Inner value; }
+
+ROOT NODE: CompilationUnit
+TYPE NODES:
+NODE: QualifiedType
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+QUALIFIER NODE: ParameterizedType
+QUALIFIER TEXT: Outer<String>
+NAME NODE: SimpleName
+NAME TEXT: Inner
+QUALIFIED TYPE DEPTH: 1
+
+PARAMETERIZED TYPE: Outer<String>
+PARAMETERIZED TYPE PARENT: QualifiedType
+
+NODE: SimpleType
+PARENT: ParameterizedType
+LOCATION IN PARENT: type
+NAME NODE: SimpleName
+NAME TEXT: Outer
+
+NODE: SimpleType
+PARENT: ParameterizedType
+LOCATION IN PARENT: typeArguments
+NAME NODE: SimpleName
+NAME TEXT: String
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 5
+-----------------------------------
+SOURCE:
+class Sample<T, U> { Outer<T>.Inner<U> value; }
+
+ROOT NODE: CompilationUnit
+TYPE NODES:
+PARAMETERIZED TYPE: Outer<T>.Inner<U>
+PARAMETERIZED TYPE PARENT: FieldDeclaration
+
+NODE: QualifiedType
+PARENT: ParameterizedType
+LOCATION IN PARENT: type
+QUALIFIER NODE: ParameterizedType
+QUALIFIER TEXT: Outer<T>
+NAME NODE: SimpleName
+NAME TEXT: Inner
+QUALIFIED TYPE DEPTH: 1
+
+PARAMETERIZED TYPE: Outer<T>
+PARAMETERIZED TYPE PARENT: QualifiedType
+
+NODE: SimpleType
+PARENT: ParameterizedType
+LOCATION IN PARENT: type
+NAME NODE: SimpleName
+NAME TEXT: Outer
+
+NODE: SimpleType
+PARENT: ParameterizedType
+LOCATION IN PARENT: typeArguments
+NAME NODE: SimpleName
+NAME TEXT: T
+
+NODE: SimpleType
+PARENT: ParameterizedType
+LOCATION IN PARENT: typeArguments
+NAME NODE: SimpleName
+NAME TEXT: U
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 6
+-----------------------------------
+SOURCE:
+class Sample { void test(Outer.Inner value) {} }
+
+ROOT NODE: CompilationUnit
+TYPE NODES:
+NODE: SimpleType
+PARENT: SingleVariableDeclaration
+LOCATION IN PARENT: type
+NAME NODE: QualifiedName
+NAME TEXT: Outer.Inner
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 7
+-----------------------------------
+SOURCE:
+class Sample { Outer.Inner test() { return null; } }
+
+ROOT NODE: CompilationUnit
+TYPE NODES:
+NODE: SimpleType
+PARENT: MethodDeclaration
+LOCATION IN PARENT: returnType2
+NAME NODE: QualifiedName
+NAME TEXT: Outer.Inner
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+

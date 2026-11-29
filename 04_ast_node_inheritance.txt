@@ -1,0 +1,1984 @@
+ECLIPSE JDT AST INHERITANCE CATALOG
+==================================
+
+JDT Version: 3.10.0
+Java Language Target: 1.7
+AST Level: JLS4
+Source: ASTNode constants and Java Reflection
+Node validation: ASTNode.nodeClassForType(int)
+JLS4 validation: AST.createInstance(int)
+Inheritance: Class.getSuperclass()
+
+SUMMARY
+-------
+Examined Integer Constants: 96
+Discovered Node Classes: 92
+Unique Classes in Hierarchy: 104
+Abstract Base Classes: 12
+Supported by JLS4: 84
+Not Supported by JLS4: 8
+Rejected Constants: 4
+Duplicate Constants: 0
+
+NODE INHERITANCE CHAINS
+=======================
+
+NODE: ANONYMOUS_CLASS_DECLARATION
+NODE TYPE ID: 1
+CLASS: org.eclipse.jdt.core.dom.AnonymousClassDeclaration
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    AnonymousClassDeclaration [CONCRETE]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: ARRAY_ACCESS
+NODE TYPE ID: 2
+CLASS: org.eclipse.jdt.core.dom.ArrayAccess
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    ArrayAccess [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: ARRAY_CREATION
+NODE TYPE ID: 3
+CLASS: org.eclipse.jdt.core.dom.ArrayCreation
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    ArrayCreation [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: ARRAY_INITIALIZER
+NODE TYPE ID: 4
+CLASS: org.eclipse.jdt.core.dom.ArrayInitializer
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    ArrayInitializer [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: ARRAY_TYPE
+NODE TYPE ID: 5
+CLASS: org.eclipse.jdt.core.dom.ArrayType
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    ArrayType [CONCRETE]
+    Type [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: ASSERT_STATEMENT
+NODE TYPE ID: 6
+CLASS: org.eclipse.jdt.core.dom.AssertStatement
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    AssertStatement [CONCRETE]
+    Statement [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: ASSIGNMENT
+NODE TYPE ID: 7
+CLASS: org.eclipse.jdt.core.dom.Assignment
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    Assignment [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: BLOCK
+NODE TYPE ID: 8
+CLASS: org.eclipse.jdt.core.dom.Block
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    Block [CONCRETE]
+    Statement [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: BOOLEAN_LITERAL
+NODE TYPE ID: 9
+CLASS: org.eclipse.jdt.core.dom.BooleanLiteral
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    BooleanLiteral [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: BREAK_STATEMENT
+NODE TYPE ID: 10
+CLASS: org.eclipse.jdt.core.dom.BreakStatement
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    BreakStatement [CONCRETE]
+    Statement [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: CAST_EXPRESSION
+NODE TYPE ID: 11
+CLASS: org.eclipse.jdt.core.dom.CastExpression
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    CastExpression [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: CATCH_CLAUSE
+NODE TYPE ID: 12
+CLASS: org.eclipse.jdt.core.dom.CatchClause
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    CatchClause [CONCRETE]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: CHARACTER_LITERAL
+NODE TYPE ID: 13
+CLASS: org.eclipse.jdt.core.dom.CharacterLiteral
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    CharacterLiteral [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: CLASS_INSTANCE_CREATION
+NODE TYPE ID: 14
+CLASS: org.eclipse.jdt.core.dom.ClassInstanceCreation
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    ClassInstanceCreation [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: COMPILATION_UNIT
+NODE TYPE ID: 15
+CLASS: org.eclipse.jdt.core.dom.CompilationUnit
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    CompilationUnit [CONCRETE]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: CONDITIONAL_EXPRESSION
+NODE TYPE ID: 16
+CLASS: org.eclipse.jdt.core.dom.ConditionalExpression
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    ConditionalExpression [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: CONSTRUCTOR_INVOCATION
+NODE TYPE ID: 17
+CLASS: org.eclipse.jdt.core.dom.ConstructorInvocation
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    ConstructorInvocation [CONCRETE]
+    Statement [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: CONTINUE_STATEMENT
+NODE TYPE ID: 18
+CLASS: org.eclipse.jdt.core.dom.ContinueStatement
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    ContinueStatement [CONCRETE]
+    Statement [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: DO_STATEMENT
+NODE TYPE ID: 19
+CLASS: org.eclipse.jdt.core.dom.DoStatement
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    DoStatement [CONCRETE]
+    Statement [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: EMPTY_STATEMENT
+NODE TYPE ID: 20
+CLASS: org.eclipse.jdt.core.dom.EmptyStatement
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    EmptyStatement [CONCRETE]
+    Statement [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: EXPRESSION_STATEMENT
+NODE TYPE ID: 21
+CLASS: org.eclipse.jdt.core.dom.ExpressionStatement
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    ExpressionStatement [CONCRETE]
+    Statement [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: FIELD_ACCESS
+NODE TYPE ID: 22
+CLASS: org.eclipse.jdt.core.dom.FieldAccess
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    FieldAccess [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: FIELD_DECLARATION
+NODE TYPE ID: 23
+CLASS: org.eclipse.jdt.core.dom.FieldDeclaration
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    FieldDeclaration [CONCRETE]
+    BodyDeclaration [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: FOR_STATEMENT
+NODE TYPE ID: 24
+CLASS: org.eclipse.jdt.core.dom.ForStatement
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    ForStatement [CONCRETE]
+    Statement [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: IF_STATEMENT
+NODE TYPE ID: 25
+CLASS: org.eclipse.jdt.core.dom.IfStatement
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    IfStatement [CONCRETE]
+    Statement [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: IMPORT_DECLARATION
+NODE TYPE ID: 26
+CLASS: org.eclipse.jdt.core.dom.ImportDeclaration
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    ImportDeclaration [CONCRETE]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: INFIX_EXPRESSION
+NODE TYPE ID: 27
+CLASS: org.eclipse.jdt.core.dom.InfixExpression
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    InfixExpression [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: INITIALIZER
+NODE TYPE ID: 28
+CLASS: org.eclipse.jdt.core.dom.Initializer
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    Initializer [CONCRETE]
+    BodyDeclaration [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: JAVADOC
+NODE TYPE ID: 29
+CLASS: org.eclipse.jdt.core.dom.Javadoc
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    Javadoc [CONCRETE]
+    Comment [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: LABELED_STATEMENT
+NODE TYPE ID: 30
+CLASS: org.eclipse.jdt.core.dom.LabeledStatement
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    LabeledStatement [CONCRETE]
+    Statement [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: METHOD_DECLARATION
+NODE TYPE ID: 31
+CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    MethodDeclaration [CONCRETE]
+    BodyDeclaration [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: METHOD_INVOCATION
+NODE TYPE ID: 32
+CLASS: org.eclipse.jdt.core.dom.MethodInvocation
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    MethodInvocation [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: NULL_LITERAL
+NODE TYPE ID: 33
+CLASS: org.eclipse.jdt.core.dom.NullLiteral
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    NullLiteral [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: NUMBER_LITERAL
+NODE TYPE ID: 34
+CLASS: org.eclipse.jdt.core.dom.NumberLiteral
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    NumberLiteral [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: PACKAGE_DECLARATION
+NODE TYPE ID: 35
+CLASS: org.eclipse.jdt.core.dom.PackageDeclaration
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    PackageDeclaration [CONCRETE]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: PARENTHESIZED_EXPRESSION
+NODE TYPE ID: 36
+CLASS: org.eclipse.jdt.core.dom.ParenthesizedExpression
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    ParenthesizedExpression [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: POSTFIX_EXPRESSION
+NODE TYPE ID: 37
+CLASS: org.eclipse.jdt.core.dom.PostfixExpression
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    PostfixExpression [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: PREFIX_EXPRESSION
+NODE TYPE ID: 38
+CLASS: org.eclipse.jdt.core.dom.PrefixExpression
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    PrefixExpression [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: PRIMITIVE_TYPE
+NODE TYPE ID: 39
+CLASS: org.eclipse.jdt.core.dom.PrimitiveType
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    PrimitiveType [CONCRETE]
+    AnnotatableType [ABSTRACT]
+    Type [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: QUALIFIED_NAME
+NODE TYPE ID: 40
+CLASS: org.eclipse.jdt.core.dom.QualifiedName
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    QualifiedName [CONCRETE]
+    Name [ABSTRACT]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: RETURN_STATEMENT
+NODE TYPE ID: 41
+CLASS: org.eclipse.jdt.core.dom.ReturnStatement
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    ReturnStatement [CONCRETE]
+    Statement [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: SIMPLE_NAME
+NODE TYPE ID: 42
+CLASS: org.eclipse.jdt.core.dom.SimpleName
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    SimpleName [CONCRETE]
+    Name [ABSTRACT]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: SIMPLE_TYPE
+NODE TYPE ID: 43
+CLASS: org.eclipse.jdt.core.dom.SimpleType
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    SimpleType [CONCRETE]
+    AnnotatableType [ABSTRACT]
+    Type [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: SINGLE_VARIABLE_DECLARATION
+NODE TYPE ID: 44
+CLASS: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    SingleVariableDeclaration [CONCRETE]
+    VariableDeclaration [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: STRING_LITERAL
+NODE TYPE ID: 45
+CLASS: org.eclipse.jdt.core.dom.StringLiteral
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    StringLiteral [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: SUPER_CONSTRUCTOR_INVOCATION
+NODE TYPE ID: 46
+CLASS: org.eclipse.jdt.core.dom.SuperConstructorInvocation
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    SuperConstructorInvocation [CONCRETE]
+    Statement [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: SUPER_FIELD_ACCESS
+NODE TYPE ID: 47
+CLASS: org.eclipse.jdt.core.dom.SuperFieldAccess
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    SuperFieldAccess [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: SUPER_METHOD_INVOCATION
+NODE TYPE ID: 48
+CLASS: org.eclipse.jdt.core.dom.SuperMethodInvocation
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    SuperMethodInvocation [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: SWITCH_CASE
+NODE TYPE ID: 49
+CLASS: org.eclipse.jdt.core.dom.SwitchCase
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    SwitchCase [CONCRETE]
+    Statement [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: SWITCH_STATEMENT
+NODE TYPE ID: 50
+CLASS: org.eclipse.jdt.core.dom.SwitchStatement
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    SwitchStatement [CONCRETE]
+    Statement [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: SYNCHRONIZED_STATEMENT
+NODE TYPE ID: 51
+CLASS: org.eclipse.jdt.core.dom.SynchronizedStatement
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    SynchronizedStatement [CONCRETE]
+    Statement [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: THIS_EXPRESSION
+NODE TYPE ID: 52
+CLASS: org.eclipse.jdt.core.dom.ThisExpression
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    ThisExpression [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: THROW_STATEMENT
+NODE TYPE ID: 53
+CLASS: org.eclipse.jdt.core.dom.ThrowStatement
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    ThrowStatement [CONCRETE]
+    Statement [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: TRY_STATEMENT
+NODE TYPE ID: 54
+CLASS: org.eclipse.jdt.core.dom.TryStatement
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    TryStatement [CONCRETE]
+    Statement [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: TYPE_DECLARATION
+NODE TYPE ID: 55
+CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    TypeDeclaration [CONCRETE]
+    AbstractTypeDeclaration [ABSTRACT]
+    BodyDeclaration [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: TYPE_DECLARATION_STATEMENT
+NODE TYPE ID: 56
+CLASS: org.eclipse.jdt.core.dom.TypeDeclarationStatement
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    TypeDeclarationStatement [CONCRETE]
+    Statement [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: TYPE_LITERAL
+NODE TYPE ID: 57
+CLASS: org.eclipse.jdt.core.dom.TypeLiteral
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    TypeLiteral [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: VARIABLE_DECLARATION_EXPRESSION
+NODE TYPE ID: 58
+CLASS: org.eclipse.jdt.core.dom.VariableDeclarationExpression
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    VariableDeclarationExpression [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: VARIABLE_DECLARATION_FRAGMENT
+NODE TYPE ID: 59
+CLASS: org.eclipse.jdt.core.dom.VariableDeclarationFragment
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    VariableDeclarationFragment [CONCRETE]
+    VariableDeclaration [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: VARIABLE_DECLARATION_STATEMENT
+NODE TYPE ID: 60
+CLASS: org.eclipse.jdt.core.dom.VariableDeclarationStatement
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    VariableDeclarationStatement [CONCRETE]
+    Statement [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: WHILE_STATEMENT
+NODE TYPE ID: 61
+CLASS: org.eclipse.jdt.core.dom.WhileStatement
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    WhileStatement [CONCRETE]
+    Statement [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: INSTANCEOF_EXPRESSION
+NODE TYPE ID: 62
+CLASS: org.eclipse.jdt.core.dom.InstanceofExpression
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    InstanceofExpression [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: LINE_COMMENT
+NODE TYPE ID: 63
+CLASS: org.eclipse.jdt.core.dom.LineComment
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    LineComment [CONCRETE]
+    Comment [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: BLOCK_COMMENT
+NODE TYPE ID: 64
+CLASS: org.eclipse.jdt.core.dom.BlockComment
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    BlockComment [CONCRETE]
+    Comment [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: TAG_ELEMENT
+NODE TYPE ID: 65
+CLASS: org.eclipse.jdt.core.dom.TagElement
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    TagElement [CONCRETE]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: TEXT_ELEMENT
+NODE TYPE ID: 66
+CLASS: org.eclipse.jdt.core.dom.TextElement
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    TextElement [CONCRETE]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: MEMBER_REF
+NODE TYPE ID: 67
+CLASS: org.eclipse.jdt.core.dom.MemberRef
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    MemberRef [CONCRETE]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: METHOD_REF
+NODE TYPE ID: 68
+CLASS: org.eclipse.jdt.core.dom.MethodRef
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    MethodRef [CONCRETE]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: METHOD_REF_PARAMETER
+NODE TYPE ID: 69
+CLASS: org.eclipse.jdt.core.dom.MethodRefParameter
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    MethodRefParameter [CONCRETE]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: ENHANCED_FOR_STATEMENT
+NODE TYPE ID: 70
+CLASS: org.eclipse.jdt.core.dom.EnhancedForStatement
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    EnhancedForStatement [CONCRETE]
+    Statement [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: ENUM_DECLARATION
+NODE TYPE ID: 71
+CLASS: org.eclipse.jdt.core.dom.EnumDeclaration
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    EnumDeclaration [CONCRETE]
+    AbstractTypeDeclaration [ABSTRACT]
+    BodyDeclaration [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: ENUM_CONSTANT_DECLARATION
+NODE TYPE ID: 72
+CLASS: org.eclipse.jdt.core.dom.EnumConstantDeclaration
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    EnumConstantDeclaration [CONCRETE]
+    BodyDeclaration [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: TYPE_PARAMETER
+NODE TYPE ID: 73
+CLASS: org.eclipse.jdt.core.dom.TypeParameter
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    TypeParameter [CONCRETE]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: PARAMETERIZED_TYPE
+NODE TYPE ID: 74
+CLASS: org.eclipse.jdt.core.dom.ParameterizedType
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    ParameterizedType [CONCRETE]
+    Type [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: QUALIFIED_TYPE
+NODE TYPE ID: 75
+CLASS: org.eclipse.jdt.core.dom.QualifiedType
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    QualifiedType [CONCRETE]
+    AnnotatableType [ABSTRACT]
+    Type [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: WILDCARD_TYPE
+NODE TYPE ID: 76
+CLASS: org.eclipse.jdt.core.dom.WildcardType
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    WildcardType [CONCRETE]
+    AnnotatableType [ABSTRACT]
+    Type [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: NORMAL_ANNOTATION
+NODE TYPE ID: 77
+CLASS: org.eclipse.jdt.core.dom.NormalAnnotation
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    NormalAnnotation [CONCRETE]
+    Annotation [ABSTRACT]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: MARKER_ANNOTATION
+NODE TYPE ID: 78
+CLASS: org.eclipse.jdt.core.dom.MarkerAnnotation
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    MarkerAnnotation [CONCRETE]
+    Annotation [ABSTRACT]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: SINGLE_MEMBER_ANNOTATION
+NODE TYPE ID: 79
+CLASS: org.eclipse.jdt.core.dom.SingleMemberAnnotation
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    SingleMemberAnnotation [CONCRETE]
+    Annotation [ABSTRACT]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: MEMBER_VALUE_PAIR
+NODE TYPE ID: 80
+CLASS: org.eclipse.jdt.core.dom.MemberValuePair
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    MemberValuePair [CONCRETE]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: ANNOTATION_TYPE_DECLARATION
+NODE TYPE ID: 81
+CLASS: org.eclipse.jdt.core.dom.AnnotationTypeDeclaration
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    AnnotationTypeDeclaration [CONCRETE]
+    AbstractTypeDeclaration [ABSTRACT]
+    BodyDeclaration [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: ANNOTATION_TYPE_MEMBER_DECLARATION
+NODE TYPE ID: 82
+CLASS: org.eclipse.jdt.core.dom.AnnotationTypeMemberDeclaration
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    AnnotationTypeMemberDeclaration [CONCRETE]
+    BodyDeclaration [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: MODIFIER
+NODE TYPE ID: 83
+CLASS: org.eclipse.jdt.core.dom.Modifier
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    Modifier [CONCRETE]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: UNION_TYPE
+NODE TYPE ID: 84
+CLASS: org.eclipse.jdt.core.dom.UnionType
+JLS4 SUPPORT: SUPPORTED
+INHERITANCE CHAIN:
+    UnionType [CONCRETE]
+    Type [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: DIMENSION
+NODE TYPE ID: 85
+CLASS: org.eclipse.jdt.core.dom.Dimension
+JLS4 SUPPORT: NOT_SUPPORTED
+INHERITANCE CHAIN:
+    Dimension [CONCRETE]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: LAMBDA_EXPRESSION
+NODE TYPE ID: 86
+CLASS: org.eclipse.jdt.core.dom.LambdaExpression
+JLS4 SUPPORT: NOT_SUPPORTED
+INHERITANCE CHAIN:
+    LambdaExpression [CONCRETE]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: INTERSECTION_TYPE
+NODE TYPE ID: 87
+CLASS: org.eclipse.jdt.core.dom.IntersectionType
+JLS4 SUPPORT: NOT_SUPPORTED
+INHERITANCE CHAIN:
+    IntersectionType [CONCRETE]
+    Type [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: NAME_QUALIFIED_TYPE
+NODE TYPE ID: 88
+CLASS: org.eclipse.jdt.core.dom.NameQualifiedType
+JLS4 SUPPORT: NOT_SUPPORTED
+INHERITANCE CHAIN:
+    NameQualifiedType [CONCRETE]
+    AnnotatableType [ABSTRACT]
+    Type [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: CREATION_REFERENCE
+NODE TYPE ID: 89
+CLASS: org.eclipse.jdt.core.dom.CreationReference
+JLS4 SUPPORT: NOT_SUPPORTED
+INHERITANCE CHAIN:
+    CreationReference [CONCRETE]
+    MethodReference [ABSTRACT]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: EXPRESSION_METHOD_REFERENCE
+NODE TYPE ID: 90
+CLASS: org.eclipse.jdt.core.dom.ExpressionMethodReference
+JLS4 SUPPORT: NOT_SUPPORTED
+INHERITANCE CHAIN:
+    ExpressionMethodReference [CONCRETE]
+    MethodReference [ABSTRACT]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: SUPER_METHOD_REFERENCE
+NODE TYPE ID: 91
+CLASS: org.eclipse.jdt.core.dom.SuperMethodReference
+JLS4 SUPPORT: NOT_SUPPORTED
+INHERITANCE CHAIN:
+    SuperMethodReference [CONCRETE]
+    MethodReference [ABSTRACT]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+NODE: TYPE_METHOD_REFERENCE
+NODE TYPE ID: 92
+CLASS: org.eclipse.jdt.core.dom.TypeMethodReference
+JLS4 SUPPORT: NOT_SUPPORTED
+INHERITANCE CHAIN:
+    TypeMethodReference [CONCRETE]
+    MethodReference [ABSTRACT]
+    Expression [ABSTRACT]
+    ASTNode [ABSTRACT]
+----------------------------------------
+
+AST CLASS HIERARCHY TREE
+========================
+
+ASTNode [ROOT]
+|-- AnonymousClassDeclaration [NODE ID=1]
+|-- BodyDeclaration [ABSTRACT BASE]
+|   |-- AbstractTypeDeclaration [ABSTRACT BASE]
+|   |   |-- AnnotationTypeDeclaration [NODE ID=81]
+|   |   |-- EnumDeclaration [NODE ID=71]
+|   |   `-- TypeDeclaration [NODE ID=55]
+|   |-- AnnotationTypeMemberDeclaration [NODE ID=82]
+|   |-- EnumConstantDeclaration [NODE ID=72]
+|   |-- FieldDeclaration [NODE ID=23]
+|   |-- Initializer [NODE ID=28]
+|   `-- MethodDeclaration [NODE ID=31]
+|-- CatchClause [NODE ID=12]
+|-- Comment [ABSTRACT BASE]
+|   |-- BlockComment [NODE ID=64]
+|   |-- Javadoc [NODE ID=29]
+|   `-- LineComment [NODE ID=63]
+|-- CompilationUnit [NODE ID=15]
+|-- Dimension [NODE ID=85] [NOT JLS4]
+|-- Expression [ABSTRACT BASE]
+|   |-- Annotation [ABSTRACT BASE]
+|   |   |-- MarkerAnnotation [NODE ID=78]
+|   |   |-- NormalAnnotation [NODE ID=77]
+|   |   `-- SingleMemberAnnotation [NODE ID=79]
+|   |-- ArrayAccess [NODE ID=2]
+|   |-- ArrayCreation [NODE ID=3]
+|   |-- ArrayInitializer [NODE ID=4]
+|   |-- Assignment [NODE ID=7]
+|   |-- BooleanLiteral [NODE ID=9]
+|   |-- CastExpression [NODE ID=11]
+|   |-- CharacterLiteral [NODE ID=13]
+|   |-- ClassInstanceCreation [NODE ID=14]
+|   |-- ConditionalExpression [NODE ID=16]
+|   |-- FieldAccess [NODE ID=22]
+|   |-- InfixExpression [NODE ID=27]
+|   |-- InstanceofExpression [NODE ID=62]
+|   |-- LambdaExpression [NODE ID=86] [NOT JLS4]
+|   |-- MethodInvocation [NODE ID=32]
+|   |-- MethodReference [ABSTRACT BASE]
+|   |   |-- CreationReference [NODE ID=89] [NOT JLS4]
+|   |   |-- ExpressionMethodReference [NODE ID=90] [NOT JLS4]
+|   |   |-- SuperMethodReference [NODE ID=91] [NOT JLS4]
+|   |   `-- TypeMethodReference [NODE ID=92] [NOT JLS4]
+|   |-- Name [ABSTRACT BASE]
+|   |   |-- QualifiedName [NODE ID=40]
+|   |   `-- SimpleName [NODE ID=42]
+|   |-- NullLiteral [NODE ID=33]
+|   |-- NumberLiteral [NODE ID=34]
+|   |-- ParenthesizedExpression [NODE ID=36]
+|   |-- PostfixExpression [NODE ID=37]
+|   |-- PrefixExpression [NODE ID=38]
+|   |-- StringLiteral [NODE ID=45]
+|   |-- SuperFieldAccess [NODE ID=47]
+|   |-- SuperMethodInvocation [NODE ID=48]
+|   |-- ThisExpression [NODE ID=52]
+|   |-- TypeLiteral [NODE ID=57]
+|   `-- VariableDeclarationExpression [NODE ID=58]
+|-- ImportDeclaration [NODE ID=26]
+|-- MemberRef [NODE ID=67]
+|-- MemberValuePair [NODE ID=80]
+|-- MethodRef [NODE ID=68]
+|-- MethodRefParameter [NODE ID=69]
+|-- Modifier [NODE ID=83]
+|-- PackageDeclaration [NODE ID=35]
+|-- Statement [ABSTRACT BASE]
+|   |-- AssertStatement [NODE ID=6]
+|   |-- Block [NODE ID=8]
+|   |-- BreakStatement [NODE ID=10]
+|   |-- ConstructorInvocation [NODE ID=17]
+|   |-- ContinueStatement [NODE ID=18]
+|   |-- DoStatement [NODE ID=19]
+|   |-- EmptyStatement [NODE ID=20]
+|   |-- EnhancedForStatement [NODE ID=70]
+|   |-- ExpressionStatement [NODE ID=21]
+|   |-- ForStatement [NODE ID=24]
+|   |-- IfStatement [NODE ID=25]
+|   |-- LabeledStatement [NODE ID=30]
+|   |-- ReturnStatement [NODE ID=41]
+|   |-- SuperConstructorInvocation [NODE ID=46]
+|   |-- SwitchCase [NODE ID=49]
+|   |-- SwitchStatement [NODE ID=50]
+|   |-- SynchronizedStatement [NODE ID=51]
+|   |-- ThrowStatement [NODE ID=53]
+|   |-- TryStatement [NODE ID=54]
+|   |-- TypeDeclarationStatement [NODE ID=56]
+|   |-- VariableDeclarationStatement [NODE ID=60]
+|   `-- WhileStatement [NODE ID=61]
+|-- TagElement [NODE ID=65]
+|-- TextElement [NODE ID=66]
+|-- Type [ABSTRACT BASE]
+|   |-- AnnotatableType [ABSTRACT BASE]
+|   |   |-- NameQualifiedType [NODE ID=88] [NOT JLS4]
+|   |   |-- PrimitiveType [NODE ID=39]
+|   |   |-- QualifiedType [NODE ID=75]
+|   |   |-- SimpleType [NODE ID=43]
+|   |   `-- WildcardType [NODE ID=76]
+|   |-- ArrayType [NODE ID=5]
+|   |-- IntersectionType [NODE ID=87] [NOT JLS4]
+|   |-- ParameterizedType [NODE ID=74]
+|   `-- UnionType [NODE ID=84]
+|-- TypeParameter [NODE ID=73]
+`-- VariableDeclaration [ABSTRACT BASE]
+    |-- SingleVariableDeclaration [NODE ID=44]
+    `-- VariableDeclarationFragment [NODE ID=59]
+
+CLASS DETAILS
+=============
+
+CLASS: org.eclipse.jdt.core.dom.ASTNode
+SIMPLE NAME: ASTNode
+KIND: ABSTRACT
+DIRECT SUPERCLASS: NONE
+REGISTERED NODE: NO
+ROLE: INHERITANCE CLASS
+DIRECT CHILDREN: AnonymousClassDeclaration, BodyDeclaration, CatchClause, Comment, CompilationUnit, Dimension, Expression, ImportDeclaration, MemberRef, MemberValuePair, MethodRef, MethodRefParameter, Modifier, PackageDeclaration, Statement, TagElement, TextElement, Type, TypeParameter, VariableDeclaration
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.AbstractTypeDeclaration
+SIMPLE NAME: AbstractTypeDeclaration
+KIND: ABSTRACT
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.BodyDeclaration
+REGISTERED NODE: NO
+ROLE: INHERITANCE CLASS
+DIRECT CHILDREN: AnnotationTypeDeclaration, EnumDeclaration, TypeDeclaration
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.AnnotatableType
+SIMPLE NAME: AnnotatableType
+KIND: ABSTRACT
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Type
+REGISTERED NODE: NO
+ROLE: INHERITANCE CLASS
+DIRECT CHILDREN: NameQualifiedType, PrimitiveType, QualifiedType, SimpleType, WildcardType
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.Annotation
+SIMPLE NAME: Annotation
+KIND: ABSTRACT
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: NO
+ROLE: INHERITANCE CLASS
+DIRECT CHILDREN: MarkerAnnotation, NormalAnnotation, SingleMemberAnnotation
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.AnnotationTypeDeclaration
+SIMPLE NAME: AnnotationTypeDeclaration
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.AbstractTypeDeclaration
+REGISTERED NODE: YES
+NODE TYPE ID: 81
+CONSTANT NAME: ANNOTATION_TYPE_DECLARATION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.AnnotationTypeMemberDeclaration
+SIMPLE NAME: AnnotationTypeMemberDeclaration
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.BodyDeclaration
+REGISTERED NODE: YES
+NODE TYPE ID: 82
+CONSTANT NAME: ANNOTATION_TYPE_MEMBER_DECLARATION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.AnonymousClassDeclaration
+SIMPLE NAME: AnonymousClassDeclaration
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.ASTNode
+REGISTERED NODE: YES
+NODE TYPE ID: 1
+CONSTANT NAME: ANONYMOUS_CLASS_DECLARATION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.ArrayAccess
+SIMPLE NAME: ArrayAccess
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 2
+CONSTANT NAME: ARRAY_ACCESS
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.ArrayCreation
+SIMPLE NAME: ArrayCreation
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 3
+CONSTANT NAME: ARRAY_CREATION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.ArrayInitializer
+SIMPLE NAME: ArrayInitializer
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 4
+CONSTANT NAME: ARRAY_INITIALIZER
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.ArrayType
+SIMPLE NAME: ArrayType
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Type
+REGISTERED NODE: YES
+NODE TYPE ID: 5
+CONSTANT NAME: ARRAY_TYPE
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.AssertStatement
+SIMPLE NAME: AssertStatement
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Statement
+REGISTERED NODE: YES
+NODE TYPE ID: 6
+CONSTANT NAME: ASSERT_STATEMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.Assignment
+SIMPLE NAME: Assignment
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 7
+CONSTANT NAME: ASSIGNMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.Block
+SIMPLE NAME: Block
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Statement
+REGISTERED NODE: YES
+NODE TYPE ID: 8
+CONSTANT NAME: BLOCK
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.BlockComment
+SIMPLE NAME: BlockComment
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Comment
+REGISTERED NODE: YES
+NODE TYPE ID: 64
+CONSTANT NAME: BLOCK_COMMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.BodyDeclaration
+SIMPLE NAME: BodyDeclaration
+KIND: ABSTRACT
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.ASTNode
+REGISTERED NODE: NO
+ROLE: INHERITANCE CLASS
+DIRECT CHILDREN: AbstractTypeDeclaration, AnnotationTypeMemberDeclaration, EnumConstantDeclaration, FieldDeclaration, Initializer, MethodDeclaration
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.BooleanLiteral
+SIMPLE NAME: BooleanLiteral
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 9
+CONSTANT NAME: BOOLEAN_LITERAL
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.BreakStatement
+SIMPLE NAME: BreakStatement
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Statement
+REGISTERED NODE: YES
+NODE TYPE ID: 10
+CONSTANT NAME: BREAK_STATEMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.CastExpression
+SIMPLE NAME: CastExpression
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 11
+CONSTANT NAME: CAST_EXPRESSION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.CatchClause
+SIMPLE NAME: CatchClause
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.ASTNode
+REGISTERED NODE: YES
+NODE TYPE ID: 12
+CONSTANT NAME: CATCH_CLAUSE
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.CharacterLiteral
+SIMPLE NAME: CharacterLiteral
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 13
+CONSTANT NAME: CHARACTER_LITERAL
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.ClassInstanceCreation
+SIMPLE NAME: ClassInstanceCreation
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 14
+CONSTANT NAME: CLASS_INSTANCE_CREATION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.Comment
+SIMPLE NAME: Comment
+KIND: ABSTRACT
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.ASTNode
+REGISTERED NODE: NO
+ROLE: INHERITANCE CLASS
+DIRECT CHILDREN: BlockComment, Javadoc, LineComment
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.CompilationUnit
+SIMPLE NAME: CompilationUnit
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.ASTNode
+REGISTERED NODE: YES
+NODE TYPE ID: 15
+CONSTANT NAME: COMPILATION_UNIT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.ConditionalExpression
+SIMPLE NAME: ConditionalExpression
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 16
+CONSTANT NAME: CONDITIONAL_EXPRESSION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.ConstructorInvocation
+SIMPLE NAME: ConstructorInvocation
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Statement
+REGISTERED NODE: YES
+NODE TYPE ID: 17
+CONSTANT NAME: CONSTRUCTOR_INVOCATION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.ContinueStatement
+SIMPLE NAME: ContinueStatement
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Statement
+REGISTERED NODE: YES
+NODE TYPE ID: 18
+CONSTANT NAME: CONTINUE_STATEMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.CreationReference
+SIMPLE NAME: CreationReference
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.MethodReference
+REGISTERED NODE: YES
+NODE TYPE ID: 89
+CONSTANT NAME: CREATION_REFERENCE
+JLS4 SUPPORT: NOT_SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.Dimension
+SIMPLE NAME: Dimension
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.ASTNode
+REGISTERED NODE: YES
+NODE TYPE ID: 85
+CONSTANT NAME: DIMENSION
+JLS4 SUPPORT: NOT_SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.DoStatement
+SIMPLE NAME: DoStatement
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Statement
+REGISTERED NODE: YES
+NODE TYPE ID: 19
+CONSTANT NAME: DO_STATEMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.EmptyStatement
+SIMPLE NAME: EmptyStatement
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Statement
+REGISTERED NODE: YES
+NODE TYPE ID: 20
+CONSTANT NAME: EMPTY_STATEMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.EnhancedForStatement
+SIMPLE NAME: EnhancedForStatement
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Statement
+REGISTERED NODE: YES
+NODE TYPE ID: 70
+CONSTANT NAME: ENHANCED_FOR_STATEMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.EnumConstantDeclaration
+SIMPLE NAME: EnumConstantDeclaration
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.BodyDeclaration
+REGISTERED NODE: YES
+NODE TYPE ID: 72
+CONSTANT NAME: ENUM_CONSTANT_DECLARATION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.EnumDeclaration
+SIMPLE NAME: EnumDeclaration
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.AbstractTypeDeclaration
+REGISTERED NODE: YES
+NODE TYPE ID: 71
+CONSTANT NAME: ENUM_DECLARATION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.Expression
+SIMPLE NAME: Expression
+KIND: ABSTRACT
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.ASTNode
+REGISTERED NODE: NO
+ROLE: INHERITANCE CLASS
+DIRECT CHILDREN: Annotation, ArrayAccess, ArrayCreation, ArrayInitializer, Assignment, BooleanLiteral, CastExpression, CharacterLiteral, ClassInstanceCreation, ConditionalExpression, FieldAccess, InfixExpression, InstanceofExpression, LambdaExpression, MethodInvocation, MethodReference, Name, NullLiteral, NumberLiteral, ParenthesizedExpression, PostfixExpression, PrefixExpression, StringLiteral, SuperFieldAccess, SuperMethodInvocation, ThisExpression, TypeLiteral, VariableDeclarationExpression
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.ExpressionMethodReference
+SIMPLE NAME: ExpressionMethodReference
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.MethodReference
+REGISTERED NODE: YES
+NODE TYPE ID: 90
+CONSTANT NAME: EXPRESSION_METHOD_REFERENCE
+JLS4 SUPPORT: NOT_SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.ExpressionStatement
+SIMPLE NAME: ExpressionStatement
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Statement
+REGISTERED NODE: YES
+NODE TYPE ID: 21
+CONSTANT NAME: EXPRESSION_STATEMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.FieldAccess
+SIMPLE NAME: FieldAccess
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 22
+CONSTANT NAME: FIELD_ACCESS
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.FieldDeclaration
+SIMPLE NAME: FieldDeclaration
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.BodyDeclaration
+REGISTERED NODE: YES
+NODE TYPE ID: 23
+CONSTANT NAME: FIELD_DECLARATION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.ForStatement
+SIMPLE NAME: ForStatement
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Statement
+REGISTERED NODE: YES
+NODE TYPE ID: 24
+CONSTANT NAME: FOR_STATEMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.IfStatement
+SIMPLE NAME: IfStatement
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Statement
+REGISTERED NODE: YES
+NODE TYPE ID: 25
+CONSTANT NAME: IF_STATEMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.ImportDeclaration
+SIMPLE NAME: ImportDeclaration
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.ASTNode
+REGISTERED NODE: YES
+NODE TYPE ID: 26
+CONSTANT NAME: IMPORT_DECLARATION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.InfixExpression
+SIMPLE NAME: InfixExpression
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 27
+CONSTANT NAME: INFIX_EXPRESSION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.Initializer
+SIMPLE NAME: Initializer
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.BodyDeclaration
+REGISTERED NODE: YES
+NODE TYPE ID: 28
+CONSTANT NAME: INITIALIZER
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.InstanceofExpression
+SIMPLE NAME: InstanceofExpression
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 62
+CONSTANT NAME: INSTANCEOF_EXPRESSION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.IntersectionType
+SIMPLE NAME: IntersectionType
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Type
+REGISTERED NODE: YES
+NODE TYPE ID: 87
+CONSTANT NAME: INTERSECTION_TYPE
+JLS4 SUPPORT: NOT_SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.Javadoc
+SIMPLE NAME: Javadoc
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Comment
+REGISTERED NODE: YES
+NODE TYPE ID: 29
+CONSTANT NAME: JAVADOC
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.LabeledStatement
+SIMPLE NAME: LabeledStatement
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Statement
+REGISTERED NODE: YES
+NODE TYPE ID: 30
+CONSTANT NAME: LABELED_STATEMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.LambdaExpression
+SIMPLE NAME: LambdaExpression
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 86
+CONSTANT NAME: LAMBDA_EXPRESSION
+JLS4 SUPPORT: NOT_SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.LineComment
+SIMPLE NAME: LineComment
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Comment
+REGISTERED NODE: YES
+NODE TYPE ID: 63
+CONSTANT NAME: LINE_COMMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.MarkerAnnotation
+SIMPLE NAME: MarkerAnnotation
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Annotation
+REGISTERED NODE: YES
+NODE TYPE ID: 78
+CONSTANT NAME: MARKER_ANNOTATION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.MemberRef
+SIMPLE NAME: MemberRef
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.ASTNode
+REGISTERED NODE: YES
+NODE TYPE ID: 67
+CONSTANT NAME: MEMBER_REF
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.MemberValuePair
+SIMPLE NAME: MemberValuePair
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.ASTNode
+REGISTERED NODE: YES
+NODE TYPE ID: 80
+CONSTANT NAME: MEMBER_VALUE_PAIR
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+SIMPLE NAME: MethodDeclaration
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.BodyDeclaration
+REGISTERED NODE: YES
+NODE TYPE ID: 31
+CONSTANT NAME: METHOD_DECLARATION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.MethodInvocation
+SIMPLE NAME: MethodInvocation
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 32
+CONSTANT NAME: METHOD_INVOCATION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.MethodRef
+SIMPLE NAME: MethodRef
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.ASTNode
+REGISTERED NODE: YES
+NODE TYPE ID: 68
+CONSTANT NAME: METHOD_REF
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.MethodRefParameter
+SIMPLE NAME: MethodRefParameter
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.ASTNode
+REGISTERED NODE: YES
+NODE TYPE ID: 69
+CONSTANT NAME: METHOD_REF_PARAMETER
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.MethodReference
+SIMPLE NAME: MethodReference
+KIND: ABSTRACT
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: NO
+ROLE: INHERITANCE CLASS
+DIRECT CHILDREN: CreationReference, ExpressionMethodReference, SuperMethodReference, TypeMethodReference
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.Modifier
+SIMPLE NAME: Modifier
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.ASTNode
+REGISTERED NODE: YES
+NODE TYPE ID: 83
+CONSTANT NAME: MODIFIER
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.Name
+SIMPLE NAME: Name
+KIND: ABSTRACT
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: NO
+ROLE: INHERITANCE CLASS
+DIRECT CHILDREN: QualifiedName, SimpleName
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.NameQualifiedType
+SIMPLE NAME: NameQualifiedType
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.AnnotatableType
+REGISTERED NODE: YES
+NODE TYPE ID: 88
+CONSTANT NAME: NAME_QUALIFIED_TYPE
+JLS4 SUPPORT: NOT_SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.NormalAnnotation
+SIMPLE NAME: NormalAnnotation
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Annotation
+REGISTERED NODE: YES
+NODE TYPE ID: 77
+CONSTANT NAME: NORMAL_ANNOTATION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.NullLiteral
+SIMPLE NAME: NullLiteral
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 33
+CONSTANT NAME: NULL_LITERAL
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.NumberLiteral
+SIMPLE NAME: NumberLiteral
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 34
+CONSTANT NAME: NUMBER_LITERAL
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.PackageDeclaration
+SIMPLE NAME: PackageDeclaration
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.ASTNode
+REGISTERED NODE: YES
+NODE TYPE ID: 35
+CONSTANT NAME: PACKAGE_DECLARATION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.ParameterizedType
+SIMPLE NAME: ParameterizedType
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Type
+REGISTERED NODE: YES
+NODE TYPE ID: 74
+CONSTANT NAME: PARAMETERIZED_TYPE
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.ParenthesizedExpression
+SIMPLE NAME: ParenthesizedExpression
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 36
+CONSTANT NAME: PARENTHESIZED_EXPRESSION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.PostfixExpression
+SIMPLE NAME: PostfixExpression
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 37
+CONSTANT NAME: POSTFIX_EXPRESSION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.PrefixExpression
+SIMPLE NAME: PrefixExpression
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 38
+CONSTANT NAME: PREFIX_EXPRESSION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.PrimitiveType
+SIMPLE NAME: PrimitiveType
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.AnnotatableType
+REGISTERED NODE: YES
+NODE TYPE ID: 39
+CONSTANT NAME: PRIMITIVE_TYPE
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.QualifiedName
+SIMPLE NAME: QualifiedName
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Name
+REGISTERED NODE: YES
+NODE TYPE ID: 40
+CONSTANT NAME: QUALIFIED_NAME
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.QualifiedType
+SIMPLE NAME: QualifiedType
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.AnnotatableType
+REGISTERED NODE: YES
+NODE TYPE ID: 75
+CONSTANT NAME: QUALIFIED_TYPE
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.ReturnStatement
+SIMPLE NAME: ReturnStatement
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Statement
+REGISTERED NODE: YES
+NODE TYPE ID: 41
+CONSTANT NAME: RETURN_STATEMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.SimpleName
+SIMPLE NAME: SimpleName
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Name
+REGISTERED NODE: YES
+NODE TYPE ID: 42
+CONSTANT NAME: SIMPLE_NAME
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.SimpleType
+SIMPLE NAME: SimpleType
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.AnnotatableType
+REGISTERED NODE: YES
+NODE TYPE ID: 43
+CONSTANT NAME: SIMPLE_TYPE
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.SingleMemberAnnotation
+SIMPLE NAME: SingleMemberAnnotation
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Annotation
+REGISTERED NODE: YES
+NODE TYPE ID: 79
+CONSTANT NAME: SINGLE_MEMBER_ANNOTATION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+SIMPLE NAME: SingleVariableDeclaration
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.VariableDeclaration
+REGISTERED NODE: YES
+NODE TYPE ID: 44
+CONSTANT NAME: SINGLE_VARIABLE_DECLARATION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.Statement
+SIMPLE NAME: Statement
+KIND: ABSTRACT
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.ASTNode
+REGISTERED NODE: NO
+ROLE: INHERITANCE CLASS
+DIRECT CHILDREN: AssertStatement, Block, BreakStatement, ConstructorInvocation, ContinueStatement, DoStatement, EmptyStatement, EnhancedForStatement, ExpressionStatement, ForStatement, IfStatement, LabeledStatement, ReturnStatement, SuperConstructorInvocation, SwitchCase, SwitchStatement, SynchronizedStatement, ThrowStatement, TryStatement, TypeDeclarationStatement, VariableDeclarationStatement, WhileStatement
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.StringLiteral
+SIMPLE NAME: StringLiteral
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 45
+CONSTANT NAME: STRING_LITERAL
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.SuperConstructorInvocation
+SIMPLE NAME: SuperConstructorInvocation
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Statement
+REGISTERED NODE: YES
+NODE TYPE ID: 46
+CONSTANT NAME: SUPER_CONSTRUCTOR_INVOCATION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.SuperFieldAccess
+SIMPLE NAME: SuperFieldAccess
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 47
+CONSTANT NAME: SUPER_FIELD_ACCESS
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.SuperMethodInvocation
+SIMPLE NAME: SuperMethodInvocation
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 48
+CONSTANT NAME: SUPER_METHOD_INVOCATION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.SuperMethodReference
+SIMPLE NAME: SuperMethodReference
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.MethodReference
+REGISTERED NODE: YES
+NODE TYPE ID: 91
+CONSTANT NAME: SUPER_METHOD_REFERENCE
+JLS4 SUPPORT: NOT_SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.SwitchCase
+SIMPLE NAME: SwitchCase
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Statement
+REGISTERED NODE: YES
+NODE TYPE ID: 49
+CONSTANT NAME: SWITCH_CASE
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.SwitchStatement
+SIMPLE NAME: SwitchStatement
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Statement
+REGISTERED NODE: YES
+NODE TYPE ID: 50
+CONSTANT NAME: SWITCH_STATEMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.SynchronizedStatement
+SIMPLE NAME: SynchronizedStatement
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Statement
+REGISTERED NODE: YES
+NODE TYPE ID: 51
+CONSTANT NAME: SYNCHRONIZED_STATEMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.TagElement
+SIMPLE NAME: TagElement
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.ASTNode
+REGISTERED NODE: YES
+NODE TYPE ID: 65
+CONSTANT NAME: TAG_ELEMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.TextElement
+SIMPLE NAME: TextElement
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.ASTNode
+REGISTERED NODE: YES
+NODE TYPE ID: 66
+CONSTANT NAME: TEXT_ELEMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.ThisExpression
+SIMPLE NAME: ThisExpression
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 52
+CONSTANT NAME: THIS_EXPRESSION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.ThrowStatement
+SIMPLE NAME: ThrowStatement
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Statement
+REGISTERED NODE: YES
+NODE TYPE ID: 53
+CONSTANT NAME: THROW_STATEMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.TryStatement
+SIMPLE NAME: TryStatement
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Statement
+REGISTERED NODE: YES
+NODE TYPE ID: 54
+CONSTANT NAME: TRY_STATEMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.Type
+SIMPLE NAME: Type
+KIND: ABSTRACT
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.ASTNode
+REGISTERED NODE: NO
+ROLE: INHERITANCE CLASS
+DIRECT CHILDREN: AnnotatableType, ArrayType, IntersectionType, ParameterizedType, UnionType
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+SIMPLE NAME: TypeDeclaration
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.AbstractTypeDeclaration
+REGISTERED NODE: YES
+NODE TYPE ID: 55
+CONSTANT NAME: TYPE_DECLARATION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.TypeDeclarationStatement
+SIMPLE NAME: TypeDeclarationStatement
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Statement
+REGISTERED NODE: YES
+NODE TYPE ID: 56
+CONSTANT NAME: TYPE_DECLARATION_STATEMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.TypeLiteral
+SIMPLE NAME: TypeLiteral
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 57
+CONSTANT NAME: TYPE_LITERAL
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.TypeMethodReference
+SIMPLE NAME: TypeMethodReference
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.MethodReference
+REGISTERED NODE: YES
+NODE TYPE ID: 92
+CONSTANT NAME: TYPE_METHOD_REFERENCE
+JLS4 SUPPORT: NOT_SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.TypeParameter
+SIMPLE NAME: TypeParameter
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.ASTNode
+REGISTERED NODE: YES
+NODE TYPE ID: 73
+CONSTANT NAME: TYPE_PARAMETER
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.UnionType
+SIMPLE NAME: UnionType
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Type
+REGISTERED NODE: YES
+NODE TYPE ID: 84
+CONSTANT NAME: UNION_TYPE
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.VariableDeclaration
+SIMPLE NAME: VariableDeclaration
+KIND: ABSTRACT
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.ASTNode
+REGISTERED NODE: NO
+ROLE: INHERITANCE CLASS
+DIRECT CHILDREN: SingleVariableDeclaration, VariableDeclarationFragment
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.VariableDeclarationExpression
+SIMPLE NAME: VariableDeclarationExpression
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Expression
+REGISTERED NODE: YES
+NODE TYPE ID: 58
+CONSTANT NAME: VARIABLE_DECLARATION_EXPRESSION
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.VariableDeclarationFragment
+SIMPLE NAME: VariableDeclarationFragment
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.VariableDeclaration
+REGISTERED NODE: YES
+NODE TYPE ID: 59
+CONSTANT NAME: VARIABLE_DECLARATION_FRAGMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.VariableDeclarationStatement
+SIMPLE NAME: VariableDeclarationStatement
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Statement
+REGISTERED NODE: YES
+NODE TYPE ID: 60
+CONSTANT NAME: VARIABLE_DECLARATION_STATEMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.WhileStatement
+SIMPLE NAME: WhileStatement
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.Statement
+REGISTERED NODE: YES
+NODE TYPE ID: 61
+CONSTANT NAME: WHILE_STATEMENT
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------
+CLASS: org.eclipse.jdt.core.dom.WildcardType
+SIMPLE NAME: WildcardType
+KIND: CONCRETE
+DIRECT SUPERCLASS: org.eclipse.jdt.core.dom.AnnotatableType
+REGISTERED NODE: YES
+NODE TYPE ID: 76
+CONSTANT NAME: WILDCARD_TYPE
+JLS4 SUPPORT: SUPPORTED
+DIRECT CHILDREN: NONE
+----------------------------------------

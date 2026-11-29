@@ -1,0 +1,714 @@
+JDT JAVADOC STRUCTURE TEST
+==========================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+SOURCE CODE
+===========
+/**
+ * Package-level documentation example.
+ * @author ExampleAuthor
+ */
+class DocumentationSample {
+    /**
+     * Field documentation.
+     * Contains a {@code sample} value.
+     */
+    private int value;
+    /**
+     * Adds two numbers.
+     *
+     * This method demonstrates Javadoc structure.
+     * @param first first operand
+     * @param second second operand
+     * @return the calculated result
+     * @throws IllegalArgumentException if input is invalid
+     * @see #value
+     * @see #helper(int)
+     */
+    public int add(int first, int second) {
+        return first + second;
+    }
+    /**
+     * Demonstrates a qualified member reference.
+     * @see DocumentationSample#value
+     */
+    public void inspect() {
+        // ordinary line comment
+    }
+    /**
+     * Helper method.
+     * @param input input number
+     */
+    private void helper(int input) {}
+    /**
+     * Generic documentation example.
+     * @param items input items
+     * @return number of items
+     */
+    public <T> int count(T... items) {
+        return items.length;
+    }
+}
+
+
+PARSER DIAGNOSTICS
+==================
+NO DIAGNOSTICS
+ERRORS: 0
+WARNINGS: 0
+
+DECLARATION JAVADOC ASSOCIATION
+===============================
+
+DECLARATION: TYPE
+SOURCE: TypeDeclaration
+HAS JAVADOC: true
+JAVADOC START: 0
+JAVADOC LENGTH: 72
+JAVADOC SOURCE:
+/** 
+ * Package-level documentation example.
+ * @author ExampleAuthor
+ */
+
+
+DECLARATION: FIELD
+SOURCE: FieldDeclaration
+HAS JAVADOC: true
+JAVADOC START: 105
+JAVADOC LENGTH: 79
+JAVADOC SOURCE:
+/** 
+ * Field documentation. Contains a  {@code sample} value.
+ */
+
+
+DECLARATION: METHOD
+SOURCE: MethodDeclaration
+HAS JAVADOC: true
+JAVADOC START: 212
+JAVADOC LENGTH: 305
+JAVADOC SOURCE:
+/** 
+ * Adds two numbers. This method demonstrates Javadoc structure.
+ * @param first first operand
+ * @param second second operand
+ * @return the calculated result
+ * @throws IllegalArgumentException if input is invalid
+ * @see #value
+ * @see #helper(int)
+ */
+
+
+DECLARATION: METHOD
+SOURCE: MethodDeclaration
+HAS JAVADOC: true
+JAVADOC START: 603
+JAVADOC LENGTH: 99
+JAVADOC SOURCE:
+/** 
+ * Demonstrates a qualified member reference.
+ * @see DocumentationSample#value
+ */
+
+
+DECLARATION: METHOD
+SOURCE: MethodDeclaration
+HAS JAVADOC: true
+JAVADOC START: 774
+JAVADOC LENGTH: 66
+JAVADOC SOURCE:
+/** 
+ * Helper method.
+ * @param input input number
+ */
+
+
+DECLARATION: METHOD
+SOURCE: MethodDeclaration
+HAS JAVADOC: true
+JAVADOC START: 883
+JAVADOC LENGTH: 112
+JAVADOC SOURCE:
+/** 
+ * Generic documentation example.
+ * @param items input items
+ * @return number of items
+ */
+
+
+JAVADOC NODE OCCURRENCES
+========================
+
+JAVADOC
+NODE CLASS: Javadoc
+SOURCE: /** 
+ * Package-level documentation example.
+ * @author ExampleAuthor
+ */
+PARENT: TypeDeclaration
+STRUCTURAL LOCATION: javadoc
+START POSITION: 0
+LENGTH: 72
+
+TAG ELEMENT
+NODE CLASS: TagElement
+SOURCE: * Package-level documentation example.
+PARENT: Javadoc
+STRUCTURAL LOCATION: tags
+START POSITION: 7
+LENGTH: 36
+TAG NAME: NONE
+FRAGMENT COUNT: 1
+FRAGMENT 1: TextElement | Package-level documentation example.
+
+TEXT ELEMENT
+NODE CLASS: TextElement
+SOURCE: Package-level documentation example.
+PARENT: TagElement
+STRUCTURAL LOCATION: fragments
+START POSITION: 7
+LENGTH: 36
+TEXT: Package-level documentation example.
+
+TAG ELEMENT
+NODE CLASS: TagElement
+SOURCE: * @author ExampleAuthor
+PARENT: Javadoc
+STRUCTURAL LOCATION: tags
+START POSITION: 47
+LENGTH: 21
+TAG NAME: @author
+FRAGMENT COUNT: 1
+FRAGMENT 1: TextElement | ExampleAuthor
+
+TEXT ELEMENT
+NODE CLASS: TextElement
+SOURCE: ExampleAuthor
+PARENT: TagElement
+STRUCTURAL LOCATION: fragments
+START POSITION: 54
+LENGTH: 14
+TEXT:  ExampleAuthor
+
+JAVADOC
+NODE CLASS: Javadoc
+SOURCE: /** 
+ * Field documentation. Contains a  {@code sample} value.
+ */
+PARENT: FieldDeclaration
+STRUCTURAL LOCATION: javadoc
+START POSITION: 105
+LENGTH: 79
+
+TAG ELEMENT
+NODE CLASS: TagElement
+SOURCE: * Field documentation. Contains a  {@code sample} value.
+PARENT: Javadoc
+STRUCTURAL LOCATION: tags
+START POSITION: 116
+LENGTH: 60
+TAG NAME: NONE
+FRAGMENT COUNT: 4
+FRAGMENT 1: TextElement | Field documentation.
+FRAGMENT 2: TextElement | Contains a
+FRAGMENT 3: TagElement | {@code sample}
+FRAGMENT 4: TextElement | value.
+
+TEXT ELEMENT
+NODE CLASS: TextElement
+SOURCE: Field documentation.
+PARENT: TagElement
+STRUCTURAL LOCATION: fragments
+START POSITION: 116
+LENGTH: 20
+TEXT: Field documentation.
+
+TEXT ELEMENT
+NODE CLASS: TextElement
+SOURCE: Contains a
+PARENT: TagElement
+STRUCTURAL LOCATION: fragments
+START POSITION: 144
+LENGTH: 11
+TEXT: Contains a 
+
+TAG ELEMENT
+NODE CLASS: TagElement
+SOURCE: {@code sample}
+PARENT: TagElement
+STRUCTURAL LOCATION: fragments
+START POSITION: 155
+LENGTH: 14
+TAG NAME: @code
+FRAGMENT COUNT: 1
+FRAGMENT 1: TextElement | sample
+
+TEXT ELEMENT
+NODE CLASS: TextElement
+SOURCE: sample
+PARENT: TagElement
+STRUCTURAL LOCATION: fragments
+START POSITION: 161
+LENGTH: 7
+TEXT:  sample
+
+TEXT ELEMENT
+NODE CLASS: TextElement
+SOURCE: value.
+PARENT: TagElement
+STRUCTURAL LOCATION: fragments
+START POSITION: 169
+LENGTH: 7
+TEXT:  value.
+
+JAVADOC
+NODE CLASS: Javadoc
+SOURCE: /** 
+ * Adds two numbers. This method demonstrates Javadoc structure.
+ * @param first first operand
+ * @param second second operand
+ * @return the calculated result
+ * @throws IllegalArgumentException if input is invalid
+ * @see #value
+ * @see #helper(int)
+ */
+PARENT: MethodDeclaration
+STRUCTURAL LOCATION: javadoc
+START POSITION: 212
+LENGTH: 305
+
+TAG ELEMENT
+NODE CLASS: TagElement
+SOURCE: * Adds two numbers. This method demonstrates Javadoc structure.
+PARENT: Javadoc
+STRUCTURAL LOCATION: tags
+START POSITION: 223
+LENGTH: 75
+TAG NAME: NONE
+FRAGMENT COUNT: 2
+FRAGMENT 1: TextElement | Adds two numbers.
+FRAGMENT 2: TextElement | This method demonstrates Javadoc structure.
+
+TEXT ELEMENT
+NODE CLASS: TextElement
+SOURCE: Adds two numbers.
+PARENT: TagElement
+STRUCTURAL LOCATION: fragments
+START POSITION: 223
+LENGTH: 17
+TEXT: Adds two numbers.
+
+TEXT ELEMENT
+NODE CLASS: TextElement
+SOURCE: This method demonstrates Javadoc structure.
+PARENT: TagElement
+STRUCTURAL LOCATION: fragments
+START POSITION: 255
+LENGTH: 43
+TEXT: This method demonstrates Javadoc structure.
+
+TAG ELEMENT
+NODE CLASS: TagElement
+SOURCE: * @param first first operand
+PARENT: Javadoc
+STRUCTURAL LOCATION: tags
+START POSITION: 306
+LENGTH: 26
+TAG NAME: @param
+FRAGMENT COUNT: 2
+FRAGMENT 1: SimpleName | first
+FRAGMENT 2: TextElement | first operand
+
+TEXT ELEMENT
+NODE CLASS: TextElement
+SOURCE: first operand
+PARENT: TagElement
+STRUCTURAL LOCATION: fragments
+START POSITION: 318
+LENGTH: 14
+TEXT:  first operand
+
+TAG ELEMENT
+NODE CLASS: TagElement
+SOURCE: * @param second second operand
+PARENT: Javadoc
+STRUCTURAL LOCATION: tags
+START POSITION: 340
+LENGTH: 28
+TAG NAME: @param
+FRAGMENT COUNT: 2
+FRAGMENT 1: SimpleName | second
+FRAGMENT 2: TextElement | second operand
+
+TEXT ELEMENT
+NODE CLASS: TextElement
+SOURCE: second operand
+PARENT: TagElement
+STRUCTURAL LOCATION: fragments
+START POSITION: 353
+LENGTH: 15
+TEXT:  second operand
+
+TAG ELEMENT
+NODE CLASS: TagElement
+SOURCE: * @return the calculated result
+PARENT: Javadoc
+STRUCTURAL LOCATION: tags
+START POSITION: 376
+LENGTH: 29
+TAG NAME: @return
+FRAGMENT COUNT: 1
+FRAGMENT 1: TextElement | the calculated result
+
+TEXT ELEMENT
+NODE CLASS: TextElement
+SOURCE: the calculated result
+PARENT: TagElement
+STRUCTURAL LOCATION: fragments
+START POSITION: 383
+LENGTH: 22
+TEXT:  the calculated result
+
+TAG ELEMENT
+NODE CLASS: TagElement
+SOURCE: * @throws IllegalArgumentException if input is invalid
+PARENT: Javadoc
+STRUCTURAL LOCATION: tags
+START POSITION: 413
+LENGTH: 52
+TAG NAME: @throws
+FRAGMENT COUNT: 2
+FRAGMENT 1: SimpleName | IllegalArgumentException
+FRAGMENT 2: TextElement | if input is invalid
+
+TEXT ELEMENT
+NODE CLASS: TextElement
+SOURCE: if input is invalid
+PARENT: TagElement
+STRUCTURAL LOCATION: fragments
+START POSITION: 445
+LENGTH: 20
+TEXT:  if input is invalid
+
+TAG ELEMENT
+NODE CLASS: TagElement
+SOURCE: * @see #value
+PARENT: Javadoc
+STRUCTURAL LOCATION: tags
+START POSITION: 473
+LENGTH: 11
+TAG NAME: @see
+FRAGMENT COUNT: 1
+FRAGMENT 1: MemberRef | #value
+
+MEMBER REFERENCE
+NODE CLASS: MemberRef
+SOURCE: #value
+PARENT: TagElement
+STRUCTURAL LOCATION: fragments
+START POSITION: 478
+LENGTH: 6
+NAME: value
+QUALIFIER: NONE
+
+TAG ELEMENT
+NODE CLASS: TagElement
+SOURCE: * @see #helper(int)
+PARENT: Javadoc
+STRUCTURAL LOCATION: tags
+START POSITION: 492
+LENGTH: 17
+TAG NAME: @see
+FRAGMENT COUNT: 1
+FRAGMENT 1: MethodRef | #helper(int)
+
+METHOD REFERENCE
+NODE CLASS: MethodRef
+SOURCE: #helper(int)
+PARENT: TagElement
+STRUCTURAL LOCATION: fragments
+START POSITION: 497
+LENGTH: 12
+NAME: helper
+QUALIFIER: NONE
+PARAMETER COUNT: 1
+
+METHOD REFERENCE PARAMETER
+NODE CLASS: MethodRefParameter
+SOURCE: int
+PARENT: MethodRef
+STRUCTURAL LOCATION: parameters
+START POSITION: 505
+LENGTH: 3
+TYPE: int
+NAME: NONE
+IS VARARGS: false
+
+JAVADOC
+NODE CLASS: Javadoc
+SOURCE: /** 
+ * Demonstrates a qualified member reference.
+ * @see DocumentationSample#value
+ */
+PARENT: MethodDeclaration
+STRUCTURAL LOCATION: javadoc
+START POSITION: 603
+LENGTH: 99
+
+TAG ELEMENT
+NODE CLASS: TagElement
+SOURCE: * Demonstrates a qualified member reference.
+PARENT: Javadoc
+STRUCTURAL LOCATION: tags
+START POSITION: 614
+LENGTH: 42
+TAG NAME: NONE
+FRAGMENT COUNT: 1
+FRAGMENT 1: TextElement | Demonstrates a qualified member reference.
+
+TEXT ELEMENT
+NODE CLASS: TextElement
+SOURCE: Demonstrates a qualified member reference.
+PARENT: TagElement
+STRUCTURAL LOCATION: fragments
+START POSITION: 614
+LENGTH: 42
+TEXT: Demonstrates a qualified member reference.
+
+TAG ELEMENT
+NODE CLASS: TagElement
+SOURCE: * @see DocumentationSample#value
+PARENT: Javadoc
+STRUCTURAL LOCATION: tags
+START POSITION: 664
+LENGTH: 30
+TAG NAME: @see
+FRAGMENT COUNT: 1
+FRAGMENT 1: MemberRef | DocumentationSample#value
+
+MEMBER REFERENCE
+NODE CLASS: MemberRef
+SOURCE: DocumentationSample#value
+PARENT: TagElement
+STRUCTURAL LOCATION: fragments
+START POSITION: 669
+LENGTH: 25
+NAME: value
+QUALIFIER: DocumentationSample
+
+JAVADOC
+NODE CLASS: Javadoc
+SOURCE: /** 
+ * Helper method.
+ * @param input input number
+ */
+PARENT: MethodDeclaration
+STRUCTURAL LOCATION: javadoc
+START POSITION: 774
+LENGTH: 66
+
+TAG ELEMENT
+NODE CLASS: TagElement
+SOURCE: * Helper method.
+PARENT: Javadoc
+STRUCTURAL LOCATION: tags
+START POSITION: 785
+LENGTH: 14
+TAG NAME: NONE
+FRAGMENT COUNT: 1
+FRAGMENT 1: TextElement | Helper method.
+
+TEXT ELEMENT
+NODE CLASS: TextElement
+SOURCE: Helper method.
+PARENT: TagElement
+STRUCTURAL LOCATION: fragments
+START POSITION: 785
+LENGTH: 14
+TEXT: Helper method.
+
+TAG ELEMENT
+NODE CLASS: TagElement
+SOURCE: * @param input input number
+PARENT: Javadoc
+STRUCTURAL LOCATION: tags
+START POSITION: 807
+LENGTH: 25
+TAG NAME: @param
+FRAGMENT COUNT: 2
+FRAGMENT 1: SimpleName | input
+FRAGMENT 2: TextElement | input number
+
+TEXT ELEMENT
+NODE CLASS: TextElement
+SOURCE: input number
+PARENT: TagElement
+STRUCTURAL LOCATION: fragments
+START POSITION: 819
+LENGTH: 13
+TEXT:  input number
+
+JAVADOC
+NODE CLASS: Javadoc
+SOURCE: /** 
+ * Generic documentation example.
+ * @param items input items
+ * @return number of items
+ */
+PARENT: MethodDeclaration
+STRUCTURAL LOCATION: javadoc
+START POSITION: 883
+LENGTH: 112
+
+TAG ELEMENT
+NODE CLASS: TagElement
+SOURCE: * Generic documentation example.
+PARENT: Javadoc
+STRUCTURAL LOCATION: tags
+START POSITION: 894
+LENGTH: 30
+TAG NAME: NONE
+FRAGMENT COUNT: 1
+FRAGMENT 1: TextElement | Generic documentation example.
+
+TEXT ELEMENT
+NODE CLASS: TextElement
+SOURCE: Generic documentation example.
+PARENT: TagElement
+STRUCTURAL LOCATION: fragments
+START POSITION: 894
+LENGTH: 30
+TEXT: Generic documentation example.
+
+TAG ELEMENT
+NODE CLASS: TagElement
+SOURCE: * @param items input items
+PARENT: Javadoc
+STRUCTURAL LOCATION: tags
+START POSITION: 932
+LENGTH: 24
+TAG NAME: @param
+FRAGMENT COUNT: 2
+FRAGMENT 1: SimpleName | items
+FRAGMENT 2: TextElement | input items
+
+TEXT ELEMENT
+NODE CLASS: TextElement
+SOURCE: input items
+PARENT: TagElement
+STRUCTURAL LOCATION: fragments
+START POSITION: 944
+LENGTH: 12
+TEXT:  input items
+
+TAG ELEMENT
+NODE CLASS: TagElement
+SOURCE: * @return number of items
+PARENT: Javadoc
+STRUCTURAL LOCATION: tags
+START POSITION: 964
+LENGTH: 23
+TAG NAME: @return
+FRAGMENT COUNT: 1
+FRAGMENT 1: TextElement | number of items
+
+TEXT ELEMENT
+NODE CLASS: TextElement
+SOURCE: number of items
+PARENT: TagElement
+STRUCTURAL LOCATION: fragments
+START POSITION: 971
+LENGTH: 16
+TEXT:  number of items
+
+STRUCTURAL PROPERTY CATALOG
+============================
+
+NODE CLASS: Javadoc
+PROPERTY COUNT: 1
+--------------------------------
+PROPERTY ID: tags
+PROPERTY CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: TagElement
+
+NODE CLASS: TagElement
+PROPERTY COUNT: 2
+--------------------------------
+PROPERTY ID: tagName
+PROPERTY CLASS: SimplePropertyDescriptor
+VALUE TYPE: String
+--------------------------------
+PROPERTY ID: fragments
+PROPERTY CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: IDocElement
+
+NODE CLASS: TextElement
+PROPERTY COUNT: 1
+--------------------------------
+PROPERTY ID: text
+PROPERTY CLASS: SimplePropertyDescriptor
+VALUE TYPE: String
+
+NODE CLASS: MemberRef
+PROPERTY COUNT: 2
+--------------------------------
+PROPERTY ID: qualifier
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Name
+MANDATORY: false
+--------------------------------
+PROPERTY ID: name
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: SimpleName
+MANDATORY: true
+
+NODE CLASS: MethodRef
+PROPERTY COUNT: 3
+--------------------------------
+PROPERTY ID: qualifier
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Name
+MANDATORY: false
+--------------------------------
+PROPERTY ID: name
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: SimpleName
+MANDATORY: true
+--------------------------------
+PROPERTY ID: parameters
+PROPERTY CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: MethodRefParameter
+
+NODE CLASS: MethodRefParameter
+PROPERTY COUNT: 3
+--------------------------------
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Type
+MANDATORY: true
+--------------------------------
+PROPERTY ID: varargs
+PROPERTY CLASS: SimplePropertyDescriptor
+VALUE TYPE: boolean
+--------------------------------
+PROPERTY ID: name
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: SimpleName
+MANDATORY: false
+
+FINAL SUMMARY
+=============
+JAVADOC COUNT: 6
+TAG ELEMENT COUNT: 18
+TEXT ELEMENT COUNT: 18
+MEMBER REF COUNT: 2
+METHOD REF COUNT: 1
+METHOD REF PARAMETER COUNT: 1
+DECLARATION COUNT: 6
+DECLARATIONS WITH JAVADOC: 6
+INSPECTED NODE CLASSES: 6
+
+TEST COMPLETED

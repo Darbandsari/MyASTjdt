@@ -1,0 +1,630 @@
+JDT METHOD INVOCATION TEST
+=========================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+PURPOSE
+-------
+1. Identify MethodInvocation nodes.
+2. Identify SuperMethodInvocation nodes.
+3. Inspect receiver expressions.
+4. Inspect method names.
+5. Inspect method arguments.
+6. Inspect explicit type arguments.
+7. Inspect parent and property positions.
+8. Compare ordinary and super method calls.
+
+IMPORTANT
+---------
+MethodInvocation and SuperMethodInvocation are different AST node types.
+Parser results do not establish semantic bindings.
+
+
+----------------------------------------
+TEST: 01 - SIMPLE METHOD INVOCATION
+----------------------------------------
+SOURCE:
+class Sample {
+    void method() {}
+    void test() {
+        method();
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+AST NODE DETAILS
+----------------
+
+NODE TYPE: MethodInvocation
+TEXT: method()
+START POSITION: 62
+LENGTH: 8
+PARENT: ExpressionStatement
+PARENT PROPERTY: expression
+METHOD INVOCATION DETAILS
+EXPRESSION: null
+METHOD NAME: method
+TYPE ARGUMENT COUNT: 0
+ARGUMENT COUNT: 0
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: null
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : method
+  PROPERTY ID: arguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+
+----------------------------------------
+TEST: 02 - OBJECT METHOD INVOCATION
+----------------------------------------
+SOURCE:
+class Sample {
+    void test(Sample object) {
+        object.method();
+    }
+    void method() {}
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+AST NODE DETAILS
+----------------
+
+NODE TYPE: MethodInvocation
+TEXT: object.method()
+START POSITION: 54
+LENGTH: 15
+PARENT: ExpressionStatement
+PARENT PROPERTY: expression
+METHOD INVOCATION DETAILS
+EXPRESSION TYPE: SimpleName
+EXPRESSION: object
+METHOD NAME: method
+TYPE ARGUMENT COUNT: 0
+ARGUMENT COUNT: 0
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : object
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : method
+  PROPERTY ID: arguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+
+----------------------------------------
+TEST: 03 - THIS METHOD INVOCATION
+----------------------------------------
+SOURCE:
+class Sample {
+    void method() {}
+    void test() {
+        this.method();
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+AST NODE DETAILS
+----------------
+
+NODE TYPE: MethodInvocation
+TEXT: this.method()
+START POSITION: 62
+LENGTH: 13
+PARENT: ExpressionStatement
+PARENT PROPERTY: expression
+METHOD INVOCATION DETAILS
+EXPRESSION TYPE: ThisExpression
+EXPRESSION: this
+METHOD NAME: method
+TYPE ARGUMENT COUNT: 0
+ARGUMENT COUNT: 0
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: ThisExpression : this
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : method
+  PROPERTY ID: arguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+
+----------------------------------------
+TEST: 04 - SUPER METHOD INVOCATION
+----------------------------------------
+SOURCE:
+class Parent {
+    void method() {}
+}
+class Sample extends Parent {
+    void test() {
+        super.method();
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+AST NODE DETAILS
+----------------
+
+NODE TYPE: SuperMethodInvocation
+TEXT: super.method()
+START POSITION: 94
+LENGTH: 14
+PARENT: ExpressionStatement
+PARENT PROPERTY: expression
+SUPER METHOD INVOCATION DETAILS
+QUALIFIER: null
+METHOD NAME: method
+TYPE ARGUMENT COUNT: 0
+ARGUMENT COUNT: 0
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: qualifier
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: null
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : method
+  PROPERTY ID: arguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+
+----------------------------------------
+TEST: 05 - TYPE QUALIFIED METHOD INVOCATION
+----------------------------------------
+SOURCE:
+class Outer {
+    static void staticMethod() {}
+}
+class Sample {
+    void test() {
+        Outer.staticMethod();
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+AST NODE DETAILS
+----------------
+
+NODE TYPE: MethodInvocation
+TEXT: Outer.staticMethod()
+START POSITION: 91
+LENGTH: 20
+PARENT: ExpressionStatement
+PARENT PROPERTY: expression
+METHOD INVOCATION DETAILS
+EXPRESSION TYPE: SimpleName
+EXPRESSION: Outer
+METHOD NAME: staticMethod
+TYPE ARGUMENT COUNT: 0
+ARGUMENT COUNT: 0
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : Outer
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : staticMethod
+  PROPERTY ID: arguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+
+----------------------------------------
+TEST: 06 - METHOD INVOCATION WITH ARGUMENTS
+----------------------------------------
+SOURCE:
+class Sample {
+    void method(int a, String b) {}
+    void test() {
+        method(10, "hello");
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+AST NODE DETAILS
+----------------
+
+NODE TYPE: MethodInvocation
+TEXT: method(10,"hello")
+START POSITION: 77
+LENGTH: 19
+PARENT: ExpressionStatement
+PARENT PROPERTY: expression
+METHOD INVOCATION DETAILS
+EXPRESSION: null
+METHOD NAME: method
+TYPE ARGUMENT COUNT: 0
+ARGUMENT COUNT: 2
+  ARGUMENT [0]: NumberLiteral : 10
+  ARGUMENT [1]: StringLiteral : "hello"
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: null
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : method
+  PROPERTY ID: arguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 2
+    [0] NumberLiteral : 10
+    [1] StringLiteral : "hello"
+
+----------------------------------------
+TEST: 07 - METHOD INVOCATION WITH MULTIPLE ARGUMENTS
+----------------------------------------
+SOURCE:
+class Sample {
+    void method(int a, int b, int c) {}
+    void test() {
+        method(1, 2, 3);
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+AST NODE DETAILS
+----------------
+
+NODE TYPE: MethodInvocation
+TEXT: method(1,2,3)
+START POSITION: 81
+LENGTH: 15
+PARENT: ExpressionStatement
+PARENT PROPERTY: expression
+METHOD INVOCATION DETAILS
+EXPRESSION: null
+METHOD NAME: method
+TYPE ARGUMENT COUNT: 0
+ARGUMENT COUNT: 3
+  ARGUMENT [0]: NumberLiteral : 1
+  ARGUMENT [1]: NumberLiteral : 2
+  ARGUMENT [2]: NumberLiteral : 3
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: null
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : method
+  PROPERTY ID: arguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 3
+    [0] NumberLiteral : 1
+    [1] NumberLiteral : 2
+    [2] NumberLiteral : 3
+
+----------------------------------------
+TEST: 08 - NESTED QUALIFIED RECEIVER
+----------------------------------------
+SOURCE:
+class Sample {
+    void test(Container object) {
+        object.inner.method();
+    }
+}
+class Container {
+    Inner inner;
+}
+class Inner {
+    void method() {}
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+AST NODE DETAILS
+----------------
+
+NODE TYPE: MethodInvocation
+TEXT: object.inner.method()
+START POSITION: 57
+LENGTH: 21
+PARENT: ExpressionStatement
+PARENT PROPERTY: expression
+METHOD INVOCATION DETAILS
+EXPRESSION TYPE: QualifiedName
+EXPRESSION: object.inner
+METHOD NAME: method
+TYPE ARGUMENT COUNT: 0
+ARGUMENT COUNT: 0
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: QualifiedName : object.inner
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : method
+  PROPERTY ID: arguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+
+----------------------------------------
+TEST: 09 - METHOD INVOCATION AS RECEIVER
+----------------------------------------
+SOURCE:
+class Sample {
+    Sample getObject() {
+        return this;
+    }
+    void method() {}
+    void test() {
+        getObject().method();
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+AST NODE DETAILS
+----------------
+
+NODE TYPE: MethodInvocation
+TEXT: getObject().method()
+START POSITION: 114
+LENGTH: 20
+PARENT: ExpressionStatement
+PARENT PROPERTY: expression
+METHOD INVOCATION DETAILS
+EXPRESSION TYPE: MethodInvocation
+EXPRESSION: getObject()
+METHOD NAME: method
+TYPE ARGUMENT COUNT: 0
+ARGUMENT COUNT: 0
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: MethodInvocation : getObject()
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : method
+  PROPERTY ID: arguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+
+NODE TYPE: MethodInvocation
+TEXT: getObject()
+START POSITION: 114
+LENGTH: 11
+PARENT: MethodInvocation
+PARENT PROPERTY: expression
+METHOD INVOCATION DETAILS
+EXPRESSION: null
+METHOD NAME: getObject
+TYPE ARGUMENT COUNT: 0
+ARGUMENT COUNT: 0
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: null
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : getObject
+  PROPERTY ID: arguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+
+----------------------------------------
+TEST: 10 - OBJECT CREATION AS RECEIVER
+----------------------------------------
+SOURCE:
+class Sample {
+    void method() {}
+    void test() {
+        new Sample().method();
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+AST NODE DETAILS
+----------------
+
+NODE TYPE: MethodInvocation
+TEXT: new Sample().method()
+START POSITION: 62
+LENGTH: 21
+PARENT: ExpressionStatement
+PARENT PROPERTY: expression
+METHOD INVOCATION DETAILS
+EXPRESSION TYPE: ClassInstanceCreation
+EXPRESSION: new Sample()
+METHOD NAME: method
+TYPE ARGUMENT COUNT: 0
+ARGUMENT COUNT: 0
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: ClassInstanceCreation : new Sample()
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : method
+  PROPERTY ID: arguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+
+----------------------------------------
+TEST: 11 - METHOD INVOCATION WITH TYPE ARGUMENT
+----------------------------------------
+SOURCE:
+class Sample {
+    <T> void method() {}
+    void test() {
+        this.<String>method();
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+AST NODE DETAILS
+----------------
+
+NODE TYPE: MethodInvocation
+TEXT: this.<String>method()
+START POSITION: 66
+LENGTH: 21
+PARENT: ExpressionStatement
+PARENT PROPERTY: expression
+METHOD INVOCATION DETAILS
+EXPRESSION TYPE: ThisExpression
+EXPRESSION: this
+METHOD NAME: method
+TYPE ARGUMENT COUNT: 1
+  TYPE ARGUMENT [0]: SimpleType : String
+ARGUMENT COUNT: 0
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: expression
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: ThisExpression : this
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 1
+    [0] SimpleType : String
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : method
+  PROPERTY ID: arguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+
+----------------------------------------
+TEST: 12 - QUALIFIED SUPER METHOD INVOCATION
+----------------------------------------
+SOURCE:
+class Parent {
+    void method() {}
+}
+class Outer extends Parent {
+    class Inner {
+        void test() {
+            Outer.super.method();
+        }
+    }
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+TEST RESULT: PASS
+
+AST NODE DETAILS
+----------------
+
+NODE TYPE: SuperMethodInvocation
+TEXT: Outer.super.method()
+START POSITION: 119
+LENGTH: 20
+PARENT: ExpressionStatement
+PARENT PROPERTY: expression
+SUPER METHOD INVOCATION DETAILS
+QUALIFIER TYPE: SimpleName
+QUALIFIER: Outer
+METHOD NAME: method
+TYPE ARGUMENT COUNT: 0
+ARGUMENT COUNT: 0
+STRUCTURAL PROPERTIES:
+  PROPERTY ID: qualifier
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : Outer
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+  PROPERTY ID: name
+  PROPERTY CLASS: ChildPropertyDescriptor
+  CHILD: SimpleName : method
+  PROPERTY ID: arguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+  CHILD COUNT: 0
+
+
+NODE COUNT SUMMARY
+==================
+MethodInvocation: 11
+SuperMethodInvocation: 2
+TOTAL INVOCATION NODES: 13
+
+
+FINAL SUMMARY
+=============
+TOTAL TESTS: 12
+PASSED: 12
+FAILED: 0
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+END OF REPORT

@@ -1,0 +1,546 @@
+JDT ANNOTATION STRUCTURE TEST
+============================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+SOURCE CODE
+===========
+enum Mode { FAST, SLOW }
+@interface Marker {}
+@interface Single {
+    String value();
+}
+@interface Nested {
+    String value();
+}
+@interface Normal {
+    String name() default "";
+    int count() default 0;
+    boolean enabled() default false;
+    Class<?> type() default String.class;
+    Mode mode() default Mode.FAST;
+    int[] values() default {1, 2, 3};
+    Nested nested() default @Nested("default");
+}
+@Marker
+class AnnotationSample {
+    @Single("field")
+    int value;
+    @Normal(
+        name = "demo",
+        count = 7,
+        enabled = true,
+        type = String.class,
+        mode = Mode.FAST,
+        values = {1, 2, 3},
+        nested = @Nested("inside")
+    )
+    void test(@Marker String input) {
+        @Marker int local = 1;
+    }
+    @Marker
+    AnnotationSample() {}
+}
+
+
+PARSER DIAGNOSTICS
+==================
+NO DIAGNOSTICS
+ERRORS: 0
+WARNINGS: 0
+
+ANNOTATION NODE OCCURRENCES
+===========================
+
+ANNOTATION TYPE DECLARATION
+NODE CLASS: AnnotationTypeDeclaration
+SOURCE: @interface Marker {}
+PARENT: CompilationUnit
+STRUCTURAL LOCATION: types
+START POSITION: 25
+LENGTH: 20
+
+ANNOTATION TYPE DECLARATION
+NODE CLASS: AnnotationTypeDeclaration
+SOURCE: @interface Single {String value();
+}
+PARENT: CompilationUnit
+STRUCTURAL LOCATION: types
+START POSITION: 46
+LENGTH: 41
+
+ANNOTATION TYPE MEMBER
+NODE CLASS: AnnotationTypeMemberDeclaration
+SOURCE: String value();
+PARENT: AnnotationTypeDeclaration
+STRUCTURAL LOCATION: bodyDeclarations
+START POSITION: 70
+LENGTH: 15
+
+ANNOTATION TYPE DECLARATION
+NODE CLASS: AnnotationTypeDeclaration
+SOURCE: @interface Nested {String value();
+}
+PARENT: CompilationUnit
+STRUCTURAL LOCATION: types
+START POSITION: 88
+LENGTH: 41
+
+ANNOTATION TYPE MEMBER
+NODE CLASS: AnnotationTypeMemberDeclaration
+SOURCE: String value();
+PARENT: AnnotationTypeDeclaration
+STRUCTURAL LOCATION: bodyDeclarations
+START POSITION: 112
+LENGTH: 15
+
+ANNOTATION TYPE DECLARATION
+NODE CLASS: AnnotationTypeDeclaration
+SOURCE: @interface Normal {String name() default "";
+int count() default 0;
+boolean enabled() default false;
+Class<?> type() default String.class;
+Mode mode() default Mode.FAST;
+int[] values() default {1,2,3};
+Nested nested() default @Nested("default");
+}
+PARENT: CompilationUnit
+STRUCTURAL LOCATION: types
+START POSITION: 130
+LENGTH: 278
+
+ANNOTATION TYPE MEMBER
+NODE CLASS: AnnotationTypeMemberDeclaration
+SOURCE: String name() default "";
+PARENT: AnnotationTypeDeclaration
+STRUCTURAL LOCATION: bodyDeclarations
+START POSITION: 154
+LENGTH: 25
+
+ANNOTATION TYPE MEMBER
+NODE CLASS: AnnotationTypeMemberDeclaration
+SOURCE: int count() default 0;
+PARENT: AnnotationTypeDeclaration
+STRUCTURAL LOCATION: bodyDeclarations
+START POSITION: 184
+LENGTH: 22
+
+ANNOTATION TYPE MEMBER
+NODE CLASS: AnnotationTypeMemberDeclaration
+SOURCE: boolean enabled() default false;
+PARENT: AnnotationTypeDeclaration
+STRUCTURAL LOCATION: bodyDeclarations
+START POSITION: 211
+LENGTH: 32
+
+ANNOTATION TYPE MEMBER
+NODE CLASS: AnnotationTypeMemberDeclaration
+SOURCE: Class<?> type() default String.class;
+PARENT: AnnotationTypeDeclaration
+STRUCTURAL LOCATION: bodyDeclarations
+START POSITION: 248
+LENGTH: 37
+
+ANNOTATION TYPE MEMBER
+NODE CLASS: AnnotationTypeMemberDeclaration
+SOURCE: Mode mode() default Mode.FAST;
+PARENT: AnnotationTypeDeclaration
+STRUCTURAL LOCATION: bodyDeclarations
+START POSITION: 290
+LENGTH: 30
+
+ANNOTATION TYPE MEMBER
+NODE CLASS: AnnotationTypeMemberDeclaration
+SOURCE: int[] values() default {1,2,3};
+PARENT: AnnotationTypeDeclaration
+STRUCTURAL LOCATION: bodyDeclarations
+START POSITION: 325
+LENGTH: 33
+
+ANNOTATION TYPE MEMBER
+NODE CLASS: AnnotationTypeMemberDeclaration
+SOURCE: Nested nested() default @Nested("default");
+PARENT: AnnotationTypeDeclaration
+STRUCTURAL LOCATION: bodyDeclarations
+START POSITION: 363
+LENGTH: 43
+
+SINGLE MEMBER ANNOTATION
+NODE CLASS: SingleMemberAnnotation
+SOURCE: @Nested("default")
+PARENT: AnnotationTypeMemberDeclaration
+STRUCTURAL LOCATION: default
+START POSITION: 387
+LENGTH: 18
+
+MARKER ANNOTATION
+NODE CLASS: MarkerAnnotation
+SOURCE: @Marker
+PARENT: TypeDeclaration
+STRUCTURAL LOCATION: modifiers
+START POSITION: 409
+LENGTH: 7
+
+SINGLE MEMBER ANNOTATION
+NODE CLASS: SingleMemberAnnotation
+SOURCE: @Single("field")
+PARENT: FieldDeclaration
+STRUCTURAL LOCATION: modifiers
+START POSITION: 446
+LENGTH: 16
+
+NORMAL ANNOTATION
+NODE CLASS: NormalAnnotation
+SOURCE: @Normal(name="demo",count=7,enabled=true,type=String.class,mode=Mode.FAST,values={1,2,3},nested=@Nested("inside"))
+PARENT: MethodDeclaration
+STRUCTURAL LOCATION: modifiers
+START POSITION: 482
+LENGTH: 198
+
+MEMBER VALUE PAIR
+NODE CLASS: MemberValuePair
+SOURCE: name="demo"
+PARENT: NormalAnnotation
+STRUCTURAL LOCATION: values
+START POSITION: 499
+LENGTH: 13
+
+MEMBER VALUE PAIR
+NODE CLASS: MemberValuePair
+SOURCE: count=7
+PARENT: NormalAnnotation
+STRUCTURAL LOCATION: values
+START POSITION: 522
+LENGTH: 9
+
+MEMBER VALUE PAIR
+NODE CLASS: MemberValuePair
+SOURCE: enabled=true
+PARENT: NormalAnnotation
+STRUCTURAL LOCATION: values
+START POSITION: 541
+LENGTH: 14
+
+MEMBER VALUE PAIR
+NODE CLASS: MemberValuePair
+SOURCE: type=String.class
+PARENT: NormalAnnotation
+STRUCTURAL LOCATION: values
+START POSITION: 565
+LENGTH: 19
+
+MEMBER VALUE PAIR
+NODE CLASS: MemberValuePair
+SOURCE: mode=Mode.FAST
+PARENT: NormalAnnotation
+STRUCTURAL LOCATION: values
+START POSITION: 594
+LENGTH: 16
+
+MEMBER VALUE PAIR
+NODE CLASS: MemberValuePair
+SOURCE: values={1,2,3}
+PARENT: NormalAnnotation
+STRUCTURAL LOCATION: values
+START POSITION: 620
+LENGTH: 18
+
+MEMBER VALUE PAIR
+NODE CLASS: MemberValuePair
+SOURCE: nested=@Nested("inside")
+PARENT: NormalAnnotation
+STRUCTURAL LOCATION: values
+START POSITION: 648
+LENGTH: 26
+
+SINGLE MEMBER ANNOTATION
+NODE CLASS: SingleMemberAnnotation
+SOURCE: @Nested("inside")
+PARENT: MemberValuePair
+STRUCTURAL LOCATION: value
+START POSITION: 657
+LENGTH: 17
+
+MARKER ANNOTATION
+NODE CLASS: MarkerAnnotation
+SOURCE: @Marker
+PARENT: SingleVariableDeclaration
+STRUCTURAL LOCATION: modifiers
+START POSITION: 695
+LENGTH: 7
+
+MARKER ANNOTATION
+NODE CLASS: MarkerAnnotation
+SOURCE: @Marker
+PARENT: VariableDeclarationStatement
+STRUCTURAL LOCATION: modifiers
+START POSITION: 727
+LENGTH: 7
+
+MARKER ANNOTATION
+NODE CLASS: MarkerAnnotation
+SOURCE: @Marker
+PARENT: MethodDeclaration
+STRUCTURAL LOCATION: modifiers
+START POSITION: 760
+LENGTH: 7
+
+ANNOTATION VALUE DETAILS
+========================
+
+ANNOTATION TYPE:
+NAME: Marker
+MODIFIERS: []
+MEMBER COUNT: 0
+
+ANNOTATION TYPE:
+NAME: Single
+MODIFIERS: []
+MEMBER COUNT: 1
+
+ANNOTATION TYPE MEMBER:
+NAME: value
+TYPE: String
+DEFAULT VALUE: NONE
+
+ANNOTATION TYPE:
+NAME: Nested
+MODIFIERS: []
+MEMBER COUNT: 1
+
+ANNOTATION TYPE MEMBER:
+NAME: value
+TYPE: String
+DEFAULT VALUE: NONE
+
+ANNOTATION TYPE:
+NAME: Normal
+MODIFIERS: []
+MEMBER COUNT: 7
+
+ANNOTATION TYPE MEMBER:
+NAME: name
+TYPE: String
+DEFAULT VALUE: ""
+
+ANNOTATION TYPE MEMBER:
+NAME: count
+TYPE: int
+DEFAULT VALUE: 0
+
+ANNOTATION TYPE MEMBER:
+NAME: enabled
+TYPE: boolean
+DEFAULT VALUE: false
+
+ANNOTATION TYPE MEMBER:
+NAME: type
+TYPE: Class<?>
+DEFAULT VALUE: String.class
+
+ANNOTATION TYPE MEMBER:
+NAME: mode
+TYPE: Mode
+DEFAULT VALUE: Mode.FAST
+
+ANNOTATION TYPE MEMBER:
+NAME: values
+TYPE: int[]
+DEFAULT VALUE: {1,2,3}
+
+ANNOTATION TYPE MEMBER:
+NAME: nested
+TYPE: Nested
+DEFAULT VALUE: @Nested("default")
+
+SINGLE MEMBER ANNOTATION:
+NODE CLASS: SingleMemberAnnotation
+TYPE NAME: Nested
+SOURCE: @Nested("default")
+VALUE NODE: StringLiteral
+VALUE SOURCE: "default"
+
+MARKER ANNOTATION:
+NODE CLASS: MarkerAnnotation
+TYPE NAME: Marker
+SOURCE: @Marker
+
+SINGLE MEMBER ANNOTATION:
+NODE CLASS: SingleMemberAnnotation
+TYPE NAME: Single
+SOURCE: @Single("field")
+VALUE NODE: StringLiteral
+VALUE SOURCE: "field"
+
+NORMAL ANNOTATION:
+NODE CLASS: NormalAnnotation
+TYPE NAME: Normal
+SOURCE: @Normal(name="demo",count=7,enabled=true,type=String.class,mode=Mode.FAST,values={1,2,3},nested=@Nested("inside"))
+MEMBER VALUE PAIR COUNT: 7
+
+PAIR 1
+NAME: name
+VALUE NODE: StringLiteral
+VALUE SOURCE: "demo"
+
+PAIR 2
+NAME: count
+VALUE NODE: NumberLiteral
+VALUE SOURCE: 7
+
+PAIR 3
+NAME: enabled
+VALUE NODE: BooleanLiteral
+VALUE SOURCE: true
+
+PAIR 4
+NAME: type
+VALUE NODE: TypeLiteral
+VALUE SOURCE: String.class
+
+PAIR 5
+NAME: mode
+VALUE NODE: QualifiedName
+VALUE SOURCE: Mode.FAST
+
+PAIR 6
+NAME: values
+VALUE NODE: ArrayInitializer
+VALUE SOURCE: {1,2,3}
+
+PAIR 7
+NAME: nested
+VALUE NODE: SingleMemberAnnotation
+VALUE SOURCE: @Nested("inside")
+
+SINGLE MEMBER ANNOTATION:
+NODE CLASS: SingleMemberAnnotation
+TYPE NAME: Nested
+SOURCE: @Nested("inside")
+VALUE NODE: StringLiteral
+VALUE SOURCE: "inside"
+
+MARKER ANNOTATION:
+NODE CLASS: MarkerAnnotation
+TYPE NAME: Marker
+SOURCE: @Marker
+
+MARKER ANNOTATION:
+NODE CLASS: MarkerAnnotation
+TYPE NAME: Marker
+SOURCE: @Marker
+
+MARKER ANNOTATION:
+NODE CLASS: MarkerAnnotation
+TYPE NAME: Marker
+SOURCE: @Marker
+
+STRUCTURAL PROPERTY CATALOG
+============================
+
+NODE CLASS: AnnotationTypeDeclaration
+PROPERTY COUNT: 4
+--------------------------------
+PROPERTY ID: javadoc
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Javadoc
+MANDATORY: false
+--------------------------------
+PROPERTY ID: modifiers
+PROPERTY CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: IExtendedModifier
+--------------------------------
+PROPERTY ID: name
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: SimpleName
+MANDATORY: true
+--------------------------------
+PROPERTY ID: bodyDeclarations
+PROPERTY CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: BodyDeclaration
+
+NODE CLASS: AnnotationTypeMemberDeclaration
+PROPERTY COUNT: 5
+--------------------------------
+PROPERTY ID: javadoc
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Javadoc
+MANDATORY: false
+--------------------------------
+PROPERTY ID: modifiers
+PROPERTY CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: IExtendedModifier
+--------------------------------
+PROPERTY ID: type
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Type
+MANDATORY: true
+--------------------------------
+PROPERTY ID: name
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: SimpleName
+MANDATORY: true
+--------------------------------
+PROPERTY ID: default
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: false
+
+NODE CLASS: SingleMemberAnnotation
+PROPERTY COUNT: 2
+--------------------------------
+PROPERTY ID: typeName
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Name
+MANDATORY: true
+--------------------------------
+PROPERTY ID: value
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: true
+
+NODE CLASS: MarkerAnnotation
+PROPERTY COUNT: 1
+--------------------------------
+PROPERTY ID: typeName
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Name
+MANDATORY: true
+
+NODE CLASS: NormalAnnotation
+PROPERTY COUNT: 2
+--------------------------------
+PROPERTY ID: typeName
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Name
+MANDATORY: true
+--------------------------------
+PROPERTY ID: values
+PROPERTY CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: MemberValuePair
+
+NODE CLASS: MemberValuePair
+PROPERTY COUNT: 2
+--------------------------------
+PROPERTY ID: name
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: SimpleName
+MANDATORY: true
+--------------------------------
+PROPERTY ID: value
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: true
+
+FINAL SUMMARY
+=============
+MarkerAnnotation: 4
+SingleMemberAnnotation: 3
+NormalAnnotation: 1
+MemberValuePair: 7
+AnnotationTypeDeclaration: 4
+AnnotationTypeMemberDeclaration: 9
+INSPECTED NODE CLASSES: 6
+
+TEST COMPLETED

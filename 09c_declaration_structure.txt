@@ -1,0 +1,161 @@
+JDT DECLARATION STRUCTURE TEST
+=============================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+-----------------------------------
+TEST: 01 - CLASS MEMBERS
+-----------------------------------
+SOURCE:
+class Sample { int value; int first = 10, second = 20; Sample() {} void test(int number) {} { value = 1; } static { int x = 10; }}
+
+AST DECLARATIONS:
+CLASS | NAME: Sample | NODE: TypeDeclaration | PARENT: CompilationUnit
+FIELD | NAME: [value] | NODE: FieldDeclaration | PARENT: TypeDeclaration
+VARIABLE FRAGMENT | NAME: value | NODE: VariableDeclarationFragment | PARENT: FieldDeclaration
+FIELD | NAME: [first=10, second=20] | NODE: FieldDeclaration | PARENT: TypeDeclaration
+VARIABLE FRAGMENT | NAME: first | NODE: VariableDeclarationFragment | PARENT: FieldDeclaration
+VARIABLE FRAGMENT | NAME: second | NODE: VariableDeclarationFragment | PARENT: FieldDeclaration
+CONSTRUCTOR | NAME: Sample | NODE: MethodDeclaration | PARENT: TypeDeclaration
+METHOD | NAME: test | NODE: MethodDeclaration | PARENT: TypeDeclaration
+SINGLE VARIABLE | NAME: number | NODE: SingleVariableDeclaration | PARENT: MethodDeclaration
+INSTANCE INITIALIZER | NAME: <initializer> | NODE: Initializer | PARENT: TypeDeclaration
+STATIC INITIALIZER | NAME: <initializer> | NODE: Initializer | PARENT: TypeDeclaration
+VARIABLE FRAGMENT | NAME: x | NODE: VariableDeclarationFragment | PARENT: VariableDeclarationStatement
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST: 02 - INTERFACE MEMBERS
+-----------------------------------
+SOURCE:
+interface Sample { int VALUE = 10; void test();}
+
+AST DECLARATIONS:
+INTERFACE | NAME: Sample | NODE: TypeDeclaration | PARENT: CompilationUnit
+FIELD | NAME: [VALUE=10] | NODE: FieldDeclaration | PARENT: TypeDeclaration
+VARIABLE FRAGMENT | NAME: VALUE | NODE: VariableDeclarationFragment | PARENT: FieldDeclaration
+METHOD | NAME: test | NODE: MethodDeclaration | PARENT: TypeDeclaration
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST: 03 - NESTED TYPES
+-----------------------------------
+SOURCE:
+class Outer { class Inner {} static class Nested {} interface InnerInterface {} enum InnerEnum { A, B } @interface InnerAnnotation {}}
+
+AST DECLARATIONS:
+CLASS | NAME: Outer | NODE: TypeDeclaration | PARENT: CompilationUnit
+CLASS | NAME: Inner | NODE: TypeDeclaration | PARENT: TypeDeclaration
+CLASS | NAME: Nested | NODE: TypeDeclaration | PARENT: TypeDeclaration
+INTERFACE | NAME: InnerInterface | NODE: TypeDeclaration | PARENT: TypeDeclaration
+ENUM | NAME: InnerEnum | NODE: EnumDeclaration | PARENT: TypeDeclaration
+ENUM CONSTANT | NAME: A | NODE: EnumConstantDeclaration | PARENT: EnumDeclaration
+ENUM CONSTANT | NAME: B | NODE: EnumConstantDeclaration | PARENT: EnumDeclaration
+ANNOTATION TYPE | NAME: InnerAnnotation | NODE: AnnotationTypeDeclaration | PARENT: TypeDeclaration
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST: 04 - LOCAL CLASS
+-----------------------------------
+SOURCE:
+class Sample { void test() {  class Local {} }}
+
+AST DECLARATIONS:
+CLASS | NAME: Sample | NODE: TypeDeclaration | PARENT: CompilationUnit
+METHOD | NAME: test | NODE: MethodDeclaration | PARENT: TypeDeclaration
+CLASS | NAME: Local | NODE: TypeDeclaration | PARENT: TypeDeclarationStatement
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST: 05 - ANONYMOUS CLASS
+-----------------------------------
+SOURCE:
+class Sample { Runnable task = new Runnable() {  public void run() {} };}
+
+AST DECLARATIONS:
+CLASS | NAME: Sample | NODE: TypeDeclaration | PARENT: CompilationUnit
+FIELD | NAME: [task=new Runnable(){
+  public void run(){
+  }
+}
+] | NODE: FieldDeclaration | PARENT: TypeDeclaration
+VARIABLE FRAGMENT | NAME: task | NODE: VariableDeclarationFragment | PARENT: FieldDeclaration
+ANONYMOUS CLASS | NAME: <anonymous> | NODE: AnonymousClassDeclaration | PARENT: ClassInstanceCreation
+METHOD | NAME: run | NODE: MethodDeclaration | PARENT: AnonymousClassDeclaration
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST: 06 - ENUM DECLARATIONS
+-----------------------------------
+SOURCE:
+enum Color { RED, GREEN(1) {  void paint() {} }; private int code; Color() {} Color(int value) {}}
+
+AST DECLARATIONS:
+ENUM | NAME: Color | NODE: EnumDeclaration | PARENT: CompilationUnit
+ENUM CONSTANT | NAME: RED | NODE: EnumConstantDeclaration | PARENT: EnumDeclaration
+ENUM CONSTANT | NAME: GREEN | NODE: EnumConstantDeclaration | PARENT: EnumDeclaration
+ANONYMOUS CLASS | NAME: <anonymous> | NODE: AnonymousClassDeclaration | PARENT: EnumConstantDeclaration
+METHOD | NAME: paint | NODE: MethodDeclaration | PARENT: AnonymousClassDeclaration
+FIELD | NAME: [code] | NODE: FieldDeclaration | PARENT: EnumDeclaration
+VARIABLE FRAGMENT | NAME: code | NODE: VariableDeclarationFragment | PARENT: FieldDeclaration
+CONSTRUCTOR | NAME: Color | NODE: MethodDeclaration | PARENT: EnumDeclaration
+CONSTRUCTOR | NAME: Color | NODE: MethodDeclaration | PARENT: EnumDeclaration
+SINGLE VARIABLE | NAME: value | NODE: SingleVariableDeclaration | PARENT: MethodDeclaration
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST: 07 - ANNOTATION TYPE
+-----------------------------------
+SOURCE:
+@interface Info { String value(); int count() default 1; Class<?> type() default String.class;}
+
+AST DECLARATIONS:
+ANNOTATION TYPE | NAME: Info | NODE: AnnotationTypeDeclaration | PARENT: CompilationUnit
+ANNOTATION MEMBER | NAME: value | NODE: AnnotationTypeMemberDeclaration | PARENT: AnnotationTypeDeclaration
+ANNOTATION MEMBER | NAME: count | NODE: AnnotationTypeMemberDeclaration | PARENT: AnnotationTypeDeclaration
+ANNOTATION MEMBER | NAME: type | NODE: AnnotationTypeMemberDeclaration | PARENT: AnnotationTypeDeclaration
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST: 08 - VARIABLE DECLARATIONS
+-----------------------------------
+SOURCE:
+class Sample { int first, second; void test(int parameter) {  int local = 10;  try {} catch (Exception exception) {} }}
+
+AST DECLARATIONS:
+CLASS | NAME: Sample | NODE: TypeDeclaration | PARENT: CompilationUnit
+FIELD | NAME: [first, second] | NODE: FieldDeclaration | PARENT: TypeDeclaration
+VARIABLE FRAGMENT | NAME: first | NODE: VariableDeclarationFragment | PARENT: FieldDeclaration
+VARIABLE FRAGMENT | NAME: second | NODE: VariableDeclarationFragment | PARENT: FieldDeclaration
+METHOD | NAME: test | NODE: MethodDeclaration | PARENT: TypeDeclaration
+SINGLE VARIABLE | NAME: parameter | NODE: SingleVariableDeclaration | PARENT: MethodDeclaration
+VARIABLE FRAGMENT | NAME: local | NODE: VariableDeclarationFragment | PARENT: VariableDeclarationStatement
+SINGLE VARIABLE | NAME: exception | NODE: SingleVariableDeclaration | PARENT: CatchClause
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+

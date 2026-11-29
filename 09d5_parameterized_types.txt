@@ -1,0 +1,885 @@
+JDT PARAMETERIZED TYPE TEST
+===========================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+----------------------------------------
+TEST: 01 - BASIC PARAMETERIZED TYPES
+----------------------------------------
+SOURCE:
+import java.util.List;
+import java.util.Map;
+class Sample {
+    List<String> a;
+    Map<String, Integer> b;
+}
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+PARAMETERIZED TYPE #1
+TEXT: List<String>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: List
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: String
+PARENT:
+  CLASS: FieldDeclaration
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+PARAMETERIZED TYPE #2
+TEXT: Map<String,Integer>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: Map
+TYPE ARGUMENT COUNT: 2
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: String
+TYPE ARGUMENT #1
+  CLASS: SimpleType
+  TEXT: Integer
+PARENT:
+  CLASS: FieldDeclaration
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+----------------------------------------
+TEST: 02 - RAW TYPE AND PARAMETERIZED TYPE
+----------------------------------------
+SOURCE:
+import java.util.List;
+class Sample {
+    List a;
+    List<?> b;
+    List<Object> c;
+}
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+PARAMETERIZED TYPE #3
+TEXT: List<?>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: List
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT #0
+  CLASS: WildcardType
+  TEXT: ?
+PARENT:
+  CLASS: FieldDeclaration
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+PARAMETERIZED TYPE #4
+TEXT: List<Object>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: List
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: Object
+PARENT:
+  CLASS: FieldDeclaration
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+----------------------------------------
+TEST: 03 - NESTED GENERIC TYPES
+----------------------------------------
+SOURCE:
+import java.util.List;
+import java.util.Map;
+class Sample {
+    List<List<String>> a;
+    Map<String, List<Integer>> b;
+}
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+PARAMETERIZED TYPE #5
+TEXT: List<List<String>>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: List
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT #0
+  CLASS: ParameterizedType
+  TEXT: List<String>
+PARENT:
+  CLASS: FieldDeclaration
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+PARAMETERIZED TYPE #6
+TEXT: List<String>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: List
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: String
+PARENT:
+  CLASS: ParameterizedType
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+PARAMETERIZED TYPE #7
+TEXT: Map<String,List<Integer>>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: Map
+TYPE ARGUMENT COUNT: 2
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: String
+TYPE ARGUMENT #1
+  CLASS: ParameterizedType
+  TEXT: List<Integer>
+PARENT:
+  CLASS: FieldDeclaration
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+PARAMETERIZED TYPE #8
+TEXT: List<Integer>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: List
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: Integer
+PARENT:
+  CLASS: ParameterizedType
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+----------------------------------------
+TEST: 04 - MULTIPLE TYPE ARGUMENTS AND ORDER
+----------------------------------------
+SOURCE:
+import java.util.Map;
+class Sample {
+    Map<String, Integer> a;
+    Map<Integer, String> b;
+}
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+PARAMETERIZED TYPE #9
+TEXT: Map<String,Integer>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: Map
+TYPE ARGUMENT COUNT: 2
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: String
+TYPE ARGUMENT #1
+  CLASS: SimpleType
+  TEXT: Integer
+PARENT:
+  CLASS: FieldDeclaration
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+PARAMETERIZED TYPE #10
+TEXT: Map<Integer,String>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: Map
+TYPE ARGUMENT COUNT: 2
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: Integer
+TYPE ARGUMENT #1
+  CLASS: SimpleType
+  TEXT: String
+PARENT:
+  CLASS: FieldDeclaration
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+----------------------------------------
+TEST: 05 - PARAMETERIZED QUALIFIED TYPES
+----------------------------------------
+SOURCE:
+class Outer<T> {
+    class Inner<U> {}
+}
+class Sample {
+    Outer<String>.Inner<Integer> a;
+    Outer.Inner<String> b;
+}
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+PARAMETERIZED TYPE #11
+TEXT: Outer<String>.Inner<Integer>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: QualifiedType
+  TEXT: Outer<String>.Inner
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: Integer
+PARENT:
+  CLASS: FieldDeclaration
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+PARAMETERIZED TYPE #12
+TEXT: Outer<String>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: Outer
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: String
+PARENT:
+  CLASS: QualifiedType
+  PROPERTY ID: qualifier
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+PARAMETERIZED TYPE #13
+TEXT: Outer.Inner<String>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: Outer.Inner
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: String
+PARENT:
+  CLASS: FieldDeclaration
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+----------------------------------------
+TEST: 06 - PARAMETERIZED TYPES IN DIFFERENT POSITIONS
+----------------------------------------
+SOURCE:
+import java.util.List;
+import java.util.ArrayList;
+class Sample {
+    List<String> field;
+    List<Integer> test(List<Double> parameter) {
+        List<String> local = new ArrayList<String>();
+        List<String> cast = (List<String>) local;
+        return parameter == null ? null : null;
+    }
+}
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+PARAMETERIZED TYPE #14
+TEXT: List<String>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: List
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: String
+PARENT:
+  CLASS: FieldDeclaration
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+PARAMETERIZED TYPE #15
+TEXT: List<Integer>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: List
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: Integer
+PARENT:
+  CLASS: MethodDeclaration
+  PROPERTY ID: returnType2
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+PARAMETERIZED TYPE #16
+TEXT: List<Double>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: List
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: Double
+PARENT:
+  CLASS: SingleVariableDeclaration
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+PARAMETERIZED TYPE #17
+TEXT: List<String>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: List
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: String
+PARENT:
+  CLASS: VariableDeclarationStatement
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+PARAMETERIZED TYPE #18
+TEXT: ArrayList<String>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: ArrayList
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: String
+PARENT:
+  CLASS: ClassInstanceCreation
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+PARAMETERIZED TYPE #19
+TEXT: List<String>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: List
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: String
+PARENT:
+  CLASS: VariableDeclarationStatement
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+PARAMETERIZED TYPE #20
+TEXT: List<String>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: List
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: String
+PARENT:
+  CLASS: CastExpression
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+----------------------------------------
+TEST: 07 - GENERIC STRUCTURAL RELATIONSHIPS
+----------------------------------------
+SOURCE:
+import java.util.Map;
+import java.util.List;
+class Sample {
+    Map<String, List<Integer>> value;
+}
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+PARAMETERIZED TYPE #21
+TEXT: Map<String,List<Integer>>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: Map
+TYPE ARGUMENT COUNT: 2
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: String
+TYPE ARGUMENT #1
+  CLASS: ParameterizedType
+  TEXT: List<Integer>
+PARENT:
+  CLASS: FieldDeclaration
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+PARAMETERIZED TYPE #22
+TEXT: List<Integer>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: List
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: Integer
+PARENT:
+  CLASS: ParameterizedType
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+----------------------------------------
+TEST: 08 - JAVA 7 DIAMOND OPERATOR
+----------------------------------------
+SOURCE:
+import java.util.List;
+import java.util.ArrayList;
+class Sample {
+    List<String> a = new ArrayList<>();
+    List<Integer> b = new ArrayList<Integer>();
+}
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+PARAMETERIZED TYPE #23
+TEXT: List<String>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: List
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: String
+PARENT:
+  CLASS: FieldDeclaration
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+PARAMETERIZED TYPE #24
+TEXT: ArrayList<>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: ArrayList
+TYPE ARGUMENT COUNT: 0
+PARENT:
+  CLASS: ClassInstanceCreation
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+PARAMETERIZED TYPE #25
+TEXT: List<Integer>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: List
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: Integer
+PARENT:
+  CLASS: FieldDeclaration
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+PARAMETERIZED TYPE #26
+TEXT: ArrayList<Integer>
+NODE CLASS: ParameterizedType
+NODE TYPE ID: 74
+BASE TYPE:
+  CLASS: SimpleType
+  TEXT: ArrayList
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT #0
+  CLASS: SimpleType
+  TEXT: Integer
+PARENT:
+  CLASS: ClassInstanceCreation
+  PROPERTY ID: type
+  PROPERTY CLASS: ChildPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: type
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: true
+  PROPERTY #2
+    ID: typeArguments
+    CLASS: ChildListPropertyDescriptor
+    ELEMENT TYPE: Type
+----------------------------------------
+
+
+========================================
+FINAL SUMMARY
+========================================
+TOTAL TESTS: 8
+SUCCESSFUL TESTS: 8
+FAILED TESTS: 0
+TOTAL PARAMETERIZED TYPES: 26
+TOTAL TYPE ARGUMENTS: 30
+TOTAL PARSER ERRORS: 0
+TOTAL PARSER WARNINGS: 0
+
+TEST EXECUTION CHECK: PASS
+PARSER ERROR CHECK: PASS
+========================================

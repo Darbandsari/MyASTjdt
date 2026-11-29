@@ -1,0 +1,520 @@
+JDT WILDCARD TYPE TEST
+=====================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+----------------------------------------
+TEST: 01 - UNBOUNDED WILDCARD
+----------------------------------------
+SOURCE:
+import java.util.List;
+class Sample {
+    List<?> values;
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+WILDCARD TYPE #1
+TEXT: ?
+NODE CLASS: WildcardType
+NODE TYPE ID: 76
+UPPER BOUND: true
+BOUND: NULL
+PARENT:
+  CLASS: ParameterizedType
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: bound
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: false
+  PROPERTY #2
+    ID: upperBound
+    CLASS: SimplePropertyDescriptor
+----------------------------------------
+
+----------------------------------------
+TEST: 02 - UPPER BOUND
+----------------------------------------
+SOURCE:
+import java.util.List;
+class Sample {
+    List<? extends Number> values;
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+WILDCARD TYPE #2
+TEXT: ? extends Number
+NODE CLASS: WildcardType
+NODE TYPE ID: 76
+UPPER BOUND: true
+BOUND:
+  CLASS: SimpleType
+  TEXT: Number
+PARENT:
+  CLASS: ParameterizedType
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: bound
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: false
+  PROPERTY #2
+    ID: upperBound
+    CLASS: SimplePropertyDescriptor
+----------------------------------------
+
+----------------------------------------
+TEST: 03 - LOWER BOUND
+----------------------------------------
+SOURCE:
+import java.util.List;
+class Sample {
+    List<? super Integer> values;
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+WILDCARD TYPE #3
+TEXT: ? super Integer
+NODE CLASS: WildcardType
+NODE TYPE ID: 76
+UPPER BOUND: false
+BOUND:
+  CLASS: SimpleType
+  TEXT: Integer
+PARENT:
+  CLASS: ParameterizedType
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: bound
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: false
+  PROPERTY #2
+    ID: upperBound
+    CLASS: SimplePropertyDescriptor
+----------------------------------------
+
+----------------------------------------
+TEST: 04 - SIMPLE TYPE BOUNDS
+----------------------------------------
+SOURCE:
+import java.util.List;
+class Sample {
+    List<? extends String> a;
+    List<? super Number> b;
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+WILDCARD TYPE #4
+TEXT: ? extends String
+NODE CLASS: WildcardType
+NODE TYPE ID: 76
+UPPER BOUND: true
+BOUND:
+  CLASS: SimpleType
+  TEXT: String
+PARENT:
+  CLASS: ParameterizedType
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: bound
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: false
+  PROPERTY #2
+    ID: upperBound
+    CLASS: SimplePropertyDescriptor
+----------------------------------------
+
+WILDCARD TYPE #5
+TEXT: ? super Number
+NODE CLASS: WildcardType
+NODE TYPE ID: 76
+UPPER BOUND: false
+BOUND:
+  CLASS: SimpleType
+  TEXT: Number
+PARENT:
+  CLASS: ParameterizedType
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: bound
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: false
+  PROPERTY #2
+    ID: upperBound
+    CLASS: SimplePropertyDescriptor
+----------------------------------------
+
+----------------------------------------
+TEST: 05 - PARAMETERIZED TYPE BOUND
+----------------------------------------
+SOURCE:
+import java.util.List;
+class Sample<T> {
+    List<? extends Comparable<T>> values;
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+WILDCARD TYPE #6
+TEXT: ? extends Comparable<T>
+NODE CLASS: WildcardType
+NODE TYPE ID: 76
+UPPER BOUND: true
+BOUND:
+  CLASS: ParameterizedType
+  TEXT: Comparable<T>
+PARENT:
+  CLASS: ParameterizedType
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: bound
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: false
+  PROPERTY #2
+    ID: upperBound
+    CLASS: SimplePropertyDescriptor
+----------------------------------------
+
+----------------------------------------
+TEST: 06 - NESTED WILDCARDS
+----------------------------------------
+SOURCE:
+import java.util.List;
+class Sample {
+    List<List<?>> a;
+    List<List<? extends Number>> b;
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+WILDCARD TYPE #7
+TEXT: ?
+NODE CLASS: WildcardType
+NODE TYPE ID: 76
+UPPER BOUND: true
+BOUND: NULL
+PARENT:
+  CLASS: ParameterizedType
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: bound
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: false
+  PROPERTY #2
+    ID: upperBound
+    CLASS: SimplePropertyDescriptor
+----------------------------------------
+
+WILDCARD TYPE #8
+TEXT: ? extends Number
+NODE CLASS: WildcardType
+NODE TYPE ID: 76
+UPPER BOUND: true
+BOUND:
+  CLASS: SimpleType
+  TEXT: Number
+PARENT:
+  CLASS: ParameterizedType
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: bound
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: false
+  PROPERTY #2
+    ID: upperBound
+    CLASS: SimplePropertyDescriptor
+----------------------------------------
+
+----------------------------------------
+TEST: 07 - MULTIPLE WILDCARDS
+----------------------------------------
+SOURCE:
+import java.util.Map;
+class Sample {
+    Map<?, ?> a;
+    Map<?, ? extends Number> b;
+    Map<? super Integer, ? extends Number> c;
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+WILDCARD TYPE #9
+TEXT: ?
+NODE CLASS: WildcardType
+NODE TYPE ID: 76
+UPPER BOUND: true
+BOUND: NULL
+PARENT:
+  CLASS: ParameterizedType
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: bound
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: false
+  PROPERTY #2
+    ID: upperBound
+    CLASS: SimplePropertyDescriptor
+----------------------------------------
+
+WILDCARD TYPE #10
+TEXT: ?
+NODE CLASS: WildcardType
+NODE TYPE ID: 76
+UPPER BOUND: true
+BOUND: NULL
+PARENT:
+  CLASS: ParameterizedType
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: bound
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: false
+  PROPERTY #2
+    ID: upperBound
+    CLASS: SimplePropertyDescriptor
+----------------------------------------
+
+WILDCARD TYPE #11
+TEXT: ?
+NODE CLASS: WildcardType
+NODE TYPE ID: 76
+UPPER BOUND: true
+BOUND: NULL
+PARENT:
+  CLASS: ParameterizedType
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: bound
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: false
+  PROPERTY #2
+    ID: upperBound
+    CLASS: SimplePropertyDescriptor
+----------------------------------------
+
+WILDCARD TYPE #12
+TEXT: ? extends Number
+NODE CLASS: WildcardType
+NODE TYPE ID: 76
+UPPER BOUND: true
+BOUND:
+  CLASS: SimpleType
+  TEXT: Number
+PARENT:
+  CLASS: ParameterizedType
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: bound
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: false
+  PROPERTY #2
+    ID: upperBound
+    CLASS: SimplePropertyDescriptor
+----------------------------------------
+
+WILDCARD TYPE #13
+TEXT: ? super Integer
+NODE CLASS: WildcardType
+NODE TYPE ID: 76
+UPPER BOUND: false
+BOUND:
+  CLASS: SimpleType
+  TEXT: Integer
+PARENT:
+  CLASS: ParameterizedType
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: bound
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: false
+  PROPERTY #2
+    ID: upperBound
+    CLASS: SimplePropertyDescriptor
+----------------------------------------
+
+WILDCARD TYPE #14
+TEXT: ? extends Number
+NODE CLASS: WildcardType
+NODE TYPE ID: 76
+UPPER BOUND: true
+BOUND:
+  CLASS: SimpleType
+  TEXT: Number
+PARENT:
+  CLASS: ParameterizedType
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: bound
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: false
+  PROPERTY #2
+    ID: upperBound
+    CLASS: SimplePropertyDescriptor
+----------------------------------------
+
+----------------------------------------
+TEST: 08 - WILDCARDS WITH OTHER TYPE STRUCTURES
+----------------------------------------
+SOURCE:
+import java.util.List;
+class Outer<T> {
+    class Inner<U> {}
+}
+class Sample {
+    List<String[]> a;
+    List<? extends Outer<String>.Inner<Integer>> b;
+    List<? super int[]> c;
+}
+
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+PARSER PROBLEMS: 0
+
+WILDCARD TYPE #15
+TEXT: ? extends Outer<String>.Inner<Integer>
+NODE CLASS: WildcardType
+NODE TYPE ID: 76
+UPPER BOUND: true
+BOUND:
+  CLASS: ParameterizedType
+  TEXT: Outer<String>.Inner<Integer>
+PARENT:
+  CLASS: ParameterizedType
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: bound
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: false
+  PROPERTY #2
+    ID: upperBound
+    CLASS: SimplePropertyDescriptor
+----------------------------------------
+
+WILDCARD TYPE #16
+TEXT: ? super int[]
+NODE CLASS: WildcardType
+NODE TYPE ID: 76
+UPPER BOUND: false
+BOUND:
+  CLASS: ArrayType
+  TEXT: int[]
+PARENT:
+  CLASS: ParameterizedType
+  PROPERTY ID: typeArguments
+  PROPERTY CLASS: ChildListPropertyDescriptor
+STRUCTURAL PROPERTIES:
+  PROPERTY COUNT: 2
+  PROPERTY #1
+    ID: bound
+    CLASS: ChildPropertyDescriptor
+    CHILD TYPE: Type
+    MANDATORY: false
+  PROPERTY #2
+    ID: upperBound
+    CLASS: SimplePropertyDescriptor
+----------------------------------------
+
+
+========================================
+FINAL SUMMARY
+========================================
+TOTAL TESTS: 8
+SUCCESSFUL TESTS: 8
+FAILED TESTS: 0
+TOTAL WILDCARD TYPES: 16
+BOUNDED WILDCARDS: 11
+UNBOUNDED WILDCARDS: 5
+UPPER BOUNDS: 7
+LOWER BOUNDS: 4
+TOTAL PARSER ERRORS: 0
+TOTAL PARSER WARNINGS: 0
+
+TEST EXECUTION CHECK: PASS
+PARSER ERROR CHECK: PASS
+========================================

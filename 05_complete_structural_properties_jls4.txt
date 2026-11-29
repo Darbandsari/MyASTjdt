@@ -1,0 +1,2136 @@
+JDT COMPLETE STRUCTURAL PROPERTY CATALOG
+========================================
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+
+NODE DISCOVERY SUMMARY
+----------------------
+Integer Constants Examined: 98
+Discovered Node Classes: 92
+Rejected Constants: 6
+Duplicate Constants: 0
+Supported by JLS4: 84
+Not Supported by JLS4: 8
+
+REJECTED CONSTANTS
+------------------
+MALFORMED | ID: 1 | REASON: NAME DOES NOT MATCH NODE CLASS: AnonymousClassDeclaration
+ORIGINAL | ID: 2 | REASON: NAME DOES NOT MATCH NODE CLASS: ArrayAccess
+PROTECT | ID: 4 | REASON: NAME DOES NOT MATCH NODE CLASS: ArrayInitializer
+RECOVERED | ID: 8 | REASON: NAME DOES NOT MATCH NODE CLASS: Block
+HEADERS | ID: -1 | REASON: java.lang.IllegalAccessException
+BASE_NODE_SIZE | ID: -1 | REASON: java.lang.IllegalAccessException
+
+UNSUPPORTED NODE TYPES
+----------------------
+ID: 85 | CONSTANT: DIMENSION | CLASS: org.eclipse.jdt.core.dom.Dimension
+REASON: java.lang.IllegalArgumentException: null
+
+ID: 86 | CONSTANT: LAMBDA_EXPRESSION | CLASS: org.eclipse.jdt.core.dom.LambdaExpression
+REASON: java.lang.IllegalArgumentException: null
+
+ID: 87 | CONSTANT: INTERSECTION_TYPE | CLASS: org.eclipse.jdt.core.dom.IntersectionType
+REASON: java.lang.IllegalArgumentException: null
+
+ID: 88 | CONSTANT: NAME_QUALIFIED_TYPE | CLASS: org.eclipse.jdt.core.dom.NameQualifiedType
+REASON: java.lang.IllegalArgumentException: null
+
+ID: 89 | CONSTANT: CREATION_REFERENCE | CLASS: org.eclipse.jdt.core.dom.CreationReference
+REASON: java.lang.IllegalArgumentException: null
+
+ID: 90 | CONSTANT: EXPRESSION_METHOD_REFERENCE | CLASS: org.eclipse.jdt.core.dom.ExpressionMethodReference
+REASON: java.lang.IllegalArgumentException: null
+
+ID: 91 | CONSTANT: SUPER_METHOD_REFERENCE | CLASS: org.eclipse.jdt.core.dom.SuperMethodReference
+REASON: java.lang.IllegalArgumentException: null
+
+ID: 92 | CONSTANT: TYPE_METHOD_REFERENCE | CLASS: org.eclipse.jdt.core.dom.TypeMethodReference
+REASON: java.lang.IllegalArgumentException: null
+
+
+STRUCTURAL PROPERTY DETAILS
+===========================
+
+--------------------------------
+NODE TYPE ID: 1
+NODE CONSTANT: ANONYMOUS_CLASS_DECLARATION
+NODE CLASS: org.eclipse.jdt.core.dom.AnonymousClassDeclaration
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: bodyDeclarations
+OWNER CLASS: org.eclipse.jdt.core.dom.AnonymousClassDeclaration
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.BodyDeclaration
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 2
+NODE CONSTANT: ARRAY_ACCESS
+NODE CLASS: org.eclipse.jdt.core.dom.ArrayAccess
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: array
+OWNER CLASS: org.eclipse.jdt.core.dom.ArrayAccess
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #2
+ID: index
+OWNER CLASS: org.eclipse.jdt.core.dom.ArrayAccess
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 3
+NODE CONSTANT: ARRAY_CREATION
+NODE CLASS: org.eclipse.jdt.core.dom.ArrayCreation
+PROPERTY COUNT: 3
+
+PROPERTY #1
+ID: type
+OWNER CLASS: org.eclipse.jdt.core.dom.ArrayCreation
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.ArrayType
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #2
+ID: dimensions
+OWNER CLASS: org.eclipse.jdt.core.dom.ArrayCreation
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Expression
+CYCLE RISK: true
+
+PROPERTY #3
+ID: initializer
+OWNER CLASS: org.eclipse.jdt.core.dom.ArrayCreation
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.ArrayInitializer
+MANDATORY: false
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 4
+NODE CONSTANT: ARRAY_INITIALIZER
+NODE CLASS: org.eclipse.jdt.core.dom.ArrayInitializer
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: expressions
+OWNER CLASS: org.eclipse.jdt.core.dom.ArrayInitializer
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Expression
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 5
+NODE CONSTANT: ARRAY_TYPE
+NODE CLASS: org.eclipse.jdt.core.dom.ArrayType
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: componentType
+OWNER CLASS: org.eclipse.jdt.core.dom.ArrayType
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Type
+MANDATORY: true
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 6
+NODE CONSTANT: ASSERT_STATEMENT
+NODE CLASS: org.eclipse.jdt.core.dom.AssertStatement
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: expression
+OWNER CLASS: org.eclipse.jdt.core.dom.AssertStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #2
+ID: message
+OWNER CLASS: org.eclipse.jdt.core.dom.AssertStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: false
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 7
+NODE CONSTANT: ASSIGNMENT
+NODE CLASS: org.eclipse.jdt.core.dom.Assignment
+PROPERTY COUNT: 3
+
+PROPERTY #1
+ID: leftHandSide
+OWNER CLASS: org.eclipse.jdt.core.dom.Assignment
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #2
+ID: operator
+OWNER CLASS: org.eclipse.jdt.core.dom.Assignment
+KIND: SIMPLE
+VALUE TYPE: org.eclipse.jdt.core.dom.Assignment$Operator
+MANDATORY: true
+
+PROPERTY #3
+ID: rightHandSide
+OWNER CLASS: org.eclipse.jdt.core.dom.Assignment
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 8
+NODE CONSTANT: BLOCK
+NODE CLASS: org.eclipse.jdt.core.dom.Block
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: statements
+OWNER CLASS: org.eclipse.jdt.core.dom.Block
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Statement
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 9
+NODE CONSTANT: BOOLEAN_LITERAL
+NODE CLASS: org.eclipse.jdt.core.dom.BooleanLiteral
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: booleanValue
+OWNER CLASS: org.eclipse.jdt.core.dom.BooleanLiteral
+KIND: SIMPLE
+VALUE TYPE: boolean
+MANDATORY: true
+
+
+--------------------------------
+NODE TYPE ID: 10
+NODE CONSTANT: BREAK_STATEMENT
+NODE CLASS: org.eclipse.jdt.core.dom.BreakStatement
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: label
+OWNER CLASS: org.eclipse.jdt.core.dom.BreakStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: false
+CYCLE RISK: false
+
+
+--------------------------------
+NODE TYPE ID: 11
+NODE CONSTANT: CAST_EXPRESSION
+NODE CLASS: org.eclipse.jdt.core.dom.CastExpression
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: type
+OWNER CLASS: org.eclipse.jdt.core.dom.CastExpression
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Type
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #2
+ID: expression
+OWNER CLASS: org.eclipse.jdt.core.dom.CastExpression
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 12
+NODE CONSTANT: CATCH_CLAUSE
+NODE CLASS: org.eclipse.jdt.core.dom.CatchClause
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: exception
+OWNER CLASS: org.eclipse.jdt.core.dom.CatchClause
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #2
+ID: body
+OWNER CLASS: org.eclipse.jdt.core.dom.CatchClause
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Block
+MANDATORY: true
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 13
+NODE CONSTANT: CHARACTER_LITERAL
+NODE CLASS: org.eclipse.jdt.core.dom.CharacterLiteral
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: escapedValue
+OWNER CLASS: org.eclipse.jdt.core.dom.CharacterLiteral
+KIND: SIMPLE
+VALUE TYPE: java.lang.String
+MANDATORY: true
+
+
+--------------------------------
+NODE TYPE ID: 14
+NODE CONSTANT: CLASS_INSTANCE_CREATION
+NODE CLASS: org.eclipse.jdt.core.dom.ClassInstanceCreation
+PROPERTY COUNT: 5
+
+PROPERTY #1
+ID: expression
+OWNER CLASS: org.eclipse.jdt.core.dom.ClassInstanceCreation
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: false
+CYCLE RISK: true
+
+PROPERTY #2
+ID: typeArguments
+OWNER CLASS: org.eclipse.jdt.core.dom.ClassInstanceCreation
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Type
+CYCLE RISK: false
+
+PROPERTY #3
+ID: type
+OWNER CLASS: org.eclipse.jdt.core.dom.ClassInstanceCreation
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Type
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #4
+ID: arguments
+OWNER CLASS: org.eclipse.jdt.core.dom.ClassInstanceCreation
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Expression
+CYCLE RISK: true
+
+PROPERTY #5
+ID: anonymousClassDeclaration
+OWNER CLASS: org.eclipse.jdt.core.dom.ClassInstanceCreation
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.AnonymousClassDeclaration
+MANDATORY: false
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 15
+NODE CONSTANT: COMPILATION_UNIT
+NODE CLASS: org.eclipse.jdt.core.dom.CompilationUnit
+PROPERTY COUNT: 3
+
+PROPERTY #1
+ID: package
+OWNER CLASS: org.eclipse.jdt.core.dom.CompilationUnit
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.PackageDeclaration
+MANDATORY: false
+CYCLE RISK: false
+
+PROPERTY #2
+ID: imports
+OWNER CLASS: org.eclipse.jdt.core.dom.CompilationUnit
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.ImportDeclaration
+CYCLE RISK: false
+
+PROPERTY #3
+ID: types
+OWNER CLASS: org.eclipse.jdt.core.dom.CompilationUnit
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.AbstractTypeDeclaration
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 16
+NODE CONSTANT: CONDITIONAL_EXPRESSION
+NODE CLASS: org.eclipse.jdt.core.dom.ConditionalExpression
+PROPERTY COUNT: 3
+
+PROPERTY #1
+ID: expression
+OWNER CLASS: org.eclipse.jdt.core.dom.ConditionalExpression
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #2
+ID: thenExpression
+OWNER CLASS: org.eclipse.jdt.core.dom.ConditionalExpression
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #3
+ID: elseExpression
+OWNER CLASS: org.eclipse.jdt.core.dom.ConditionalExpression
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 17
+NODE CONSTANT: CONSTRUCTOR_INVOCATION
+NODE CLASS: org.eclipse.jdt.core.dom.ConstructorInvocation
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: typeArguments
+OWNER CLASS: org.eclipse.jdt.core.dom.ConstructorInvocation
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Type
+CYCLE RISK: false
+
+PROPERTY #2
+ID: arguments
+OWNER CLASS: org.eclipse.jdt.core.dom.ConstructorInvocation
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Expression
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 18
+NODE CONSTANT: CONTINUE_STATEMENT
+NODE CLASS: org.eclipse.jdt.core.dom.ContinueStatement
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: label
+OWNER CLASS: org.eclipse.jdt.core.dom.ContinueStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: false
+CYCLE RISK: false
+
+
+--------------------------------
+NODE TYPE ID: 19
+NODE CONSTANT: DO_STATEMENT
+NODE CLASS: org.eclipse.jdt.core.dom.DoStatement
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: body
+OWNER CLASS: org.eclipse.jdt.core.dom.DoStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Statement
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #2
+ID: expression
+OWNER CLASS: org.eclipse.jdt.core.dom.DoStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 20
+NODE CONSTANT: EMPTY_STATEMENT
+NODE CLASS: org.eclipse.jdt.core.dom.EmptyStatement
+PROPERTY COUNT: 0
+
+
+--------------------------------
+NODE TYPE ID: 21
+NODE CONSTANT: EXPRESSION_STATEMENT
+NODE CLASS: org.eclipse.jdt.core.dom.ExpressionStatement
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: expression
+OWNER CLASS: org.eclipse.jdt.core.dom.ExpressionStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 22
+NODE CONSTANT: FIELD_ACCESS
+NODE CLASS: org.eclipse.jdt.core.dom.FieldAccess
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: expression
+OWNER CLASS: org.eclipse.jdt.core.dom.FieldAccess
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #2
+ID: name
+OWNER CLASS: org.eclipse.jdt.core.dom.FieldAccess
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: true
+CYCLE RISK: false
+
+
+--------------------------------
+NODE TYPE ID: 23
+NODE CONSTANT: FIELD_DECLARATION
+NODE CLASS: org.eclipse.jdt.core.dom.FieldDeclaration
+PROPERTY COUNT: 4
+
+PROPERTY #1
+ID: javadoc
+OWNER CLASS: org.eclipse.jdt.core.dom.FieldDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Javadoc
+MANDATORY: false
+CYCLE RISK: false
+
+PROPERTY #2
+ID: modifiers
+OWNER CLASS: org.eclipse.jdt.core.dom.FieldDeclaration
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.IExtendedModifier
+CYCLE RISK: true
+
+PROPERTY #3
+ID: type
+OWNER CLASS: org.eclipse.jdt.core.dom.FieldDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Type
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #4
+ID: fragments
+OWNER CLASS: org.eclipse.jdt.core.dom.FieldDeclaration
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.VariableDeclarationFragment
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 24
+NODE CONSTANT: FOR_STATEMENT
+NODE CLASS: org.eclipse.jdt.core.dom.ForStatement
+PROPERTY COUNT: 4
+
+PROPERTY #1
+ID: initializers
+OWNER CLASS: org.eclipse.jdt.core.dom.ForStatement
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Expression
+CYCLE RISK: true
+
+PROPERTY #2
+ID: expression
+OWNER CLASS: org.eclipse.jdt.core.dom.ForStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: false
+CYCLE RISK: true
+
+PROPERTY #3
+ID: updaters
+OWNER CLASS: org.eclipse.jdt.core.dom.ForStatement
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Expression
+CYCLE RISK: true
+
+PROPERTY #4
+ID: body
+OWNER CLASS: org.eclipse.jdt.core.dom.ForStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Statement
+MANDATORY: true
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 25
+NODE CONSTANT: IF_STATEMENT
+NODE CLASS: org.eclipse.jdt.core.dom.IfStatement
+PROPERTY COUNT: 3
+
+PROPERTY #1
+ID: expression
+OWNER CLASS: org.eclipse.jdt.core.dom.IfStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #2
+ID: thenStatement
+OWNER CLASS: org.eclipse.jdt.core.dom.IfStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Statement
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #3
+ID: elseStatement
+OWNER CLASS: org.eclipse.jdt.core.dom.IfStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Statement
+MANDATORY: false
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 26
+NODE CONSTANT: IMPORT_DECLARATION
+NODE CLASS: org.eclipse.jdt.core.dom.ImportDeclaration
+PROPERTY COUNT: 3
+
+PROPERTY #1
+ID: static
+OWNER CLASS: org.eclipse.jdt.core.dom.ImportDeclaration
+KIND: SIMPLE
+VALUE TYPE: boolean
+MANDATORY: true
+
+PROPERTY #2
+ID: name
+OWNER CLASS: org.eclipse.jdt.core.dom.ImportDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Name
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #3
+ID: onDemand
+OWNER CLASS: org.eclipse.jdt.core.dom.ImportDeclaration
+KIND: SIMPLE
+VALUE TYPE: boolean
+MANDATORY: true
+
+
+--------------------------------
+NODE TYPE ID: 27
+NODE CONSTANT: INFIX_EXPRESSION
+NODE CLASS: org.eclipse.jdt.core.dom.InfixExpression
+PROPERTY COUNT: 4
+
+PROPERTY #1
+ID: leftOperand
+OWNER CLASS: org.eclipse.jdt.core.dom.InfixExpression
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #2
+ID: operator
+OWNER CLASS: org.eclipse.jdt.core.dom.InfixExpression
+KIND: SIMPLE
+VALUE TYPE: org.eclipse.jdt.core.dom.InfixExpression$Operator
+MANDATORY: true
+
+PROPERTY #3
+ID: rightOperand
+OWNER CLASS: org.eclipse.jdt.core.dom.InfixExpression
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #4
+ID: extendedOperands
+OWNER CLASS: org.eclipse.jdt.core.dom.InfixExpression
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Expression
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 28
+NODE CONSTANT: INITIALIZER
+NODE CLASS: org.eclipse.jdt.core.dom.Initializer
+PROPERTY COUNT: 3
+
+PROPERTY #1
+ID: javadoc
+OWNER CLASS: org.eclipse.jdt.core.dom.Initializer
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Javadoc
+MANDATORY: false
+CYCLE RISK: false
+
+PROPERTY #2
+ID: modifiers
+OWNER CLASS: org.eclipse.jdt.core.dom.Initializer
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.IExtendedModifier
+CYCLE RISK: true
+
+PROPERTY #3
+ID: body
+OWNER CLASS: org.eclipse.jdt.core.dom.Initializer
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Block
+MANDATORY: true
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 29
+NODE CONSTANT: JAVADOC
+NODE CLASS: org.eclipse.jdt.core.dom.Javadoc
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: tags
+OWNER CLASS: org.eclipse.jdt.core.dom.Javadoc
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.TagElement
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 30
+NODE CONSTANT: LABELED_STATEMENT
+NODE CLASS: org.eclipse.jdt.core.dom.LabeledStatement
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: label
+OWNER CLASS: org.eclipse.jdt.core.dom.LabeledStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #2
+ID: body
+OWNER CLASS: org.eclipse.jdt.core.dom.LabeledStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Statement
+MANDATORY: true
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 31
+NODE CONSTANT: METHOD_DECLARATION
+NODE CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+PROPERTY COUNT: 10
+
+PROPERTY #1
+ID: javadoc
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Javadoc
+MANDATORY: false
+CYCLE RISK: false
+
+PROPERTY #2
+ID: modifiers
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.IExtendedModifier
+CYCLE RISK: true
+
+PROPERTY #3
+ID: constructor
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+KIND: SIMPLE
+VALUE TYPE: boolean
+MANDATORY: true
+
+PROPERTY #4
+ID: typeParameters
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.TypeParameter
+CYCLE RISK: false
+
+PROPERTY #5
+ID: returnType2
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Type
+MANDATORY: false
+CYCLE RISK: false
+
+PROPERTY #6
+ID: name
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #7
+ID: parameters
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+CYCLE RISK: true
+
+PROPERTY #8
+ID: extraDimensions
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+KIND: SIMPLE
+VALUE TYPE: int
+MANDATORY: true
+
+PROPERTY #9
+ID: thrownExceptions
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Name
+CYCLE RISK: false
+
+PROPERTY #10
+ID: body
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Block
+MANDATORY: false
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 32
+NODE CONSTANT: METHOD_INVOCATION
+NODE CLASS: org.eclipse.jdt.core.dom.MethodInvocation
+PROPERTY COUNT: 4
+
+PROPERTY #1
+ID: expression
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodInvocation
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: false
+CYCLE RISK: true
+
+PROPERTY #2
+ID: typeArguments
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodInvocation
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Type
+CYCLE RISK: false
+
+PROPERTY #3
+ID: name
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodInvocation
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #4
+ID: arguments
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodInvocation
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Expression
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 33
+NODE CONSTANT: NULL_LITERAL
+NODE CLASS: org.eclipse.jdt.core.dom.NullLiteral
+PROPERTY COUNT: 0
+
+
+--------------------------------
+NODE TYPE ID: 34
+NODE CONSTANT: NUMBER_LITERAL
+NODE CLASS: org.eclipse.jdt.core.dom.NumberLiteral
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: token
+OWNER CLASS: org.eclipse.jdt.core.dom.NumberLiteral
+KIND: SIMPLE
+VALUE TYPE: java.lang.String
+MANDATORY: true
+
+
+--------------------------------
+NODE TYPE ID: 35
+NODE CONSTANT: PACKAGE_DECLARATION
+NODE CLASS: org.eclipse.jdt.core.dom.PackageDeclaration
+PROPERTY COUNT: 3
+
+PROPERTY #1
+ID: javadoc
+OWNER CLASS: org.eclipse.jdt.core.dom.PackageDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Javadoc
+MANDATORY: false
+CYCLE RISK: false
+
+PROPERTY #2
+ID: annotations
+OWNER CLASS: org.eclipse.jdt.core.dom.PackageDeclaration
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Annotation
+CYCLE RISK: true
+
+PROPERTY #3
+ID: name
+OWNER CLASS: org.eclipse.jdt.core.dom.PackageDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Name
+MANDATORY: true
+CYCLE RISK: false
+
+
+--------------------------------
+NODE TYPE ID: 36
+NODE CONSTANT: PARENTHESIZED_EXPRESSION
+NODE CLASS: org.eclipse.jdt.core.dom.ParenthesizedExpression
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: expression
+OWNER CLASS: org.eclipse.jdt.core.dom.ParenthesizedExpression
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 37
+NODE CONSTANT: POSTFIX_EXPRESSION
+NODE CLASS: org.eclipse.jdt.core.dom.PostfixExpression
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: operand
+OWNER CLASS: org.eclipse.jdt.core.dom.PostfixExpression
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #2
+ID: operator
+OWNER CLASS: org.eclipse.jdt.core.dom.PostfixExpression
+KIND: SIMPLE
+VALUE TYPE: org.eclipse.jdt.core.dom.PostfixExpression$Operator
+MANDATORY: true
+
+
+--------------------------------
+NODE TYPE ID: 38
+NODE CONSTANT: PREFIX_EXPRESSION
+NODE CLASS: org.eclipse.jdt.core.dom.PrefixExpression
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: operator
+OWNER CLASS: org.eclipse.jdt.core.dom.PrefixExpression
+KIND: SIMPLE
+VALUE TYPE: org.eclipse.jdt.core.dom.PrefixExpression$Operator
+MANDATORY: true
+
+PROPERTY #2
+ID: operand
+OWNER CLASS: org.eclipse.jdt.core.dom.PrefixExpression
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 39
+NODE CONSTANT: PRIMITIVE_TYPE
+NODE CLASS: org.eclipse.jdt.core.dom.PrimitiveType
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: primitiveTypeCode
+OWNER CLASS: org.eclipse.jdt.core.dom.PrimitiveType
+KIND: SIMPLE
+VALUE TYPE: org.eclipse.jdt.core.dom.PrimitiveType$Code
+MANDATORY: true
+
+
+--------------------------------
+NODE TYPE ID: 40
+NODE CONSTANT: QUALIFIED_NAME
+NODE CLASS: org.eclipse.jdt.core.dom.QualifiedName
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: qualifier
+OWNER CLASS: org.eclipse.jdt.core.dom.QualifiedName
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Name
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #2
+ID: name
+OWNER CLASS: org.eclipse.jdt.core.dom.QualifiedName
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: true
+CYCLE RISK: false
+
+
+--------------------------------
+NODE TYPE ID: 41
+NODE CONSTANT: RETURN_STATEMENT
+NODE CLASS: org.eclipse.jdt.core.dom.ReturnStatement
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: expression
+OWNER CLASS: org.eclipse.jdt.core.dom.ReturnStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: false
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 42
+NODE CONSTANT: SIMPLE_NAME
+NODE CLASS: org.eclipse.jdt.core.dom.SimpleName
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: identifier
+OWNER CLASS: org.eclipse.jdt.core.dom.SimpleName
+KIND: SIMPLE
+VALUE TYPE: java.lang.String
+MANDATORY: true
+
+
+--------------------------------
+NODE TYPE ID: 43
+NODE CONSTANT: SIMPLE_TYPE
+NODE CLASS: org.eclipse.jdt.core.dom.SimpleType
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: name
+OWNER CLASS: org.eclipse.jdt.core.dom.SimpleType
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Name
+MANDATORY: true
+CYCLE RISK: false
+
+
+--------------------------------
+NODE TYPE ID: 44
+NODE CONSTANT: SINGLE_VARIABLE_DECLARATION
+NODE CLASS: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+PROPERTY COUNT: 6
+
+PROPERTY #1
+ID: modifiers
+OWNER CLASS: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.IExtendedModifier
+CYCLE RISK: true
+
+PROPERTY #2
+ID: type
+OWNER CLASS: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Type
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #3
+ID: varargs
+OWNER CLASS: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+KIND: SIMPLE
+VALUE TYPE: boolean
+MANDATORY: true
+
+PROPERTY #4
+ID: name
+OWNER CLASS: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #5
+ID: extraDimensions
+OWNER CLASS: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+KIND: SIMPLE
+VALUE TYPE: int
+MANDATORY: true
+
+PROPERTY #6
+ID: initializer
+OWNER CLASS: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: false
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 45
+NODE CONSTANT: STRING_LITERAL
+NODE CLASS: org.eclipse.jdt.core.dom.StringLiteral
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: escapedValue
+OWNER CLASS: org.eclipse.jdt.core.dom.StringLiteral
+KIND: SIMPLE
+VALUE TYPE: java.lang.String
+MANDATORY: true
+
+
+--------------------------------
+NODE TYPE ID: 46
+NODE CONSTANT: SUPER_CONSTRUCTOR_INVOCATION
+NODE CLASS: org.eclipse.jdt.core.dom.SuperConstructorInvocation
+PROPERTY COUNT: 3
+
+PROPERTY #1
+ID: expression
+OWNER CLASS: org.eclipse.jdt.core.dom.SuperConstructorInvocation
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: false
+CYCLE RISK: true
+
+PROPERTY #2
+ID: typeArguments
+OWNER CLASS: org.eclipse.jdt.core.dom.SuperConstructorInvocation
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Type
+CYCLE RISK: false
+
+PROPERTY #3
+ID: arguments
+OWNER CLASS: org.eclipse.jdt.core.dom.SuperConstructorInvocation
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Expression
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 47
+NODE CONSTANT: SUPER_FIELD_ACCESS
+NODE CLASS: org.eclipse.jdt.core.dom.SuperFieldAccess
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: qualifier
+OWNER CLASS: org.eclipse.jdt.core.dom.SuperFieldAccess
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Name
+MANDATORY: false
+CYCLE RISK: false
+
+PROPERTY #2
+ID: name
+OWNER CLASS: org.eclipse.jdt.core.dom.SuperFieldAccess
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: true
+CYCLE RISK: false
+
+
+--------------------------------
+NODE TYPE ID: 48
+NODE CONSTANT: SUPER_METHOD_INVOCATION
+NODE CLASS: org.eclipse.jdt.core.dom.SuperMethodInvocation
+PROPERTY COUNT: 4
+
+PROPERTY #1
+ID: qualifier
+OWNER CLASS: org.eclipse.jdt.core.dom.SuperMethodInvocation
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Name
+MANDATORY: false
+CYCLE RISK: false
+
+PROPERTY #2
+ID: typeArguments
+OWNER CLASS: org.eclipse.jdt.core.dom.SuperMethodInvocation
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Type
+CYCLE RISK: false
+
+PROPERTY #3
+ID: name
+OWNER CLASS: org.eclipse.jdt.core.dom.SuperMethodInvocation
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #4
+ID: arguments
+OWNER CLASS: org.eclipse.jdt.core.dom.SuperMethodInvocation
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Expression
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 49
+NODE CONSTANT: SWITCH_CASE
+NODE CLASS: org.eclipse.jdt.core.dom.SwitchCase
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: expression
+OWNER CLASS: org.eclipse.jdt.core.dom.SwitchCase
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: false
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 50
+NODE CONSTANT: SWITCH_STATEMENT
+NODE CLASS: org.eclipse.jdt.core.dom.SwitchStatement
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: expression
+OWNER CLASS: org.eclipse.jdt.core.dom.SwitchStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #2
+ID: statements
+OWNER CLASS: org.eclipse.jdt.core.dom.SwitchStatement
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Statement
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 51
+NODE CONSTANT: SYNCHRONIZED_STATEMENT
+NODE CLASS: org.eclipse.jdt.core.dom.SynchronizedStatement
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: expression
+OWNER CLASS: org.eclipse.jdt.core.dom.SynchronizedStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #2
+ID: body
+OWNER CLASS: org.eclipse.jdt.core.dom.SynchronizedStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Block
+MANDATORY: true
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 52
+NODE CONSTANT: THIS_EXPRESSION
+NODE CLASS: org.eclipse.jdt.core.dom.ThisExpression
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: qualifier
+OWNER CLASS: org.eclipse.jdt.core.dom.ThisExpression
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Name
+MANDATORY: false
+CYCLE RISK: false
+
+
+--------------------------------
+NODE TYPE ID: 53
+NODE CONSTANT: THROW_STATEMENT
+NODE CLASS: org.eclipse.jdt.core.dom.ThrowStatement
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: expression
+OWNER CLASS: org.eclipse.jdt.core.dom.ThrowStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 54
+NODE CONSTANT: TRY_STATEMENT
+NODE CLASS: org.eclipse.jdt.core.dom.TryStatement
+PROPERTY COUNT: 4
+
+PROPERTY #1
+ID: resources
+OWNER CLASS: org.eclipse.jdt.core.dom.TryStatement
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.VariableDeclarationExpression
+CYCLE RISK: true
+
+PROPERTY #2
+ID: body
+OWNER CLASS: org.eclipse.jdt.core.dom.TryStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Block
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #3
+ID: catchClauses
+OWNER CLASS: org.eclipse.jdt.core.dom.TryStatement
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.CatchClause
+CYCLE RISK: true
+
+PROPERTY #4
+ID: finally
+OWNER CLASS: org.eclipse.jdt.core.dom.TryStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Block
+MANDATORY: false
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 55
+NODE CONSTANT: TYPE_DECLARATION
+NODE CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+PROPERTY COUNT: 8
+
+PROPERTY #1
+ID: javadoc
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Javadoc
+MANDATORY: false
+CYCLE RISK: false
+
+PROPERTY #2
+ID: modifiers
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.IExtendedModifier
+CYCLE RISK: true
+
+PROPERTY #3
+ID: interface
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+KIND: SIMPLE
+VALUE TYPE: boolean
+MANDATORY: true
+
+PROPERTY #4
+ID: name
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #5
+ID: typeParameters
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.TypeParameter
+CYCLE RISK: false
+
+PROPERTY #6
+ID: superclassType
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Type
+MANDATORY: false
+CYCLE RISK: false
+
+PROPERTY #7
+ID: superInterfaceTypes
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Type
+CYCLE RISK: false
+
+PROPERTY #8
+ID: bodyDeclarations
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclaration
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.BodyDeclaration
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 56
+NODE CONSTANT: TYPE_DECLARATION_STATEMENT
+NODE CLASS: org.eclipse.jdt.core.dom.TypeDeclarationStatement
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: declaration
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeDeclarationStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.AbstractTypeDeclaration
+MANDATORY: true
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 57
+NODE CONSTANT: TYPE_LITERAL
+NODE CLASS: org.eclipse.jdt.core.dom.TypeLiteral
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: type
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeLiteral
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Type
+MANDATORY: true
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 58
+NODE CONSTANT: VARIABLE_DECLARATION_EXPRESSION
+NODE CLASS: org.eclipse.jdt.core.dom.VariableDeclarationExpression
+PROPERTY COUNT: 3
+
+PROPERTY #1
+ID: modifiers
+OWNER CLASS: org.eclipse.jdt.core.dom.VariableDeclarationExpression
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.IExtendedModifier
+CYCLE RISK: true
+
+PROPERTY #2
+ID: type
+OWNER CLASS: org.eclipse.jdt.core.dom.VariableDeclarationExpression
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Type
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #3
+ID: fragments
+OWNER CLASS: org.eclipse.jdt.core.dom.VariableDeclarationExpression
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.VariableDeclarationFragment
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 59
+NODE CONSTANT: VARIABLE_DECLARATION_FRAGMENT
+NODE CLASS: org.eclipse.jdt.core.dom.VariableDeclarationFragment
+PROPERTY COUNT: 3
+
+PROPERTY #1
+ID: name
+OWNER CLASS: org.eclipse.jdt.core.dom.VariableDeclarationFragment
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #2
+ID: extraDimensions
+OWNER CLASS: org.eclipse.jdt.core.dom.VariableDeclarationFragment
+KIND: SIMPLE
+VALUE TYPE: int
+MANDATORY: true
+
+PROPERTY #3
+ID: initializer
+OWNER CLASS: org.eclipse.jdt.core.dom.VariableDeclarationFragment
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: false
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 60
+NODE CONSTANT: VARIABLE_DECLARATION_STATEMENT
+NODE CLASS: org.eclipse.jdt.core.dom.VariableDeclarationStatement
+PROPERTY COUNT: 3
+
+PROPERTY #1
+ID: modifiers
+OWNER CLASS: org.eclipse.jdt.core.dom.VariableDeclarationStatement
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.IExtendedModifier
+CYCLE RISK: true
+
+PROPERTY #2
+ID: type
+OWNER CLASS: org.eclipse.jdt.core.dom.VariableDeclarationStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Type
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #3
+ID: fragments
+OWNER CLASS: org.eclipse.jdt.core.dom.VariableDeclarationStatement
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.VariableDeclarationFragment
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 61
+NODE CONSTANT: WHILE_STATEMENT
+NODE CLASS: org.eclipse.jdt.core.dom.WhileStatement
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: expression
+OWNER CLASS: org.eclipse.jdt.core.dom.WhileStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #2
+ID: body
+OWNER CLASS: org.eclipse.jdt.core.dom.WhileStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Statement
+MANDATORY: true
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 62
+NODE CONSTANT: INSTANCEOF_EXPRESSION
+NODE CLASS: org.eclipse.jdt.core.dom.InstanceofExpression
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: leftOperand
+OWNER CLASS: org.eclipse.jdt.core.dom.InstanceofExpression
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #2
+ID: rightOperand
+OWNER CLASS: org.eclipse.jdt.core.dom.InstanceofExpression
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Type
+MANDATORY: true
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 63
+NODE CONSTANT: LINE_COMMENT
+NODE CLASS: org.eclipse.jdt.core.dom.LineComment
+PROPERTY COUNT: 0
+
+
+--------------------------------
+NODE TYPE ID: 64
+NODE CONSTANT: BLOCK_COMMENT
+NODE CLASS: org.eclipse.jdt.core.dom.BlockComment
+PROPERTY COUNT: 0
+
+
+--------------------------------
+NODE TYPE ID: 65
+NODE CONSTANT: TAG_ELEMENT
+NODE CLASS: org.eclipse.jdt.core.dom.TagElement
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: tagName
+OWNER CLASS: org.eclipse.jdt.core.dom.TagElement
+KIND: SIMPLE
+VALUE TYPE: java.lang.String
+MANDATORY: false
+
+PROPERTY #2
+ID: fragments
+OWNER CLASS: org.eclipse.jdt.core.dom.TagElement
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.IDocElement
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 66
+NODE CONSTANT: TEXT_ELEMENT
+NODE CLASS: org.eclipse.jdt.core.dom.TextElement
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: text
+OWNER CLASS: org.eclipse.jdt.core.dom.TextElement
+KIND: SIMPLE
+VALUE TYPE: java.lang.String
+MANDATORY: true
+
+
+--------------------------------
+NODE TYPE ID: 67
+NODE CONSTANT: MEMBER_REF
+NODE CLASS: org.eclipse.jdt.core.dom.MemberRef
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: qualifier
+OWNER CLASS: org.eclipse.jdt.core.dom.MemberRef
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Name
+MANDATORY: false
+CYCLE RISK: false
+
+PROPERTY #2
+ID: name
+OWNER CLASS: org.eclipse.jdt.core.dom.MemberRef
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: true
+CYCLE RISK: false
+
+
+--------------------------------
+NODE TYPE ID: 68
+NODE CONSTANT: METHOD_REF
+NODE CLASS: org.eclipse.jdt.core.dom.MethodRef
+PROPERTY COUNT: 3
+
+PROPERTY #1
+ID: qualifier
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodRef
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Name
+MANDATORY: false
+CYCLE RISK: false
+
+PROPERTY #2
+ID: name
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodRef
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #3
+ID: parameters
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodRef
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.MethodRefParameter
+CYCLE RISK: false
+
+
+--------------------------------
+NODE TYPE ID: 69
+NODE CONSTANT: METHOD_REF_PARAMETER
+NODE CLASS: org.eclipse.jdt.core.dom.MethodRefParameter
+PROPERTY COUNT: 3
+
+PROPERTY #1
+ID: type
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodRefParameter
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Type
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #2
+ID: varargs
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodRefParameter
+KIND: SIMPLE
+VALUE TYPE: boolean
+MANDATORY: true
+
+PROPERTY #3
+ID: name
+OWNER CLASS: org.eclipse.jdt.core.dom.MethodRefParameter
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: false
+CYCLE RISK: false
+
+
+--------------------------------
+NODE TYPE ID: 70
+NODE CONSTANT: ENHANCED_FOR_STATEMENT
+NODE CLASS: org.eclipse.jdt.core.dom.EnhancedForStatement
+PROPERTY COUNT: 3
+
+PROPERTY #1
+ID: parameter
+OWNER CLASS: org.eclipse.jdt.core.dom.EnhancedForStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SingleVariableDeclaration
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #2
+ID: expression
+OWNER CLASS: org.eclipse.jdt.core.dom.EnhancedForStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #3
+ID: body
+OWNER CLASS: org.eclipse.jdt.core.dom.EnhancedForStatement
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Statement
+MANDATORY: true
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 71
+NODE CONSTANT: ENUM_DECLARATION
+NODE CLASS: org.eclipse.jdt.core.dom.EnumDeclaration
+PROPERTY COUNT: 6
+
+PROPERTY #1
+ID: javadoc
+OWNER CLASS: org.eclipse.jdt.core.dom.EnumDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Javadoc
+MANDATORY: false
+CYCLE RISK: false
+
+PROPERTY #2
+ID: modifiers
+OWNER CLASS: org.eclipse.jdt.core.dom.EnumDeclaration
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.IExtendedModifier
+CYCLE RISK: true
+
+PROPERTY #3
+ID: name
+OWNER CLASS: org.eclipse.jdt.core.dom.EnumDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #4
+ID: superInterfaceTypes
+OWNER CLASS: org.eclipse.jdt.core.dom.EnumDeclaration
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Type
+CYCLE RISK: false
+
+PROPERTY #5
+ID: enumConstants
+OWNER CLASS: org.eclipse.jdt.core.dom.EnumDeclaration
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.EnumConstantDeclaration
+CYCLE RISK: true
+
+PROPERTY #6
+ID: bodyDeclarations
+OWNER CLASS: org.eclipse.jdt.core.dom.EnumDeclaration
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.BodyDeclaration
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 72
+NODE CONSTANT: ENUM_CONSTANT_DECLARATION
+NODE CLASS: org.eclipse.jdt.core.dom.EnumConstantDeclaration
+PROPERTY COUNT: 5
+
+PROPERTY #1
+ID: javadoc
+OWNER CLASS: org.eclipse.jdt.core.dom.EnumConstantDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Javadoc
+MANDATORY: false
+CYCLE RISK: false
+
+PROPERTY #2
+ID: modifiers
+OWNER CLASS: org.eclipse.jdt.core.dom.EnumConstantDeclaration
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.IExtendedModifier
+CYCLE RISK: true
+
+PROPERTY #3
+ID: name
+OWNER CLASS: org.eclipse.jdt.core.dom.EnumConstantDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #4
+ID: arguments
+OWNER CLASS: org.eclipse.jdt.core.dom.EnumConstantDeclaration
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Expression
+CYCLE RISK: false
+
+PROPERTY #5
+ID: anonymousClassDeclaration
+OWNER CLASS: org.eclipse.jdt.core.dom.EnumConstantDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.AnonymousClassDeclaration
+MANDATORY: false
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 73
+NODE CONSTANT: TYPE_PARAMETER
+NODE CLASS: org.eclipse.jdt.core.dom.TypeParameter
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: name
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeParameter
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #2
+ID: typeBounds
+OWNER CLASS: org.eclipse.jdt.core.dom.TypeParameter
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Type
+CYCLE RISK: false
+
+
+--------------------------------
+NODE TYPE ID: 74
+NODE CONSTANT: PARAMETERIZED_TYPE
+NODE CLASS: org.eclipse.jdt.core.dom.ParameterizedType
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: type
+OWNER CLASS: org.eclipse.jdt.core.dom.ParameterizedType
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Type
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #2
+ID: typeArguments
+OWNER CLASS: org.eclipse.jdt.core.dom.ParameterizedType
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Type
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 75
+NODE CONSTANT: QUALIFIED_TYPE
+NODE CLASS: org.eclipse.jdt.core.dom.QualifiedType
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: qualifier
+OWNER CLASS: org.eclipse.jdt.core.dom.QualifiedType
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Type
+MANDATORY: true
+CYCLE RISK: true
+
+PROPERTY #2
+ID: name
+OWNER CLASS: org.eclipse.jdt.core.dom.QualifiedType
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: true
+CYCLE RISK: false
+
+
+--------------------------------
+NODE TYPE ID: 76
+NODE CONSTANT: WILDCARD_TYPE
+NODE CLASS: org.eclipse.jdt.core.dom.WildcardType
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: bound
+OWNER CLASS: org.eclipse.jdt.core.dom.WildcardType
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Type
+MANDATORY: false
+CYCLE RISK: true
+
+PROPERTY #2
+ID: upperBound
+OWNER CLASS: org.eclipse.jdt.core.dom.WildcardType
+KIND: SIMPLE
+VALUE TYPE: boolean
+MANDATORY: true
+
+
+--------------------------------
+NODE TYPE ID: 77
+NODE CONSTANT: NORMAL_ANNOTATION
+NODE CLASS: org.eclipse.jdt.core.dom.NormalAnnotation
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: typeName
+OWNER CLASS: org.eclipse.jdt.core.dom.NormalAnnotation
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Name
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #2
+ID: values
+OWNER CLASS: org.eclipse.jdt.core.dom.NormalAnnotation
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.MemberValuePair
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 78
+NODE CONSTANT: MARKER_ANNOTATION
+NODE CLASS: org.eclipse.jdt.core.dom.MarkerAnnotation
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: typeName
+OWNER CLASS: org.eclipse.jdt.core.dom.MarkerAnnotation
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Name
+MANDATORY: true
+CYCLE RISK: false
+
+
+--------------------------------
+NODE TYPE ID: 79
+NODE CONSTANT: SINGLE_MEMBER_ANNOTATION
+NODE CLASS: org.eclipse.jdt.core.dom.SingleMemberAnnotation
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: typeName
+OWNER CLASS: org.eclipse.jdt.core.dom.SingleMemberAnnotation
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Name
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #2
+ID: value
+OWNER CLASS: org.eclipse.jdt.core.dom.SingleMemberAnnotation
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 80
+NODE CONSTANT: MEMBER_VALUE_PAIR
+NODE CLASS: org.eclipse.jdt.core.dom.MemberValuePair
+PROPERTY COUNT: 2
+
+PROPERTY #1
+ID: name
+OWNER CLASS: org.eclipse.jdt.core.dom.MemberValuePair
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #2
+ID: value
+OWNER CLASS: org.eclipse.jdt.core.dom.MemberValuePair
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: true
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 81
+NODE CONSTANT: ANNOTATION_TYPE_DECLARATION
+NODE CLASS: org.eclipse.jdt.core.dom.AnnotationTypeDeclaration
+PROPERTY COUNT: 4
+
+PROPERTY #1
+ID: javadoc
+OWNER CLASS: org.eclipse.jdt.core.dom.AnnotationTypeDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Javadoc
+MANDATORY: false
+CYCLE RISK: false
+
+PROPERTY #2
+ID: modifiers
+OWNER CLASS: org.eclipse.jdt.core.dom.AnnotationTypeDeclaration
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.IExtendedModifier
+CYCLE RISK: true
+
+PROPERTY #3
+ID: name
+OWNER CLASS: org.eclipse.jdt.core.dom.AnnotationTypeDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #4
+ID: bodyDeclarations
+OWNER CLASS: org.eclipse.jdt.core.dom.AnnotationTypeDeclaration
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.BodyDeclaration
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 82
+NODE CONSTANT: ANNOTATION_TYPE_MEMBER_DECLARATION
+NODE CLASS: org.eclipse.jdt.core.dom.AnnotationTypeMemberDeclaration
+PROPERTY COUNT: 5
+
+PROPERTY #1
+ID: javadoc
+OWNER CLASS: org.eclipse.jdt.core.dom.AnnotationTypeMemberDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Javadoc
+MANDATORY: false
+CYCLE RISK: false
+
+PROPERTY #2
+ID: modifiers
+OWNER CLASS: org.eclipse.jdt.core.dom.AnnotationTypeMemberDeclaration
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.IExtendedModifier
+CYCLE RISK: true
+
+PROPERTY #3
+ID: type
+OWNER CLASS: org.eclipse.jdt.core.dom.AnnotationTypeMemberDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Type
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #4
+ID: name
+OWNER CLASS: org.eclipse.jdt.core.dom.AnnotationTypeMemberDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.SimpleName
+MANDATORY: true
+CYCLE RISK: false
+
+PROPERTY #5
+ID: default
+OWNER CLASS: org.eclipse.jdt.core.dom.AnnotationTypeMemberDeclaration
+KIND: CHILD
+CHILD TYPE: org.eclipse.jdt.core.dom.Expression
+MANDATORY: false
+CYCLE RISK: true
+
+
+--------------------------------
+NODE TYPE ID: 83
+NODE CONSTANT: MODIFIER
+NODE CLASS: org.eclipse.jdt.core.dom.Modifier
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: keyword
+OWNER CLASS: org.eclipse.jdt.core.dom.Modifier
+KIND: SIMPLE
+VALUE TYPE: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword
+MANDATORY: true
+
+
+--------------------------------
+NODE TYPE ID: 84
+NODE CONSTANT: UNION_TYPE
+NODE CLASS: org.eclipse.jdt.core.dom.UnionType
+PROPERTY COUNT: 1
+
+PROPERTY #1
+ID: types
+OWNER CLASS: org.eclipse.jdt.core.dom.UnionType
+KIND: CHILD LIST
+ELEMENT TYPE: org.eclipse.jdt.core.dom.Type
+CYCLE RISK: true
+
+
+
+FINAL EXTRACTION SUMMARY
+========================
+Discovered Nodes: 92
+JLS4 Supported Nodes: 84
+JLS4 Unsupported Nodes: 8
+Failed Node Extractions: 0
+
+Total Structural Properties: 194
+Simple Properties: 23
+Child Properties: 116
+Child List Properties: 55
+Unknown Properties: 0
+
+Mandatory Properties: 101
+Optional Properties: 38
+
+Rejected Constants: 6
+Duplicate Constants: 0

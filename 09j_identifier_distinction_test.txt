@@ -1,0 +1,18 @@
+JDT IDENTIFIER DISTINCTION TEST
+================================
+SOURCE:
+class Sample { int value; int Value; int a; int ?;}
+
+FIELD DETAILS
+-------------
+FIELD: value | LENGTH: 5
+FIELD: Value | LENGTH: 5
+FIELD: a | LENGTH: 1 | CODE UNIT: U+0061
+FIELD: ? | LENGTH: 1 | CODE UNIT: U+03B1
+
+PARSER ERRORS: 0
+FIELDS FOUND: 4
+
+EXPECTED: 4 DISTINCT FIELDS
+NAME VERIFICATION: PASS
+RESULT: PASS

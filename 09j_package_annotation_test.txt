@@ -1,0 +1,49 @@
+JDT PACKAGE ANNOTATION TEST
+===========================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+SOURCE CODE
+-----------
+@Deprecated
+package sample;
+
+PARSER DIAGNOSTICS
+------------------
+NO DIAGNOSTICS
+
+COMPILATION UNIT
+----------------
+Package exists: true
+Package name: sample
+
+PACKAGE ANNOTATIONS
+------------------
+Annotation count: 1
+
+ANNOTATION #1
+Node class: MarkerAnnotation
+Node type: 78
+Source: @Deprecated
+Parent is PackageDeclaration: true
+Annotation name: Deprecated
+
+STRUCTURAL PROPERTY CHECK
+-------------------------
+annotations() returns List: true
+First annotation is MarkerAnnotation: true
+First annotation is SingleMemberAnnotation: false
+First annotation is NormalAnnotation: false
+
+PACKAGE JAVADOC CHECK
+---------------------
+Package Javadoc exists: false
+
+AST VISITOR CHECK
+-----------------
+Annotations found by ASTVisitor: 1
+
+FINAL RESULT
+------------
+PASS

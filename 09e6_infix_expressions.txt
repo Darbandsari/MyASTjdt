@@ -1,0 +1,1678 @@
+JDT INFIX EXPRESSIONS TEST
+========================================
+
+JDT AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+PURPOSE:
+1. Inspect InfixExpression structure.
+2. Inspect left and right operands.
+3. Inspect extended operands.
+4. Inspect nested expression structure.
+5. Inspect operator precedence representation.
+6. Inspect parent positions.
+7. Extract structural property metadata.
+
+Operator domains are not re-extracted.
+
+
+----------------------------------------
+TEST: 1 - 01 - ADDITION
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b) { int result = a + b; } }
+
+
+========================================
+INFIX EXPRESSION STRUCTURAL METADATA
+========================================
+NODE: InfixExpression
+PROPERTY COUNT: 4
+
+PROPERTY ID: leftOperand
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: true
+CURRENT CHILD CLASS: SimpleName
+
+PROPERTY ID: operator
+PROPERTY CLASS: SimplePropertyDescriptor
+VALUE TYPE: Operator
+MANDATORY: true
+CURRENT VALUE: +
+
+PROPERTY ID: rightOperand
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: true
+CURRENT CHILD CLASS: SimpleName
+
+PROPERTY ID: extendedOperands
+PROPERTY CLASS: ChildListPropertyDescriptor
+ELEMENT TYPE: Expression
+CARDINALITY: LIST
+CURRENT LIST SIZE: 0
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a + b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: +
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 54
+  LENGTH: 5
+
+INFIX EXPRESSION COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 2 - 02 - SUBTRACTION
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b) { int result = a - b; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a - b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: -
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 54
+  LENGTH: 5
+
+INFIX EXPRESSION COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 3 - 03 - MULTIPLICATION
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b) { int result = a * b; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a * b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: *
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 54
+  LENGTH: 5
+
+INFIX EXPRESSION COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 4 - 04 - DIVISION
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b) { int result = a / b; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a / b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: /
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 54
+  LENGTH: 5
+
+INFIX EXPRESSION COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 5 - 05 - REMAINDER
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b) { int result = a % b; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a % b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: %
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 54
+  LENGTH: 5
+
+INFIX EXPRESSION COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 6 - 06 - LESS THAN
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b) { boolean result = a < b; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a < b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: <
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 58
+  LENGTH: 5
+
+INFIX EXPRESSION COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 7 - 07 - LESS THAN OR EQUAL
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b) { boolean result = a <= b; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a <= b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: <=
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 58
+  LENGTH: 6
+
+INFIX EXPRESSION COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 8 - 08 - GREATER THAN
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b) { boolean result = a > b; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a > b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: >
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 58
+  LENGTH: 5
+
+INFIX EXPRESSION COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 9 - 09 - GREATER THAN OR EQUAL
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b) { boolean result = a >= b; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a >= b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: >=
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 58
+  LENGTH: 6
+
+INFIX EXPRESSION COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 10 - 10 - EQUALS
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b) { boolean result = a == b; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a == b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: ==
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 58
+  LENGTH: 6
+
+INFIX EXPRESSION COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 11 - 11 - NOT EQUALS
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b) { boolean result = a != b; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a != b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: !=
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 58
+  LENGTH: 6
+
+INFIX EXPRESSION COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 12 - 12 - CONDITIONAL AND
+----------------------------------------
+SOURCE:
+class Sample { void test(boolean a, boolean b) { boolean result = a && b; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a && b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: &&
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 66
+  LENGTH: 6
+
+INFIX EXPRESSION COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 13 - 13 - CONDITIONAL OR
+----------------------------------------
+SOURCE:
+class Sample { void test(boolean a, boolean b) { boolean result = a || b; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a || b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: ||
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 66
+  LENGTH: 6
+
+INFIX EXPRESSION COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 14 - 14 - BITWISE AND
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b) { int result = a & b; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a & b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: &
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 54
+  LENGTH: 5
+
+INFIX EXPRESSION COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 15 - 15 - BITWISE OR
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b) { int result = a | b; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a | b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: |
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 54
+  LENGTH: 5
+
+INFIX EXPRESSION COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 16 - 16 - BITWISE XOR
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b) { int result = a ^ b; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a ^ b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: ^
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 54
+  LENGTH: 5
+
+INFIX EXPRESSION COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 17 - 17 - LEFT SHIFT
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b) { int result = a << b; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a << b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: <<
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 54
+  LENGTH: 6
+
+INFIX EXPRESSION COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 18 - 18 - RIGHT SHIFT
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b) { int result = a >> b; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a >> b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: >>
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 54
+  LENGTH: 6
+
+INFIX EXPRESSION COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 19 - 19 - UNSIGNED RIGHT SHIFT
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b) { int result = a >>> b; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a >>> b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: >>>
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 54
+  LENGTH: 7
+
+INFIX EXPRESSION COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 20 - 20 - EXTENDED OPERANDS
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b, int c, int d) { int result = a + b + c + d; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a + b + c+ d
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: +
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 2
+EXTENDED OPERAND #1:
+  CLASS: SimpleName
+  TEXT: c
+EXTENDED OPERAND #2:
+  CLASS: SimpleName
+  TEXT: d
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 68
+  LENGTH: 13
+
+INFIX EXPRESSION COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 21 - 21 - LONG ADDITION CHAIN
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b, int c, int d, int e, int f) { int result = a + b + c + d + e + f; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a + b + c+ d+ e+ f
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: +
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 4
+EXTENDED OPERAND #1:
+  CLASS: SimpleName
+  TEXT: c
+EXTENDED OPERAND #2:
+  CLASS: SimpleName
+  TEXT: d
+EXTENDED OPERAND #3:
+  CLASS: SimpleName
+  TEXT: e
+EXTENDED OPERAND #4:
+  CLASS: SimpleName
+  TEXT: f
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 82
+  LENGTH: 21
+
+INFIX EXPRESSION COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 22 - 22 - MULTIPLICATION PRECEDENCE
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b, int c) { int result = a + b * c; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a + b * c
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: +
+RIGHT OPERAND:
+  CLASS: InfixExpression
+  TEXT: b * c
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 61
+  LENGTH: 9
+
+INFIX EXPRESSION #2
+CLASS: InfixExpression
+TEXT: b * c
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+OPERATOR:
+  CLASS: Operator
+  VALUE: *
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: c
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: InfixExpression
+  PROPERTY: rightOperand
+SOURCE RANGE:
+  START: 65
+  LENGTH: 5
+
+INFIX EXPRESSION COUNT: 2
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 23 - 23 - PARENTHESES CHANGE PRECEDENCE
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b, int c) { int result = (a + b) * c; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: (a + b) * c
+LEFT OPERAND:
+  CLASS: ParenthesizedExpression
+  TEXT: (a + b)
+OPERATOR:
+  CLASS: Operator
+  VALUE: *
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: c
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 61
+  LENGTH: 11
+
+INFIX EXPRESSION #2
+CLASS: InfixExpression
+TEXT: a + b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: +
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: ParenthesizedExpression
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 62
+  LENGTH: 5
+
+INFIX EXPRESSION COUNT: 2
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 24 - 24 - MIXED ARITHMETIC
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b, int c, int d) { int result = a * b + c / d - a; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a * b + c / d - a
+LEFT OPERAND:
+  CLASS: InfixExpression
+  TEXT: a * b + c / d
+OPERATOR:
+  CLASS: Operator
+  VALUE: -
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 68
+  LENGTH: 17
+
+INFIX EXPRESSION #2
+CLASS: InfixExpression
+TEXT: a * b + c / d
+LEFT OPERAND:
+  CLASS: InfixExpression
+  TEXT: a * b
+OPERATOR:
+  CLASS: Operator
+  VALUE: +
+RIGHT OPERAND:
+  CLASS: InfixExpression
+  TEXT: c / d
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: InfixExpression
+  PROPERTY: leftOperand
+SOURCE RANGE:
+  START: 68
+  LENGTH: 13
+
+INFIX EXPRESSION #3
+CLASS: InfixExpression
+TEXT: a * b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: *
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: InfixExpression
+  PROPERTY: leftOperand
+SOURCE RANGE:
+  START: 68
+  LENGTH: 5
+
+INFIX EXPRESSION #4
+CLASS: InfixExpression
+TEXT: c / d
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: c
+OPERATOR:
+  CLASS: Operator
+  VALUE: /
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: d
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: InfixExpression
+  PROPERTY: rightOperand
+SOURCE RANGE:
+  START: 76
+  LENGTH: 5
+
+INFIX EXPRESSION COUNT: 4
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 25 - 25 - RELATIONAL AND LOGICAL
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b, int c, int d) { boolean result = a < b && c < d; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a < b && c < d
+LEFT OPERAND:
+  CLASS: InfixExpression
+  TEXT: a < b
+OPERATOR:
+  CLASS: Operator
+  VALUE: &&
+RIGHT OPERAND:
+  CLASS: InfixExpression
+  TEXT: c < d
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 72
+  LENGTH: 14
+
+INFIX EXPRESSION #2
+CLASS: InfixExpression
+TEXT: a < b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: <
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: InfixExpression
+  PROPERTY: leftOperand
+SOURCE RANGE:
+  START: 72
+  LENGTH: 5
+
+INFIX EXPRESSION #3
+CLASS: InfixExpression
+TEXT: c < d
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: c
+OPERATOR:
+  CLASS: Operator
+  VALUE: <
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: d
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: InfixExpression
+  PROPERTY: rightOperand
+SOURCE RANGE:
+  START: 81
+  LENGTH: 5
+
+INFIX EXPRESSION COUNT: 3
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 26 - 26 - EQUALITY AND LOGICAL
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b, int c, int d) { boolean result = a == b || c != d; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a == b || c != d
+LEFT OPERAND:
+  CLASS: InfixExpression
+  TEXT: a == b
+OPERATOR:
+  CLASS: Operator
+  VALUE: ||
+RIGHT OPERAND:
+  CLASS: InfixExpression
+  TEXT: c != d
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 72
+  LENGTH: 16
+
+INFIX EXPRESSION #2
+CLASS: InfixExpression
+TEXT: a == b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: ==
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: InfixExpression
+  PROPERTY: leftOperand
+SOURCE RANGE:
+  START: 72
+  LENGTH: 6
+
+INFIX EXPRESSION #3
+CLASS: InfixExpression
+TEXT: c != d
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: c
+OPERATOR:
+  CLASS: Operator
+  VALUE: !=
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: d
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: InfixExpression
+  PROPERTY: rightOperand
+SOURCE RANGE:
+  START: 82
+  LENGTH: 6
+
+INFIX EXPRESSION COUNT: 3
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 27 - 27 - MIXED BITWISE AND SHIFT
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b, int c) { int result = (a & b) | (c << 2); } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: (a & b) | (c << 2)
+LEFT OPERAND:
+  CLASS: ParenthesizedExpression
+  TEXT: (a & b)
+OPERATOR:
+  CLASS: Operator
+  VALUE: |
+RIGHT OPERAND:
+  CLASS: ParenthesizedExpression
+  TEXT: (c << 2)
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 61
+  LENGTH: 18
+
+INFIX EXPRESSION #2
+CLASS: InfixExpression
+TEXT: a & b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: &
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: ParenthesizedExpression
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 62
+  LENGTH: 5
+
+INFIX EXPRESSION #3
+CLASS: InfixExpression
+TEXT: c << 2
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: c
+OPERATOR:
+  CLASS: Operator
+  VALUE: <<
+RIGHT OPERAND:
+  CLASS: NumberLiteral
+  TEXT: 2
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: ParenthesizedExpression
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 72
+  LENGTH: 6
+
+INFIX EXPRESSION COUNT: 3
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 28 - 28 - NESTED EXPRESSIONS
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b, int c, int d) { int result = (a + b) * (c - d); } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: (a + b) * (c - d)
+LEFT OPERAND:
+  CLASS: ParenthesizedExpression
+  TEXT: (a + b)
+OPERATOR:
+  CLASS: Operator
+  VALUE: *
+RIGHT OPERAND:
+  CLASS: ParenthesizedExpression
+  TEXT: (c - d)
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 68
+  LENGTH: 17
+
+INFIX EXPRESSION #2
+CLASS: InfixExpression
+TEXT: a + b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: +
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: ParenthesizedExpression
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 69
+  LENGTH: 5
+
+INFIX EXPRESSION #3
+CLASS: InfixExpression
+TEXT: c - d
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: c
+OPERATOR:
+  CLASS: Operator
+  VALUE: -
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: d
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: ParenthesizedExpression
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 79
+  LENGTH: 5
+
+INFIX EXPRESSION COUNT: 3
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 29 - 29 - IF CONDITION
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b) { if (a > b && a != 0) { } } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a > b && a != 0
+LEFT OPERAND:
+  CLASS: InfixExpression
+  TEXT: a > b
+OPERATOR:
+  CLASS: Operator
+  VALUE: &&
+RIGHT OPERAND:
+  CLASS: InfixExpression
+  TEXT: a != 0
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: IfStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 45
+  LENGTH: 15
+
+INFIX EXPRESSION #2
+CLASS: InfixExpression
+TEXT: a > b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: >
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: InfixExpression
+  PROPERTY: leftOperand
+SOURCE RANGE:
+  START: 45
+  LENGTH: 5
+
+INFIX EXPRESSION #3
+CLASS: InfixExpression
+TEXT: a != 0
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: !=
+RIGHT OPERAND:
+  CLASS: NumberLiteral
+  TEXT: 0
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: InfixExpression
+  PROPERTY: rightOperand
+SOURCE RANGE:
+  START: 54
+  LENGTH: 6
+
+INFIX EXPRESSION COUNT: 3
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 30 - 30 - WHILE CONDITION
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b) { while (a + b < 100) { break; } } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a + b < 100
+LEFT OPERAND:
+  CLASS: InfixExpression
+  TEXT: a + b
+OPERATOR:
+  CLASS: Operator
+  VALUE: <
+RIGHT OPERAND:
+  CLASS: NumberLiteral
+  TEXT: 100
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: WhileStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 48
+  LENGTH: 11
+
+INFIX EXPRESSION #2
+CLASS: InfixExpression
+TEXT: a + b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: +
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: InfixExpression
+  PROPERTY: leftOperand
+SOURCE RANGE:
+  START: 48
+  LENGTH: 5
+
+INFIX EXPRESSION COUNT: 2
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 31 - 31 - FOR CONDITION
+----------------------------------------
+SOURCE:
+class Sample { void test(int a) { for (int i = 0; i < a + 10; i = i + 1) { } } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: i < a + 10
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: i
+OPERATOR:
+  CLASS: Operator
+  VALUE: <
+RIGHT OPERAND:
+  CLASS: InfixExpression
+  TEXT: a + 10
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: ForStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 50
+  LENGTH: 10
+
+INFIX EXPRESSION #2
+CLASS: InfixExpression
+TEXT: a + 10
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: +
+RIGHT OPERAND:
+  CLASS: NumberLiteral
+  TEXT: 10
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: InfixExpression
+  PROPERTY: rightOperand
+SOURCE RANGE:
+  START: 54
+  LENGTH: 6
+
+INFIX EXPRESSION #3
+CLASS: InfixExpression
+TEXT: i + 1
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: i
+OPERATOR:
+  CLASS: Operator
+  VALUE: +
+RIGHT OPERAND:
+  CLASS: NumberLiteral
+  TEXT: 1
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: Assignment
+  PROPERTY: rightHandSide
+SOURCE RANGE:
+  START: 66
+  LENGTH: 5
+
+INFIX EXPRESSION COUNT: 3
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 32 - 32 - METHOD ARGUMENT
+----------------------------------------
+SOURCE:
+class Sample { void consume(int x) { } void test(int a, int b) { consume(a + b); } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a + b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: +
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: MethodInvocation
+  PROPERTY: arguments
+SOURCE RANGE:
+  START: 73
+  LENGTH: 5
+
+INFIX EXPRESSION COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 33 - 33 - RETURN EXPRESSION
+----------------------------------------
+SOURCE:
+class Sample { int test(int a, int b) { return a * b + 10; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: a * b + 10
+LEFT OPERAND:
+  CLASS: InfixExpression
+  TEXT: a * b
+OPERATOR:
+  CLASS: Operator
+  VALUE: +
+RIGHT OPERAND:
+  CLASS: NumberLiteral
+  TEXT: 10
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: ReturnStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 47
+  LENGTH: 10
+
+INFIX EXPRESSION #2
+CLASS: InfixExpression
+TEXT: a * b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: *
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: InfixExpression
+  PROPERTY: leftOperand
+SOURCE RANGE:
+  START: 47
+  LENGTH: 5
+
+INFIX EXPRESSION COUNT: 2
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 34 - 34 - VARIABLE INITIALIZER
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b) { int result = (a + b) * 2; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: (a + b) * 2
+LEFT OPERAND:
+  CLASS: ParenthesizedExpression
+  TEXT: (a + b)
+OPERATOR:
+  CLASS: Operator
+  VALUE: *
+RIGHT OPERAND:
+  CLASS: NumberLiteral
+  TEXT: 2
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 54
+  LENGTH: 11
+
+INFIX EXPRESSION #2
+CLASS: InfixExpression
+TEXT: a + b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: +
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: ParenthesizedExpression
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 55
+  LENGTH: 5
+
+INFIX EXPRESSION COUNT: 2
+TEST RESULT: PASS
+
+----------------------------------------
+TEST: 35 - 35 - NESTED BOOLEAN EXPRESSIONS
+----------------------------------------
+SOURCE:
+class Sample { void test(int a, int b, int c, int d) { boolean result = (a > b) && (c < d || a == c); } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+INFIX EXPRESSION #1
+CLASS: InfixExpression
+TEXT: (a > b) && (c < d || a == c)
+LEFT OPERAND:
+  CLASS: ParenthesizedExpression
+  TEXT: (a > b)
+OPERATOR:
+  CLASS: Operator
+  VALUE: &&
+RIGHT OPERAND:
+  CLASS: ParenthesizedExpression
+  TEXT: (c < d || a == c)
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: VariableDeclarationFragment
+  PROPERTY: initializer
+SOURCE RANGE:
+  START: 72
+  LENGTH: 28
+
+INFIX EXPRESSION #2
+CLASS: InfixExpression
+TEXT: a > b
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: >
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: b
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: ParenthesizedExpression
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 73
+  LENGTH: 5
+
+INFIX EXPRESSION #3
+CLASS: InfixExpression
+TEXT: c < d || a == c
+LEFT OPERAND:
+  CLASS: InfixExpression
+  TEXT: c < d
+OPERATOR:
+  CLASS: Operator
+  VALUE: ||
+RIGHT OPERAND:
+  CLASS: InfixExpression
+  TEXT: a == c
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: ParenthesizedExpression
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 84
+  LENGTH: 15
+
+INFIX EXPRESSION #4
+CLASS: InfixExpression
+TEXT: c < d
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: c
+OPERATOR:
+  CLASS: Operator
+  VALUE: <
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: d
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: InfixExpression
+  PROPERTY: leftOperand
+SOURCE RANGE:
+  START: 84
+  LENGTH: 5
+
+INFIX EXPRESSION #5
+CLASS: InfixExpression
+TEXT: a == c
+LEFT OPERAND:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: ==
+RIGHT OPERAND:
+  CLASS: SimpleName
+  TEXT: c
+EXTENDED OPERANDS COUNT: 0
+PARENT:
+  CLASS: InfixExpression
+  PROPERTY: rightOperand
+SOURCE RANGE:
+  START: 93
+  LENGTH: 6
+
+INFIX EXPRESSION COUNT: 5
+TEST RESULT: PASS
+
+========================================
+FINAL SUMMARY
+========================================
+TOTAL TESTS: 35
+PASSED: 35
+FAILED: 0
+TOTAL INFIX EXPRESSION NODES: 59
+TOTAL PARSER ERRORS: 0
+TOTAL PARSER WARNINGS: 0
+
+FINAL RESULT: PASS

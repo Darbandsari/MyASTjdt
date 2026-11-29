@@ -1,0 +1,194 @@
+JDT ARRAY TYPE TEST
+===================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+-----------------------------------
+ARRAY TYPE STRUCTURAL METADATA
+-----------------------------------
+PROPERTY ID: componentType
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Type
+MANDATORY: true
+DEFAULT VALUE: int
+DEFAULT NODE CLASS: PrimitiveType
+
+PROPERTY COUNT: 1
+
+-----------------------------------
+TEST 1
+-----------------------------------
+SOURCE:
+class Sample { int[] a; }
+
+ROOT NODE: CompilationUnit
+ARRAY TYPE NODES:
+NODE: ArrayType
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 2
+-----------------------------------
+SOURCE:
+class Sample { int[][] a; }
+
+ROOT NODE: CompilationUnit
+ARRAY TYPE NODES:
+NODE: ArrayType
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 2
+
+NODE: ArrayType
+PARENT: ArrayType
+LOCATION IN PARENT: componentType
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 3
+-----------------------------------
+SOURCE:
+class Sample { int[][][] a; }
+
+ROOT NODE: CompilationUnit
+ARRAY TYPE NODES:
+NODE: ArrayType
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 3
+
+NODE: ArrayType
+PARENT: ArrayType
+LOCATION IN PARENT: componentType
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 2
+
+NODE: ArrayType
+PARENT: ArrayType
+LOCATION IN PARENT: componentType
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 4
+-----------------------------------
+SOURCE:
+class Sample { String[] a; }
+
+ROOT NODE: CompilationUnit
+ARRAY TYPE NODES:
+NODE: ArrayType
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+ELEMENT TYPE NODE: SimpleType
+ELEMENT TYPE TEXT: String
+DIMENSIONS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 5
+-----------------------------------
+SOURCE:
+class Sample { String[][] a; }
+
+ROOT NODE: CompilationUnit
+ARRAY TYPE NODES:
+NODE: ArrayType
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+ELEMENT TYPE NODE: SimpleType
+ELEMENT TYPE TEXT: String
+DIMENSIONS: 2
+
+NODE: ArrayType
+PARENT: ArrayType
+LOCATION IN PARENT: componentType
+ELEMENT TYPE NODE: SimpleType
+ELEMENT TYPE TEXT: String
+DIMENSIONS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 6
+-----------------------------------
+SOURCE:
+class Sample { Outer.Inner[] a; }
+
+ROOT NODE: CompilationUnit
+ARRAY TYPE NODES:
+NODE: ArrayType
+PARENT: FieldDeclaration
+LOCATION IN PARENT: type
+ELEMENT TYPE NODE: SimpleType
+ELEMENT TYPE TEXT: Outer.Inner
+DIMENSIONS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 7
+-----------------------------------
+SOURCE:
+class Sample { String[][] test(int[] a) { return null; } }
+
+ROOT NODE: CompilationUnit
+ARRAY TYPE NODES:
+NODE: ArrayType
+PARENT: MethodDeclaration
+LOCATION IN PARENT: returnType2
+ELEMENT TYPE NODE: SimpleType
+ELEMENT TYPE TEXT: String
+DIMENSIONS: 2
+
+NODE: ArrayType
+PARENT: ArrayType
+LOCATION IN PARENT: componentType
+ELEMENT TYPE NODE: SimpleType
+ELEMENT TYPE TEXT: String
+DIMENSIONS: 1
+
+NODE: ArrayType
+PARENT: SingleVariableDeclaration
+LOCATION IN PARENT: type
+ELEMENT TYPE NODE: PrimitiveType
+ELEMENT TYPE TEXT: int
+DIMENSIONS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+

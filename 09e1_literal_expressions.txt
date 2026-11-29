@@ -1,0 +1,547 @@
+JDT LITERAL EXPRESSIONS TEST
+============================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+PURPOSE
+-------
+1. Identify Java 7 literal AST nodes.
+2. Inspect literal values and source tokens.
+3. Inspect parent nodes and structural positions.
+4. Test different numeric literal forms.
+5. Test literal usage in different expressions.
+
+SOURCE CODE
+===========
+class LiteralSample {
+    Object nullValue = null;
+    boolean trueValue = true;
+    boolean falseValue = false;
+    int decimalValue = 123;
+    int hexadecimalValue = 0xFF;
+    int octalValue = 077;
+    int binaryValue = 0b1010;
+    int underscoredValue = 1_000_000;
+    long longValue = 123456789L;
+    long hexLongValue = 0xFFL;
+    double decimalFloat = 3.14;
+    float floatSuffix = 2.5F;
+    double doubleSuffix = 2.5D;
+    double exponentValue = 1.2e3;
+    double hexFloat = 0x1.0p3;
+    char letter = 'A';
+    char newline = '\n';
+    char tab = '\t';
+    char quote = '\'';
+    String text = "Hello";
+    String escapedText = "A\nB";
+    String emptyText = "";
+    Class<?> stringClass = String.class;
+    Class<?> primitiveClass = int.class;
+    Class<?> arrayClass = int[].class;
+
+    void testMethod() {
+        int local = 42;
+        if (true) {
+            String message = "condition";
+        }
+        consume("argument");
+        int[] values = {1, 2, 3};
+        String combined = "Hello" + "World";
+        boolean result = (10 > 5);
+        Object value = null;
+    }
+
+    String getMessage() {
+        return "returned";
+    }
+
+    void consume(String value) {
+    }
+}
+
+
+PARSER
+======
+PARSER PROBLEMS
+----------------
+No parser problems.
+
+LITERAL NODE INSPECTION
+======================
+
+----------------------------------------
+LITERAL: NullLiteral
+NODE CLASS: NullLiteral
+NODE TYPE ID: 33
+NODE TEXT: null
+VALUE: null
+SOURCE START: 45
+SOURCE LENGTH: 4
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: BooleanLiteral
+NODE CLASS: BooleanLiteral
+NODE TYPE ID: 9
+NODE TEXT: true
+VALUE: true
+SOURCE START: 75
+SOURCE LENGTH: 4
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: BooleanLiteral
+NODE CLASS: BooleanLiteral
+NODE TYPE ID: 9
+NODE TEXT: false
+VALUE: false
+SOURCE START: 106
+SOURCE LENGTH: 5
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: NumberLiteral
+NODE CLASS: NumberLiteral
+NODE TYPE ID: 34
+NODE TEXT: 123
+VALUE: Token = 123
+SOURCE START: 136
+SOURCE LENGTH: 3
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: NumberLiteral
+NODE CLASS: NumberLiteral
+NODE TYPE ID: 34
+NODE TEXT: 0xFF
+VALUE: Token = 0xFF
+SOURCE START: 168
+SOURCE LENGTH: 4
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: NumberLiteral
+NODE CLASS: NumberLiteral
+NODE TYPE ID: 34
+NODE TEXT: 077
+VALUE: Token = 077
+SOURCE START: 195
+SOURCE LENGTH: 3
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: NumberLiteral
+NODE CLASS: NumberLiteral
+NODE TYPE ID: 34
+NODE TEXT: 0b1010
+VALUE: Token = 0b1010
+SOURCE START: 222
+SOURCE LENGTH: 6
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: NumberLiteral
+NODE CLASS: NumberLiteral
+NODE TYPE ID: 34
+NODE TEXT: 1_000_000
+VALUE: Token = 1_000_000
+SOURCE START: 257
+SOURCE LENGTH: 9
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: NumberLiteral
+NODE CLASS: NumberLiteral
+NODE TYPE ID: 34
+NODE TEXT: 123456789L
+VALUE: Token = 123456789L
+SOURCE START: 289
+SOURCE LENGTH: 10
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: NumberLiteral
+NODE CLASS: NumberLiteral
+NODE TYPE ID: 34
+NODE TEXT: 0xFFL
+VALUE: Token = 0xFFL
+SOURCE START: 325
+SOURCE LENGTH: 5
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: NumberLiteral
+NODE CLASS: NumberLiteral
+NODE TYPE ID: 34
+NODE TEXT: 3.14
+VALUE: Token = 3.14
+SOURCE START: 358
+SOURCE LENGTH: 4
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: NumberLiteral
+NODE CLASS: NumberLiteral
+NODE TYPE ID: 34
+NODE TEXT: 2.5F
+VALUE: Token = 2.5F
+SOURCE START: 388
+SOURCE LENGTH: 4
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: NumberLiteral
+NODE CLASS: NumberLiteral
+NODE TYPE ID: 34
+NODE TEXT: 2.5D
+VALUE: Token = 2.5D
+SOURCE START: 420
+SOURCE LENGTH: 4
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: NumberLiteral
+NODE CLASS: NumberLiteral
+NODE TYPE ID: 34
+NODE TEXT: 1.2e3
+VALUE: Token = 1.2e3
+SOURCE START: 453
+SOURCE LENGTH: 5
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: NumberLiteral
+NODE CLASS: NumberLiteral
+NODE TYPE ID: 34
+NODE TEXT: 0x1.0p3
+VALUE: Token = 0x1.0p3
+SOURCE START: 482
+SOURCE LENGTH: 7
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: CharacterLiteral
+NODE CLASS: CharacterLiteral
+NODE TYPE ID: 13
+NODE TEXT: 'A'
+VALUE: Escaped Value = 'A', Character Code = 65
+SOURCE START: 509
+SOURCE LENGTH: 3
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: CharacterLiteral
+NODE CLASS: CharacterLiteral
+NODE TYPE ID: 13
+NODE TEXT: '\n'
+VALUE: Escaped Value = '\n', Character Code = 10
+SOURCE START: 533
+SOURCE LENGTH: 4
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: CharacterLiteral
+NODE CLASS: CharacterLiteral
+NODE TYPE ID: 13
+NODE TEXT: '\t'
+VALUE: Escaped Value = '\t', Character Code = 9
+SOURCE START: 554
+SOURCE LENGTH: 4
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: CharacterLiteral
+NODE CLASS: CharacterLiteral
+NODE TYPE ID: 13
+NODE TEXT: '\''
+VALUE: Escaped Value = '\'', Character Code = 39
+SOURCE START: 577
+SOURCE LENGTH: 4
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: StringLiteral
+NODE CLASS: StringLiteral
+NODE TYPE ID: 45
+NODE TEXT: "Hello"
+VALUE: Escaped Value = "Hello", Literal Value = "Hello"
+SOURCE START: 601
+SOURCE LENGTH: 7
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: StringLiteral
+NODE CLASS: StringLiteral
+NODE TYPE ID: 45
+NODE TEXT: "A\nB"
+VALUE: Escaped Value = "A\nB", Literal Value = "A\nB"
+SOURCE START: 635
+SOURCE LENGTH: 6
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: StringLiteral
+NODE CLASS: StringLiteral
+NODE TYPE ID: 45
+NODE TEXT: ""
+VALUE: Escaped Value = "", Literal Value = ""
+SOURCE START: 666
+SOURCE LENGTH: 2
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: TypeLiteral
+NODE CLASS: TypeLiteral
+NODE TYPE ID: 57
+NODE TEXT: String.class
+VALUE: Type = String
+SOURCE START: 697
+SOURCE LENGTH: 12
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: TypeLiteral
+NODE CLASS: TypeLiteral
+NODE TYPE ID: 57
+NODE TEXT: int.class
+VALUE: Type = int
+SOURCE START: 741
+SOURCE LENGTH: 9
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: TypeLiteral
+NODE CLASS: TypeLiteral
+NODE TYPE ID: 57
+NODE TEXT: int[].class
+VALUE: Type = int[]
+SOURCE START: 778
+SOURCE LENGTH: 11
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: NumberLiteral
+NODE CLASS: NumberLiteral
+NODE TYPE ID: 34
+NODE TEXT: 42
+VALUE: Token = 42
+SOURCE START: 836
+SOURCE LENGTH: 2
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: BooleanLiteral
+NODE CLASS: BooleanLiteral
+NODE TYPE ID: 9
+NODE TEXT: true
+VALUE: true
+SOURCE START: 852
+SOURCE LENGTH: 4
+PARENT CLASS: IfStatement
+PARENT PROPERTY ID: expression
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: StringLiteral
+NODE CLASS: StringLiteral
+NODE TYPE ID: 45
+NODE TEXT: "condition"
+VALUE: Escaped Value = "condition", Literal Value = "condition"
+SOURCE START: 889
+SOURCE LENGTH: 11
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: StringLiteral
+NODE CLASS: StringLiteral
+NODE TYPE ID: 45
+NODE TEXT: "argument"
+VALUE: Escaped Value = "argument", Literal Value = "argument"
+SOURCE START: 928
+SOURCE LENGTH: 10
+PARENT CLASS: MethodInvocation
+PARENT PROPERTY ID: arguments
+PARENT PROPERTY CLASS: ChildListPropertyDescriptor
+
+----------------------------------------
+LITERAL: NumberLiteral
+NODE CLASS: NumberLiteral
+NODE TYPE ID: 34
+NODE TEXT: 1
+VALUE: Token = 1
+SOURCE START: 965
+SOURCE LENGTH: 1
+PARENT CLASS: ArrayInitializer
+PARENT PROPERTY ID: expressions
+PARENT PROPERTY CLASS: ChildListPropertyDescriptor
+
+----------------------------------------
+LITERAL: NumberLiteral
+NODE CLASS: NumberLiteral
+NODE TYPE ID: 34
+NODE TEXT: 2
+VALUE: Token = 2
+SOURCE START: 968
+SOURCE LENGTH: 1
+PARENT CLASS: ArrayInitializer
+PARENT PROPERTY ID: expressions
+PARENT PROPERTY CLASS: ChildListPropertyDescriptor
+
+----------------------------------------
+LITERAL: NumberLiteral
+NODE CLASS: NumberLiteral
+NODE TYPE ID: 34
+NODE TEXT: 3
+VALUE: Token = 3
+SOURCE START: 971
+SOURCE LENGTH: 1
+PARENT CLASS: ArrayInitializer
+PARENT PROPERTY ID: expressions
+PARENT PROPERTY CLASS: ChildListPropertyDescriptor
+
+----------------------------------------
+LITERAL: StringLiteral
+NODE CLASS: StringLiteral
+NODE TYPE ID: 45
+NODE TEXT: "Hello"
+VALUE: Escaped Value = "Hello", Literal Value = "Hello"
+SOURCE START: 1001
+SOURCE LENGTH: 7
+PARENT CLASS: InfixExpression
+PARENT PROPERTY ID: leftOperand
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: StringLiteral
+NODE CLASS: StringLiteral
+NODE TYPE ID: 45
+NODE TEXT: "World"
+VALUE: Escaped Value = "World", Literal Value = "World"
+SOURCE START: 1011
+SOURCE LENGTH: 7
+PARENT CLASS: InfixExpression
+PARENT PROPERTY ID: rightOperand
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: NumberLiteral
+NODE CLASS: NumberLiteral
+NODE TYPE ID: 34
+NODE TEXT: 10
+VALUE: Token = 10
+SOURCE START: 1046
+SOURCE LENGTH: 2
+PARENT CLASS: InfixExpression
+PARENT PROPERTY ID: leftOperand
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: NumberLiteral
+NODE CLASS: NumberLiteral
+NODE TYPE ID: 34
+NODE TEXT: 5
+VALUE: Token = 5
+SOURCE START: 1051
+SOURCE LENGTH: 1
+PARENT CLASS: InfixExpression
+PARENT PROPERTY ID: rightOperand
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: NullLiteral
+NODE CLASS: NullLiteral
+NODE TYPE ID: 33
+NODE TEXT: null
+VALUE: null
+SOURCE START: 1078
+SOURCE LENGTH: 4
+PARENT CLASS: VariableDeclarationFragment
+PARENT PROPERTY ID: initializer
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+----------------------------------------
+LITERAL: StringLiteral
+NODE CLASS: StringLiteral
+NODE TYPE ID: 45
+NODE TEXT: "returned"
+VALUE: Escaped Value = "returned", Literal Value = "returned"
+SOURCE START: 1132
+SOURCE LENGTH: 10
+PARENT CLASS: ReturnStatement
+PARENT PROPERTY ID: expression
+PARENT PROPERTY CLASS: ChildPropertyDescriptor
+
+========================================
+FINAL SUMMARY
+========================================
+
+NullLiteral: 2
+BooleanLiteral: 3
+NumberLiteral: 18
+CharacterLiteral: 4
+StringLiteral: 8
+TypeLiteral: 3
+
+TOTAL LITERAL NODES: 38
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+PARSER STATUS: PASS

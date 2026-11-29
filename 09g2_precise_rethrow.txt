@@ -1,0 +1,136 @@
+JDT PRECISE RETHROW TEST
+=======================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+
+================================
+TEST 1
+================================
+SOURCE:
+import java.io.IOException;import java.sql.SQLException;class PreciseRethrowCase1 {  void work() throws IOException, SQLException {}  void execute() throws IOException, SQLException {    try { work(); }    catch (Exception ex) { throw ex; }  }}
+
+JDT PARSER
+----------
+NO DIAGNOSTICS
+ERRORS: 0
+WARNINGS: 0
+
+AST STRUCTURE
+-------------
+CATCH CLAUSE
+PARAMETER NAME: ex
+PARAMETER TYPE: SimpleType | Exception
+MODIFIERS: []
+THROW EXPRESSION: SimpleName | ex
+
+JAVA COMPILER
+-------------
+EXIT CODE: 0
+
+EXPECTED: PASS
+ACTUAL: PASS
+TEST RESULT: PASS
+
+================================
+TEST 2
+================================
+SOURCE:
+import java.io.IOException;import java.sql.SQLException;class PreciseRethrowCase2 {  void work() throws IOException, SQLException {}  void execute() throws IOException {    try { work(); }    catch (Exception ex) { throw ex; }  }}
+
+JDT PARSER
+----------
+NO DIAGNOSTICS
+ERRORS: 0
+WARNINGS: 0
+
+AST STRUCTURE
+-------------
+CATCH CLAUSE
+PARAMETER NAME: ex
+PARAMETER TYPE: SimpleType | Exception
+MODIFIERS: []
+THROW EXPRESSION: SimpleName | ex
+
+JAVA COMPILER
+-------------
+EXIT CODE: 1
+C:\AndroidLibgdxProjects\NewJustCore\RtlNodeEditorBase\assets\precise_rethrow_cases\PreciseRethrowCase2.java:1: error: unreported exception SQLException; must be caught or declared to be thrown
+import java.io.IOException;import java.sql.SQLException;class PreciseRethrowCase2 {  void work() throws IOException, SQLException {}  void execute() throws IOException {    try { work(); }    catch (Exception ex) { throw ex; }  }}
+                                                                                                                                                                                                                       ^
+1 error
+
+EXPECTED: FAIL
+ACTUAL: FAIL
+TEST RESULT: PASS
+
+================================
+TEST 3
+================================
+SOURCE:
+import java.io.IOException;import java.sql.SQLException;class PreciseRethrowCase3 {  void work() throws IOException, SQLException {}  void execute() throws IOException, SQLException {    try { work(); }    catch (Exception ex) {      ex = new Exception();      throw ex;    }  }}
+
+JDT PARSER
+----------
+NO DIAGNOSTICS
+ERRORS: 0
+WARNINGS: 0
+
+AST STRUCTURE
+-------------
+CATCH CLAUSE
+PARAMETER NAME: ex
+PARAMETER TYPE: SimpleType | Exception
+MODIFIERS: []
+THROW EXPRESSION: SimpleName | ex
+
+JAVA COMPILER
+-------------
+EXIT CODE: 1
+C:\AndroidLibgdxProjects\NewJustCore\RtlNodeEditorBase\assets\precise_rethrow_cases\PreciseRethrowCase3.java:1: error: unreported exception Exception; must be caught or declared to be thrown
+import java.io.IOException;import java.sql.SQLException;class PreciseRethrowCase3 {  void work() throws IOException, SQLException {}  void execute() throws IOException, SQLException {    try { work(); }    catch (Exception ex) {      ex = new Exception();      throw ex;    }  }}
+                                                                                                                                                                                                                                                                     ^
+1 error
+
+EXPECTED: FAIL
+ACTUAL: FAIL
+TEST RESULT: PASS
+
+================================
+TEST 4
+================================
+SOURCE:
+import java.io.IOException;import java.sql.SQLException;class PreciseRethrowCase4 {  void work() throws IOException, SQLException {}  void execute() throws IOException, SQLException {    try { work(); }    catch (final Exception ex) { throw ex; }  }}
+
+JDT PARSER
+----------
+NO DIAGNOSTICS
+ERRORS: 0
+WARNINGS: 0
+
+AST STRUCTURE
+-------------
+CATCH CLAUSE
+PARAMETER NAME: ex
+PARAMETER TYPE: SimpleType | Exception
+MODIFIERS: [final]
+THROW EXPRESSION: SimpleName | ex
+
+JAVA COMPILER
+-------------
+EXIT CODE: 0
+
+EXPECTED: PASS
+ACTUAL: PASS
+TEST RESULT: PASS
+
+================================
+FINAL SUMMARY
+================================
+PARSER ERRORS: 0
+COMPILER ACCEPTED: 2
+COMPILER REJECTED: 2
+
+NOTE:
+Parser acceptance and compiler acceptance are different checks.

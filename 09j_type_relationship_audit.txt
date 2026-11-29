@@ -1,0 +1,72 @@
+JDT TYPE RELATIONSHIP AUDIT
+===========================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+SOURCE:
+class Base {}
+
+interface SampleInterface {}
+
+class Box<T> {}
+
+class Sample extends Base implements SampleInterface {
+
+    Box rawBox;
+
+    Box<String> parameterizedBox;
+
+    Box<?> wildcardBox;
+}
+
+PARSER DIAGNOSTICS
+------------------
+NO PARSER DIAGNOSTICS
+
+TYPE RELATIONSHIP DETAILS
+=========================
+
+TYPE: Base
+INTERFACE COUNT: 0
+
+TYPE: SampleInterface
+INTERFACE COUNT: 0
+
+TYPE: Box
+INTERFACE COUNT: 0
+
+TYPE: Sample
+SUPERCLASS NODE: SimpleType
+SUPERCLASS: Base
+SUPERCLASS PROPERTY: superclassType
+INTERFACE COUNT: 1
+INTERFACE NODE: SimpleType
+INTERFACE: SampleInterface
+
+FIELD DECLARATION
+TYPE NODE: SimpleType
+TYPE: Box
+FIELD: rawBox
+
+FIELD DECLARATION
+TYPE NODE: ParameterizedType
+TYPE: Box<String>
+FIELD: parameterizedBox
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT: SimpleType
+ARGUMENT VALUE: String
+
+FIELD DECLARATION
+TYPE NODE: ParameterizedType
+TYPE: Box<?>
+FIELD: wildcardBox
+TYPE ARGUMENT COUNT: 1
+TYPE ARGUMENT: WildcardType
+ARGUMENT VALUE: ?
+
+SUMMARY
+=======
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+RESULT: PASS

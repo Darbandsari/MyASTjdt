@@ -1,0 +1,510 @@
+JDT CONDITIONAL AND LOOP STATEMENTS TEST
+========================================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+
+========================================
+TEST 1 - IF STATEMENTS
+========================================
+SOURCE:
+class Sample { void test(boolean a, boolean b, int x) {  if (a) x++;  if (b) x++; else x--;  if (a) x++;  else if (b) x--;  else x = 0; }}
+
+----------------------------------------
+BLOCK
+TEXT: {
+  if (a)   x++;
+  if (b)   x++;
+ else   x--;
+  if (a)   x++;
+ else   if (b)   x--;
+ else   x=0;
+}
+
+STATEMENT COUNT: 3
+STATEMENT #1
+CLASS: IfStatement
+TEXT: if (a) x++;
+
+STATEMENT #2
+CLASS: IfStatement
+TEXT: if (b) x++;
+ else x--;
+
+STATEMENT #3
+CLASS: IfStatement
+TEXT: if (a) x++;
+ else if (b) x--;
+ else x=0;
+
+PARENT CLASS: MethodDeclaration
+PARENT PROPERTY: body
+----------------------------------------
+IF STATEMENT
+TEXT: if (a) x++;
+
+EXPRESSION: SimpleName
+EXPRESSION TEXT: a
+THEN STATEMENT:
+CLASS: ExpressionStatement
+TEXT: x++;
+
+ELSE STATEMENT:
+CLASS: null
+TEXT: null
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+IF STATEMENT
+TEXT: if (b) x++;
+ else x--;
+
+EXPRESSION: SimpleName
+EXPRESSION TEXT: b
+THEN STATEMENT:
+CLASS: ExpressionStatement
+TEXT: x++;
+
+ELSE STATEMENT:
+CLASS: ExpressionStatement
+TEXT: x--;
+
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+IF STATEMENT
+TEXT: if (a) x++;
+ else if (b) x--;
+ else x=0;
+
+EXPRESSION: SimpleName
+EXPRESSION TEXT: a
+THEN STATEMENT:
+CLASS: ExpressionStatement
+TEXT: x++;
+
+ELSE STATEMENT:
+CLASS: IfStatement
+TEXT: if (b) x--;
+ else x=0;
+
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+IF STATEMENT
+TEXT: if (b) x--;
+ else x=0;
+
+EXPRESSION: SimpleName
+EXPRESSION TEXT: b
+THEN STATEMENT:
+CLASS: ExpressionStatement
+TEXT: x--;
+
+ELSE STATEMENT:
+CLASS: ExpressionStatement
+TEXT: x=0;
+
+PARENT CLASS: IfStatement
+PARENT PROPERTY: elseStatement
+
+TEST NODE COUNTS:
+IfStatement: 4
+WhileStatement: 0
+DoStatement: 0
+ForStatement: 0
+EnhancedForStatement: 0
+Block: 1
+TEST RESULT: PASS
+
+========================================
+TEST 2 - WHILE STATEMENTS
+========================================
+SOURCE:
+class Sample { void test(boolean a, boolean b, int x) {  while (a) {   x++;  }  while (b) x--; }}
+
+----------------------------------------
+BLOCK
+TEXT: {
+  while (a) {
+    x++;
+  }
+  while (b)   x--;
+}
+
+STATEMENT COUNT: 2
+STATEMENT #1
+CLASS: WhileStatement
+TEXT: while (a) {
+  x++;
+}
+
+STATEMENT #2
+CLASS: WhileStatement
+TEXT: while (b) x--;
+
+PARENT CLASS: MethodDeclaration
+PARENT PROPERTY: body
+----------------------------------------
+WHILE STATEMENT
+TEXT: while (a) {
+  x++;
+}
+
+EXPRESSION: SimpleName
+EXPRESSION TEXT: a
+BODY:
+CLASS: Block
+TEXT: {
+  x++;
+}
+
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+BLOCK
+TEXT: {
+  x++;
+}
+
+STATEMENT COUNT: 1
+STATEMENT #1
+CLASS: ExpressionStatement
+TEXT: x++;
+
+PARENT CLASS: WhileStatement
+PARENT PROPERTY: body
+----------------------------------------
+WHILE STATEMENT
+TEXT: while (b) x--;
+
+EXPRESSION: SimpleName
+EXPRESSION TEXT: b
+BODY:
+CLASS: ExpressionStatement
+TEXT: x--;
+
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+
+TEST NODE COUNTS:
+IfStatement: 0
+WhileStatement: 2
+DoStatement: 0
+ForStatement: 0
+EnhancedForStatement: 0
+Block: 2
+TEST RESULT: PASS
+
+========================================
+TEST 3 - DO STATEMENTS
+========================================
+SOURCE:
+class Sample { void test(boolean a, boolean b, int x) {  do {   x++;  } while (a);  do x--; while (b); }}
+
+----------------------------------------
+BLOCK
+TEXT: {
+  do {
+    x++;
+  }
+ while (a);
+  do   x--;
+ while (b);
+}
+
+STATEMENT COUNT: 2
+STATEMENT #1
+CLASS: DoStatement
+TEXT: do {
+  x++;
+}
+ while (a);
+
+STATEMENT #2
+CLASS: DoStatement
+TEXT: do x--;
+ while (b);
+
+PARENT CLASS: MethodDeclaration
+PARENT PROPERTY: body
+----------------------------------------
+DO STATEMENT
+TEXT: do {
+  x++;
+}
+ while (a);
+
+BODY:
+CLASS: Block
+TEXT: {
+  x++;
+}
+
+EXPRESSION: SimpleName
+EXPRESSION TEXT: a
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+BLOCK
+TEXT: {
+  x++;
+}
+
+STATEMENT COUNT: 1
+STATEMENT #1
+CLASS: ExpressionStatement
+TEXT: x++;
+
+PARENT CLASS: DoStatement
+PARENT PROPERTY: body
+----------------------------------------
+DO STATEMENT
+TEXT: do x--;
+ while (b);
+
+BODY:
+CLASS: ExpressionStatement
+TEXT: x--;
+
+EXPRESSION: SimpleName
+EXPRESSION TEXT: b
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+
+TEST NODE COUNTS:
+IfStatement: 0
+WhileStatement: 0
+DoStatement: 2
+ForStatement: 0
+EnhancedForStatement: 0
+Block: 2
+TEST RESULT: PASS
+
+========================================
+TEST 4 - FOR STATEMENTS
+========================================
+SOURCE:
+class Sample { void test(int x) {  for (int i = 0, j = 1;       i < 10;       i++, j++) {   x += i;  }  for (;;) break;  for (int k = 0; k < 3;) k++; }}
+
+----------------------------------------
+BLOCK
+TEXT: {
+  for (int i=0, j=1; i < 10; i++, j++) {
+    x+=i;
+  }
+  for (; ; )   break;
+  for (int k=0; k < 3; )   k++;
+}
+
+STATEMENT COUNT: 3
+STATEMENT #1
+CLASS: ForStatement
+TEXT: for (int i=0, j=1; i < 10; i++, j++) {
+  x+=i;
+}
+
+STATEMENT #2
+CLASS: ForStatement
+TEXT: for (; ; ) break;
+
+STATEMENT #3
+CLASS: ForStatement
+TEXT: for (int k=0; k < 3; ) k++;
+
+PARENT CLASS: MethodDeclaration
+PARENT PROPERTY: body
+----------------------------------------
+FOR STATEMENT
+TEXT: for (int i=0, j=1; i < 10; i++, j++) {
+  x+=i;
+}
+
+INITIALIZER COUNT: 1
+INITIALIZER #1
+CLASS: VariableDeclarationExpression
+TEXT: int i=0, j=1
+CONDITION CLASS: InfixExpression
+CONDITION TEXT: i < 10
+UPDATER COUNT: 2
+UPDATER #1
+CLASS: PostfixExpression
+TEXT: i++
+UPDATER #2
+CLASS: PostfixExpression
+TEXT: j++
+BODY:
+CLASS: Block
+TEXT: {
+  x+=i;
+}
+
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+BLOCK
+TEXT: {
+  x+=i;
+}
+
+STATEMENT COUNT: 1
+STATEMENT #1
+CLASS: ExpressionStatement
+TEXT: x+=i;
+
+PARENT CLASS: ForStatement
+PARENT PROPERTY: body
+----------------------------------------
+FOR STATEMENT
+TEXT: for (; ; ) break;
+
+INITIALIZER COUNT: 0
+CONDITION: null
+UPDATER COUNT: 0
+BODY:
+CLASS: BreakStatement
+TEXT: break;
+
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+FOR STATEMENT
+TEXT: for (int k=0; k < 3; ) k++;
+
+INITIALIZER COUNT: 1
+INITIALIZER #1
+CLASS: VariableDeclarationExpression
+TEXT: int k=0
+CONDITION CLASS: InfixExpression
+CONDITION TEXT: k < 3
+UPDATER COUNT: 0
+BODY:
+CLASS: ExpressionStatement
+TEXT: k++;
+
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+
+TEST NODE COUNTS:
+IfStatement: 0
+WhileStatement: 0
+DoStatement: 0
+ForStatement: 3
+EnhancedForStatement: 0
+Block: 2
+TEST RESULT: PASS
+
+========================================
+TEST 5 - ENHANCED FOR STATEMENTS
+========================================
+SOURCE:
+class Sample { void test(String[] items, int[] values) {  for (String item : items) {   consume(item);  }  for (final int value : values)   consume(value); } void consume(Object value) {}}
+
+----------------------------------------
+BLOCK
+TEXT: {
+  for (  String item : items) {
+    consume(item);
+  }
+  for (  final int value : values)   consume(value);
+}
+
+STATEMENT COUNT: 2
+STATEMENT #1
+CLASS: EnhancedForStatement
+TEXT: for (String item : items) {
+  consume(item);
+}
+
+STATEMENT #2
+CLASS: EnhancedForStatement
+TEXT: for (final int value : values) consume(value);
+
+PARENT CLASS: MethodDeclaration
+PARENT PROPERTY: body
+----------------------------------------
+ENHANCED FOR STATEMENT
+TEXT: for (String item : items) {
+  consume(item);
+}
+
+PARAMETER CLASS: SingleVariableDeclaration
+PARAMETER TEXT: String item
+PARAMETER TYPE: String
+PARAMETER NAME: item
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: items
+BODY:
+CLASS: Block
+TEXT: {
+  consume(item);
+}
+
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+BLOCK
+TEXT: {
+  consume(item);
+}
+
+STATEMENT COUNT: 1
+STATEMENT #1
+CLASS: ExpressionStatement
+TEXT: consume(item);
+
+PARENT CLASS: EnhancedForStatement
+PARENT PROPERTY: body
+----------------------------------------
+ENHANCED FOR STATEMENT
+TEXT: for (final int value : values) consume(value);
+
+PARAMETER CLASS: SingleVariableDeclaration
+PARAMETER TEXT: final int value
+PARAMETER TYPE: int
+PARAMETER NAME: value
+EXPRESSION CLASS: SimpleName
+EXPRESSION TEXT: values
+BODY:
+CLASS: ExpressionStatement
+TEXT: consume(value);
+
+PARENT CLASS: Block
+PARENT PROPERTY: statements
+----------------------------------------
+BLOCK
+TEXT: {
+}
+
+STATEMENT COUNT: 0
+PARENT CLASS: MethodDeclaration
+PARENT PROPERTY: body
+
+TEST NODE COUNTS:
+IfStatement: 0
+WhileStatement: 0
+DoStatement: 0
+ForStatement: 0
+EnhancedForStatement: 2
+Block: 3
+TEST RESULT: PASS
+
+
+FINAL SUMMARY
+========================================
+TOTAL TESTS: 5
+PASSED: 5
+FAILED: 0
+
+TOTAL IF STATEMENTS: 4
+TOTAL WHILE STATEMENTS: 2
+TOTAL DO STATEMENTS: 2
+TOTAL FOR STATEMENTS: 3
+TOTAL ENHANCED FOR STATEMENTS: 2
+TOTAL BLOCKS: 10
+
+TOTAL PARSER ERRORS: 0
+TOTAL PARSER WARNINGS: 0
+
+FINAL RESULT: PASS

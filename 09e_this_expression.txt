@@ -1,0 +1,151 @@
+JDT THIS EXPRESSION TEST
+========================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+================================
+STRUCTURAL PROPERTIES
+================================
+PROPERTY COUNT: 1
+--------------------------------
+PROPERTY ID: qualifier
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Name
+MANDATORY: false
+CYCLE RISK: false
+
+================================
+PARSER DIAGNOSTICS
+================================
+
+================================
+THIS EXPRESSION NODES
+================================
+--------------------------------
+THIS EXPRESSION #1
+TEXT: this
+QUALIFIER: null
+QUALIFIER TEXT: null
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+--------------------------------
+THIS EXPRESSION #2
+TEXT: this
+QUALIFIER: null
+QUALIFIER TEXT: null
+PARENT NODE: FieldAccess
+PARENT PROPERTY: expression
+
+--------------------------------
+THIS EXPRESSION #3
+TEXT: this
+QUALIFIER: null
+QUALIFIER TEXT: null
+PARENT NODE: FieldAccess
+PARENT PROPERTY: expression
+
+--------------------------------
+THIS EXPRESSION #4
+TEXT: this
+QUALIFIER: null
+QUALIFIER TEXT: null
+PARENT NODE: MethodInvocation
+PARENT PROPERTY: expression
+
+--------------------------------
+THIS EXPRESSION #5
+TEXT: this
+QUALIFIER: null
+QUALIFIER TEXT: null
+PARENT NODE: MethodInvocation
+PARENT PROPERTY: expression
+
+--------------------------------
+THIS EXPRESSION #6
+TEXT: this
+QUALIFIER: null
+QUALIFIER TEXT: null
+PARENT NODE: MethodInvocation
+PARENT PROPERTY: arguments
+
+--------------------------------
+THIS EXPRESSION #7
+TEXT: this
+QUALIFIER: null
+QUALIFIER TEXT: null
+PARENT NODE: ParenthesizedExpression
+PARENT PROPERTY: expression
+
+--------------------------------
+THIS EXPRESSION #8
+TEXT: this
+QUALIFIER: null
+QUALIFIER TEXT: null
+PARENT NODE: ParenthesizedExpression
+PARENT PROPERTY: expression
+
+--------------------------------
+THIS EXPRESSION #9
+TEXT: this
+QUALIFIER: null
+QUALIFIER TEXT: null
+PARENT NODE: FieldAccess
+PARENT PROPERTY: expression
+
+--------------------------------
+THIS EXPRESSION #10
+TEXT: this
+QUALIFIER: null
+QUALIFIER TEXT: null
+PARENT NODE: ConditionalExpression
+PARENT PROPERTY: thenExpression
+
+--------------------------------
+THIS EXPRESSION #11
+TEXT: Outer.this
+QUALIFIER: SimpleName
+QUALIFIER TEXT: Outer
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+--------------------------------
+THIS EXPRESSION #12
+TEXT: Outer.this
+QUALIFIER: SimpleName
+QUALIFIER TEXT: Outer
+PARENT NODE: FieldAccess
+PARENT PROPERTY: expression
+
+--------------------------------
+THIS EXPRESSION #13
+TEXT: Outer.this
+QUALIFIER: SimpleName
+QUALIFIER TEXT: Outer
+PARENT NODE: MethodInvocation
+PARENT PROPERTY: expression
+
+--------------------------------
+THIS EXPRESSION #14
+TEXT: Outer.this
+QUALIFIER: SimpleName
+QUALIFIER TEXT: Outer
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+--------------------------------
+THIS EXPRESSION #15
+TEXT: this
+QUALIFIER: null
+QUALIFIER TEXT: null
+PARENT NODE: VariableDeclarationFragment
+PARENT PROPERTY: initializer
+
+================================
+FINAL SUMMARY
+================================
+THIS EXPRESSION NODE COUNT: 15
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+FINAL RESULT: PASS

@@ -1,0 +1,90 @@
+JDT AST LEVEL COMPATIBILITY TEST
+================================
+
+JDT Version: 3.10.0
+Target AST Level: JLS4
+Target Java Syntax: 1.7
+
+PURPOSE
+-------
+1. Inspect DEFAULT_KEYWORD in the JDT API.
+2. Test Java 7 source compatibility.
+3. Test Java 8 default method compatibility.
+4. Compare JLS4 and JLS8 parser behavior.
+
+IMPORTANT
+---------
+API constant existence is not proof of language support.
+Parser tests check source syntax compatibility.
+AST level and compiler source level are configured together.
+
+API CONSTANT INSPECTION
+=======================
+FIELD FOUND: true
+FIELD NAME: DEFAULT_KEYWORD
+FIELD TYPE: org.eclipse.jdt.core.dom.Modifier$ModifierKeyword
+FIELD VALUE: default
+JDT INTRODUCTION: 3.10
+DOCUMENTED LANGUAGE API: JLS8
+JLS4 LANGUAGE SUPPORT: NOT ASSUMED
+
+PARSER COMPATIBILITY TESTS
+=========================
+
+----------------------------------------
+TEST 1: JAVA 7 SOURCE WITH JLS4
+----------------------------------------
+AST LEVEL: 4
+SOURCE LEVEL: 1.7
+EXPECTED ERRORS: false
+TOTAL PROBLEMS: 0
+ERROR COUNT: 0
+WARNING COUNT: 0
+TEST RESULT: PASS
+
+----------------------------------------
+TEST 2: JAVA 8 DEFAULT METHOD WITH JLS4
+----------------------------------------
+AST LEVEL: 4
+SOURCE LEVEL: 1.7
+EXPECTED ERRORS: true
+PROBLEM #1: Default methods are allowed only at source level 1.8 or above
+LINE: 3
+ERROR: true
+TOTAL PROBLEMS: 1
+ERROR COUNT: 1
+WARNING COUNT: 0
+TEST RESULT: PASS
+
+----------------------------------------
+TEST 3: JAVA 8 DEFAULT METHOD WITH JLS8
+----------------------------------------
+AST LEVEL: 8
+SOURCE LEVEL: 1.8
+EXPECTED ERRORS: false
+TOTAL PROBLEMS: 0
+ERROR COUNT: 0
+WARNING COUNT: 0
+TEST RESULT: PASS
+
+----------------------------------------
+TEST 4: JAVA 7 SOURCE WITH JLS8
+----------------------------------------
+AST LEVEL: 8
+SOURCE LEVEL: 1.8
+EXPECTED ERRORS: false
+TOTAL PROBLEMS: 0
+ERROR COUNT: 0
+WARNING COUNT: 0
+TEST RESULT: PASS
+
+
+========================================
+FINAL SUMMARY
+========================================
+TOTAL TESTS: 4
+SUCCESSFUL TESTS: 4
+FAILED TESTS: 0
+
+TEST COUNT CHECK: PASS
+========================================

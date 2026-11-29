@@ -1,0 +1,371 @@
+JDT ARRAY TYPE USAGE TEST
+=========================
+
+JDT Version: 3.10.0
+AST Level: JLS4
+Java Syntax Target: 1.7
+
+-----------------------------------
+TEST 1
+-----------------------------------
+SOURCE:
+class Sample { int a[], b[][], c; int[] d[], e, f[][]; }
+
+[VARIABLE FRAGMENT]
+NAME: a
+PARENT: FieldDeclaration
+EXTRA DIMENSIONS: 1
+
+[VARIABLE FRAGMENT]
+NAME: b
+PARENT: FieldDeclaration
+EXTRA DIMENSIONS: 2
+
+[VARIABLE FRAGMENT]
+NAME: c
+PARENT: FieldDeclaration
+EXTRA DIMENSIONS: 0
+
+[ARRAY TYPE]
+PARENT: FieldDeclaration
+LOCATION: type
+COMPONENT TYPE: PrimitiveType
+COMPONENT TEXT: int
+ELEMENT TYPE: PrimitiveType
+ELEMENT TEXT: int
+DIMENSIONS: 1
+
+[VARIABLE FRAGMENT]
+NAME: d
+PARENT: FieldDeclaration
+EXTRA DIMENSIONS: 1
+
+[VARIABLE FRAGMENT]
+NAME: e
+PARENT: FieldDeclaration
+EXTRA DIMENSIONS: 0
+
+[VARIABLE FRAGMENT]
+NAME: f
+PARENT: FieldDeclaration
+EXTRA DIMENSIONS: 2
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 2
+-----------------------------------
+SOURCE:
+class Sample { void test(String... args) {} }
+
+[SINGLE VARIABLE DECLARATION]
+NAME: args
+TYPE: String
+TYPE NODE: SimpleType
+VARARGS: true
+EXTRA DIMENSIONS: 0
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 3
+-----------------------------------
+SOURCE:
+class Sample { void test(Object value) { String[] a = (String[]) value; int[][] b = (int[][]) value; } }
+
+[SINGLE VARIABLE DECLARATION]
+NAME: value
+TYPE: Object
+TYPE NODE: SimpleType
+VARARGS: false
+EXTRA DIMENSIONS: 0
+
+[ARRAY TYPE]
+PARENT: VariableDeclarationStatement
+LOCATION: type
+COMPONENT TYPE: SimpleType
+COMPONENT TEXT: String
+ELEMENT TYPE: SimpleType
+ELEMENT TEXT: String
+DIMENSIONS: 1
+
+[VARIABLE FRAGMENT]
+NAME: a
+PARENT: VariableDeclarationStatement
+EXTRA DIMENSIONS: 0
+
+[CAST EXPRESSION]
+TYPE: String[]
+TYPE NODE: ArrayType
+
+[ARRAY TYPE]
+PARENT: CastExpression
+LOCATION: type
+COMPONENT TYPE: SimpleType
+COMPONENT TEXT: String
+ELEMENT TYPE: SimpleType
+ELEMENT TEXT: String
+DIMENSIONS: 1
+
+[ARRAY TYPE]
+PARENT: VariableDeclarationStatement
+LOCATION: type
+COMPONENT TYPE: ArrayType
+COMPONENT TEXT: int[]
+ELEMENT TYPE: PrimitiveType
+ELEMENT TEXT: int
+DIMENSIONS: 2
+
+[ARRAY TYPE]
+PARENT: ArrayType
+LOCATION: componentType
+COMPONENT TYPE: PrimitiveType
+COMPONENT TEXT: int
+ELEMENT TYPE: PrimitiveType
+ELEMENT TEXT: int
+DIMENSIONS: 1
+
+[VARIABLE FRAGMENT]
+NAME: b
+PARENT: VariableDeclarationStatement
+EXTRA DIMENSIONS: 0
+
+[CAST EXPRESSION]
+TYPE: int[][]
+TYPE NODE: ArrayType
+
+[ARRAY TYPE]
+PARENT: CastExpression
+LOCATION: type
+COMPONENT TYPE: ArrayType
+COMPONENT TEXT: int[]
+ELEMENT TYPE: PrimitiveType
+ELEMENT TEXT: int
+DIMENSIONS: 2
+
+[ARRAY TYPE]
+PARENT: ArrayType
+LOCATION: componentType
+COMPONENT TYPE: PrimitiveType
+COMPONENT TEXT: int
+ELEMENT TYPE: PrimitiveType
+ELEMENT TEXT: int
+DIMENSIONS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 4
+-----------------------------------
+SOURCE:
+class Sample { void test(Object value) { boolean a = value instanceof String[]; boolean b = value instanceof int[][]; } }
+
+[SINGLE VARIABLE DECLARATION]
+NAME: value
+TYPE: Object
+TYPE NODE: SimpleType
+VARARGS: false
+EXTRA DIMENSIONS: 0
+
+[VARIABLE FRAGMENT]
+NAME: a
+PARENT: VariableDeclarationStatement
+EXTRA DIMENSIONS: 0
+
+[INSTANCEOF EXPRESSION]
+RIGHT OPERAND: String[]
+RIGHT OPERAND NODE: ArrayType
+
+[ARRAY TYPE]
+PARENT: InstanceofExpression
+LOCATION: rightOperand
+COMPONENT TYPE: SimpleType
+COMPONENT TEXT: String
+ELEMENT TYPE: SimpleType
+ELEMENT TEXT: String
+DIMENSIONS: 1
+
+[VARIABLE FRAGMENT]
+NAME: b
+PARENT: VariableDeclarationStatement
+EXTRA DIMENSIONS: 0
+
+[INSTANCEOF EXPRESSION]
+RIGHT OPERAND: int[][]
+RIGHT OPERAND NODE: ArrayType
+
+[ARRAY TYPE]
+PARENT: InstanceofExpression
+LOCATION: rightOperand
+COMPONENT TYPE: ArrayType
+COMPONENT TEXT: int[]
+ELEMENT TYPE: PrimitiveType
+ELEMENT TEXT: int
+DIMENSIONS: 2
+
+[ARRAY TYPE]
+PARENT: ArrayType
+LOCATION: componentType
+COMPONENT TYPE: PrimitiveType
+COMPONENT TEXT: int
+ELEMENT TYPE: PrimitiveType
+ELEMENT TEXT: int
+DIMENSIONS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 5
+-----------------------------------
+SOURCE:
+class Sample { Class a = String[].class; Class b = int[][].class; }
+
+[VARIABLE FRAGMENT]
+NAME: a
+PARENT: FieldDeclaration
+EXTRA DIMENSIONS: 0
+
+[TYPE LITERAL]
+TYPE: String[]
+TYPE NODE: ArrayType
+
+[ARRAY TYPE]
+PARENT: TypeLiteral
+LOCATION: type
+COMPONENT TYPE: SimpleType
+COMPONENT TEXT: String
+ELEMENT TYPE: SimpleType
+ELEMENT TEXT: String
+DIMENSIONS: 1
+
+[VARIABLE FRAGMENT]
+NAME: b
+PARENT: FieldDeclaration
+EXTRA DIMENSIONS: 0
+
+[TYPE LITERAL]
+TYPE: int[][]
+TYPE NODE: ArrayType
+
+[ARRAY TYPE]
+PARENT: TypeLiteral
+LOCATION: type
+COMPONENT TYPE: ArrayType
+COMPONENT TEXT: int[]
+ELEMENT TYPE: PrimitiveType
+ELEMENT TEXT: int
+DIMENSIONS: 2
+
+[ARRAY TYPE]
+PARENT: ArrayType
+LOCATION: componentType
+COMPONENT TYPE: PrimitiveType
+COMPONENT TEXT: int
+ELEMENT TYPE: PrimitiveType
+ELEMENT TEXT: int
+DIMENSIONS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 6
+-----------------------------------
+SOURCE:
+class Sample { java.util.List<String>[] a; java.util.List<?>[][] b; }
+
+[ARRAY TYPE]
+PARENT: FieldDeclaration
+LOCATION: type
+COMPONENT TYPE: ParameterizedType
+COMPONENT TEXT: java.util.List<String>
+ELEMENT TYPE: ParameterizedType
+ELEMENT TEXT: java.util.List<String>
+DIMENSIONS: 1
+
+[VARIABLE FRAGMENT]
+NAME: a
+PARENT: FieldDeclaration
+EXTRA DIMENSIONS: 0
+
+[ARRAY TYPE]
+PARENT: FieldDeclaration
+LOCATION: type
+COMPONENT TYPE: ArrayType
+COMPONENT TEXT: java.util.List<?>[]
+ELEMENT TYPE: ParameterizedType
+ELEMENT TEXT: java.util.List<?>
+DIMENSIONS: 2
+
+[ARRAY TYPE]
+PARENT: ArrayType
+LOCATION: componentType
+COMPONENT TYPE: ParameterizedType
+COMPONENT TEXT: java.util.List<?>
+ELEMENT TYPE: ParameterizedType
+ELEMENT TEXT: java.util.List<?>
+DIMENSIONS: 1
+
+[VARIABLE FRAGMENT]
+NAME: b
+PARENT: FieldDeclaration
+EXTRA DIMENSIONS: 0
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+
+-----------------------------------
+TEST 7
+-----------------------------------
+SOURCE:
+class Sample { String[] field; String test(String[] parameter)[] { String local[]; return null; } }
+
+[ARRAY TYPE]
+PARENT: FieldDeclaration
+LOCATION: type
+COMPONENT TYPE: SimpleType
+COMPONENT TEXT: String
+ELEMENT TYPE: SimpleType
+ELEMENT TEXT: String
+DIMENSIONS: 1
+
+[VARIABLE FRAGMENT]
+NAME: field
+PARENT: FieldDeclaration
+EXTRA DIMENSIONS: 0
+
+[SINGLE VARIABLE DECLARATION]
+NAME: parameter
+TYPE: String[]
+TYPE NODE: ArrayType
+VARARGS: false
+EXTRA DIMENSIONS: 0
+
+[ARRAY TYPE]
+PARENT: SingleVariableDeclaration
+LOCATION: type
+COMPONENT TYPE: SimpleType
+COMPONENT TEXT: String
+ELEMENT TYPE: SimpleType
+ELEMENT TEXT: String
+DIMENSIONS: 1
+
+[VARIABLE FRAGMENT]
+NAME: local
+PARENT: VariableDeclarationStatement
+EXTRA DIMENSIONS: 1
+
+PARSER PROBLEMS: 0
+ERRORS: 0
+WARNINGS: 0
+

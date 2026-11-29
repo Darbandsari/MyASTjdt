@@ -1,0 +1,253 @@
+JDT COMMENT STRUCTURE TEST
+==========================
+JDT VERSION: 3.10.0
+AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+SOURCE CODE
+===========
+/**
+ * Package documentation example.
+ * @author ExampleAuthor
+ */
+package docs.sample;
+// Comment before class declaration
+/**
+ * Class documentation.
+ */
+public class CommentSample {
+    // Field comment
+    private int value;
+    /* Block comment before field */
+    private String name;
+    /** Method documentation. */
+    public void test() {
+        // Standalone line comment
+        int first = 10; // End-of-line comment
+        /*
+         * Multiline block comment.
+         * Second line.
+         */
+        int second = 20;
+        String text = "// not a comment /* not a comment */";
+        /* Comment between statements */
+        first = first + second;
+    }
+    // Comment before another method
+    public void anotherMethod() {}
+    /* Trailing class comment */
+}
+// Comment after class declaration
+
+
+PARSER DIAGNOSTICS
+==================
+NO DIAGNOSTICS
+ERRORS: 0
+WARNINGS: 0
+
+PACKAGE JAVADOC ASSOCIATION
+===========================
+PACKAGE NAME: docs.sample
+HAS JAVADOC: true
+JAVADOC CLASS: Javadoc
+JAVADOC PARENT: PackageDeclaration
+JAVADOC LOCATION: javadoc
+JAVADOC START: 0
+JAVADOC LENGTH: 66
+JAVADOC SOURCE:
+/** 
+ * Package documentation example.
+ * @author ExampleAuthor
+ */
+
+
+COMMENT LIST
+============
+COMMENT LIST SIZE: 13
+
+COMMENT #1
+NODE CLASS: Javadoc
+START POSITION: 0
+LENGTH: 66
+SOURCE TEXT:
+/**
+ * Package documentation example.
+ * @author ExampleAuthor
+ */
+COMMENT TYPE: JAVADOC
+PARENT: PackageDeclaration
+STRUCTURAL LOCATION: javadoc
+ROOT: CompilationUnit
+
+COMMENT #2
+NODE CLASS: LineComment
+START POSITION: 88
+LENGTH: 35
+SOURCE TEXT:
+// Comment before class declaration
+COMMENT TYPE: LINE COMMENT
+PARENT: NONE
+STRUCTURAL LOCATION: NONE
+ROOT: LineComment
+
+COMMENT #3
+NODE CLASS: Javadoc
+START POSITION: 124
+LENGTH: 31
+SOURCE TEXT:
+/**
+ * Class documentation.
+ */
+COMMENT TYPE: JAVADOC
+PARENT: TypeDeclaration
+STRUCTURAL LOCATION: javadoc
+ROOT: CompilationUnit
+
+COMMENT #4
+NODE CLASS: LineComment
+START POSITION: 189
+LENGTH: 16
+SOURCE TEXT:
+// Field comment
+COMMENT TYPE: LINE COMMENT
+PARENT: NONE
+STRUCTURAL LOCATION: NONE
+ROOT: LineComment
+
+COMMENT #5
+NODE CLASS: BlockComment
+START POSITION: 233
+LENGTH: 32
+SOURCE TEXT:
+/* Block comment before field */
+COMMENT TYPE: BLOCK COMMENT
+PARENT: NONE
+STRUCTURAL LOCATION: NONE
+ROOT: BlockComment
+
+COMMENT #6
+NODE CLASS: Javadoc
+START POSITION: 295
+LENGTH: 28
+SOURCE TEXT:
+/** Method documentation. */
+COMMENT TYPE: JAVADOC
+PARENT: MethodDeclaration
+STRUCTURAL LOCATION: javadoc
+ROOT: CompilationUnit
+
+COMMENT #7
+NODE CLASS: LineComment
+START POSITION: 357
+LENGTH: 26
+SOURCE TEXT:
+// Standalone line comment
+COMMENT TYPE: LINE COMMENT
+PARENT: NONE
+STRUCTURAL LOCATION: NONE
+ROOT: LineComment
+
+COMMENT #8
+NODE CLASS: LineComment
+START POSITION: 408
+LENGTH: 22
+SOURCE TEXT:
+// End-of-line comment
+COMMENT TYPE: LINE COMMENT
+PARENT: NONE
+STRUCTURAL LOCATION: NONE
+ROOT: LineComment
+
+COMMENT #9
+NODE CLASS: BlockComment
+START POSITION: 439
+LENGTH: 74
+SOURCE TEXT:
+/*
+         * Multiline block comment.
+         * Second line.
+         */
+COMMENT TYPE: BLOCK COMMENT
+PARENT: NONE
+STRUCTURAL LOCATION: NONE
+ROOT: BlockComment
+
+COMMENT #10
+NODE CLASS: BlockComment
+START POSITION: 609
+LENGTH: 32
+SOURCE TEXT:
+/* Comment between statements */
+COMMENT TYPE: BLOCK COMMENT
+PARENT: NONE
+STRUCTURAL LOCATION: NONE
+ROOT: BlockComment
+
+COMMENT #11
+NODE CLASS: LineComment
+START POSITION: 684
+LENGTH: 32
+SOURCE TEXT:
+// Comment before another method
+COMMENT TYPE: LINE COMMENT
+PARENT: NONE
+STRUCTURAL LOCATION: NONE
+ROOT: LineComment
+
+COMMENT #12
+NODE CLASS: BlockComment
+START POSITION: 756
+LENGTH: 28
+SOURCE TEXT:
+/* Trailing class comment */
+COMMENT TYPE: BLOCK COMMENT
+PARENT: NONE
+STRUCTURAL LOCATION: NONE
+ROOT: BlockComment
+
+COMMENT #13
+NODE CLASS: LineComment
+START POSITION: 787
+LENGTH: 34
+SOURCE TEXT:
+// Comment after class declaration
+COMMENT TYPE: LINE COMMENT
+PARENT: NONE
+STRUCTURAL LOCATION: NONE
+ROOT: LineComment
+
+JAVADOC AST VISITOR CHECK
+=========================
+
+JAVADOC FOUND BY AST VISITOR
+START: 0
+LENGTH: 66
+PARENT: PackageDeclaration
+LOCATION: javadoc
+
+JAVADOC FOUND BY AST VISITOR
+START: 124
+LENGTH: 31
+PARENT: TypeDeclaration
+LOCATION: javadoc
+
+JAVADOC FOUND BY AST VISITOR
+START: 295
+LENGTH: 28
+PARENT: MethodDeclaration
+LOCATION: javadoc
+
+FINAL SUMMARY
+=============
+LINE COMMENT COUNT: 6
+BLOCK COMMENT COUNT: 4
+JAVADOC COUNT: 3
+TOTAL COMMENT COUNT: 13
+COMMENTS WITH PARENT: 3
+COMMENTS WITHOUT PARENT: 10
+COMMENTS WITH STRUCTURAL LOCATION: 3
+COMMENTS WITHOUT STRUCTURAL LOCATION: 10
+JAVADOC VISITOR COUNT: 3
+
+TEST COMPLETED

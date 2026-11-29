@@ -1,0 +1,1289 @@
+JDT ASSIGNMENT EXPRESSIONS TEST
+================================
+
+JDT AST LEVEL: JLS4
+SOURCE LEVEL: Java 7
+
+
+========================================
+SIMPLE ASSIGNMENTS
+========================================
+
+----------------------------------------
+SIMPLE ASSIGNMENTS - TEST 1
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a; a = 10; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a=10
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 10
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 36
+  LENGTH: 6
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+SIMPLE ASSIGNMENTS - TEST 2
+----------------------------------------
+SOURCE:
+class Sample { int value; void test() { value = 20; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: value=20
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: value
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 20
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 40
+  LENGTH: 10
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+SIMPLE ASSIGNMENTS - TEST 3
+----------------------------------------
+SOURCE:
+class Sample { void test() { Sample object = new Sample(); object.value = 30; } int value; }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: object.value=30
+LEFT HAND SIDE:
+  CLASS: QualifiedName
+  TEXT: object.value
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 30
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 59
+  LENGTH: 17
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+SIMPLE ASSIGNMENTS - TEST 4
+----------------------------------------
+SOURCE:
+class Sample { void test() { int[] array = new int[5]; array[0] = 40; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: array[0]=40
+LEFT HAND SIDE:
+  CLASS: ArrayAccess
+  TEXT: array[0]
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 40
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 55
+  LENGTH: 13
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+ASSIGNMENT OPERATOR 1 : =
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = 10; a = 2; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a=2
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 2
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 41
+  LENGTH: 5
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+ASSIGNMENT OPERATOR 2 : +=
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = 10; a += 2; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a+=2
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: +=
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 2
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 41
+  LENGTH: 6
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+ASSIGNMENT OPERATOR 3 : -=
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = 10; a -= 2; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a-=2
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: -=
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 2
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 41
+  LENGTH: 6
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+ASSIGNMENT OPERATOR 4 : *=
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = 10; a *= 2; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a*=2
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: *=
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 2
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 41
+  LENGTH: 6
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+ASSIGNMENT OPERATOR 5 : /=
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = 10; a /= 2; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a/=2
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: /=
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 2
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 41
+  LENGTH: 6
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+ASSIGNMENT OPERATOR 6 : %=
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = 10; a %= 2; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a%=2
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: %=
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 2
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 41
+  LENGTH: 6
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+ASSIGNMENT OPERATOR 7 : &=
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = 10; a &= 2; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a&=2
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: &=
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 2
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 41
+  LENGTH: 6
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+ASSIGNMENT OPERATOR 8 : |=
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = 10; a |= 2; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a|=2
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: |=
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 2
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 41
+  LENGTH: 6
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+ASSIGNMENT OPERATOR 9 : ^=
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = 10; a ^= 2; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a^=2
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: ^=
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 2
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 41
+  LENGTH: 6
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+ASSIGNMENT OPERATOR 10 : <<=
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = 10; a <<= 2; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a<<=2
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: <<=
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 2
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 41
+  LENGTH: 7
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+ASSIGNMENT OPERATOR 11 : >>=
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = 10; a >>= 2; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a>>=2
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: >>=
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 2
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 41
+  LENGTH: 7
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+ASSIGNMENT OPERATOR 12 : >>>=
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a = 10; a >>>= 2; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a>>>=2
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: >>>=
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 2
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 41
+  LENGTH: 8
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+========================================
+LEFT HAND SIDE EXPRESSIONS
+========================================
+
+----------------------------------------
+LEFT HAND SIDE EXPRESSIONS - TEST 1
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a; a = 10; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a=10
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 10
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 36
+  LENGTH: 6
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+LEFT HAND SIDE EXPRESSIONS - TEST 2
+----------------------------------------
+SOURCE:
+class Sample { static int value; void test() { Sample.value = 10; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: Sample.value=10
+LEFT HAND SIDE:
+  CLASS: QualifiedName
+  TEXT: Sample.value
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 10
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 47
+  LENGTH: 17
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+LEFT HAND SIDE EXPRESSIONS - TEST 3
+----------------------------------------
+SOURCE:
+class Sample { int value; void test(Sample object) { object.value = 20; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: object.value=20
+LEFT HAND SIDE:
+  CLASS: QualifiedName
+  TEXT: object.value
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 20
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 53
+  LENGTH: 17
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+LEFT HAND SIDE EXPRESSIONS - TEST 4
+----------------------------------------
+SOURCE:
+class Sample { int value; void test() { this.value = 30; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: this.value=30
+LEFT HAND SIDE:
+  CLASS: FieldAccess
+  TEXT: this.value
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 30
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 40
+  LENGTH: 15
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+LEFT HAND SIDE EXPRESSIONS - TEST 5
+----------------------------------------
+SOURCE:
+class Base { int value; } class Sample extends Base { void test() { super.value = 40; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: super.value=40
+LEFT HAND SIDE:
+  CLASS: SuperFieldAccess
+  TEXT: super.value
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 40
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 68
+  LENGTH: 16
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+LEFT HAND SIDE EXPRESSIONS - TEST 6
+----------------------------------------
+SOURCE:
+class Base {
+    int value;
+}
+
+class Outer extends Base {
+    class Sample {
+        void test() {
+            Outer.super.value = 50;
+        }
+    }
+}
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: Outer.super.value=50
+LEFT HAND SIDE:
+  CLASS: SuperFieldAccess
+  TEXT: Outer.super.value
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 50
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 111
+  LENGTH: 22
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+LEFT HAND SIDE EXPRESSIONS - TEST 7
+----------------------------------------
+SOURCE:
+class Sample { void test() { int[] array = new int[5]; array[0] = 50; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: array[0]=50
+LEFT HAND SIDE:
+  CLASS: ArrayAccess
+  TEXT: array[0]
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 50
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 55
+  LENGTH: 13
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+LEFT HAND SIDE EXPRESSIONS - TEST 8
+----------------------------------------
+SOURCE:
+class Sample { void test() { int[][] array = new int[2][3]; array[0][1] = 60; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: array[0][1]=60
+LEFT HAND SIDE:
+  CLASS: ArrayAccess
+  TEXT: array[0][1]
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 60
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 60
+  LENGTH: 16
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+========================================
+NESTED ASSIGNMENTS
+========================================
+
+----------------------------------------
+NESTED ASSIGNMENTS - TEST 1
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a, b, c; a = b = c = 10; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a=b=c=10
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: Assignment
+  TEXT: b=c=10
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 42
+  LENGTH: 14
+
+ASSIGNMENT NODE:
+TEXT: b=c=10
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: b
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: Assignment
+  TEXT: c=10
+PARENT:
+  CLASS: Assignment
+  PROPERTY: rightHandSide
+SOURCE RANGE:
+  START: 46
+  LENGTH: 10
+
+ASSIGNMENT NODE:
+TEXT: c=10
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: c
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 10
+PARENT:
+  CLASS: Assignment
+  PROPERTY: rightHandSide
+SOURCE RANGE:
+  START: 50
+  LENGTH: 6
+
+ASSIGNMENT NODE COUNT: 3
+TEST RESULT: PASS
+
+----------------------------------------
+NESTED ASSIGNMENTS - TEST 2
+----------------------------------------
+SOURCE:
+class Sample { class Data { int value; } void test(Data object, int[] array) { array[0] = object.value = 20; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: array[0]=object.value=20
+LEFT HAND SIDE:
+  CLASS: ArrayAccess
+  TEXT: array[0]
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: Assignment
+  TEXT: object.value=20
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 79
+  LENGTH: 28
+
+ASSIGNMENT NODE:
+TEXT: object.value=20
+LEFT HAND SIDE:
+  CLASS: QualifiedName
+  TEXT: object.value
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 20
+PARENT:
+  CLASS: Assignment
+  PROPERTY: rightHandSide
+SOURCE RANGE:
+  START: 90
+  LENGTH: 17
+
+ASSIGNMENT NODE COUNT: 2
+TEST RESULT: PASS
+
+----------------------------------------
+NESTED ASSIGNMENTS - TEST 3
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a, b; a = (b = 10) + 5; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a=(b=10) + 5
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: InfixExpression
+  TEXT: (b=10) + 5
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 39
+  LENGTH: 16
+
+ASSIGNMENT NODE:
+TEXT: b=10
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: b
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 10
+PARENT:
+  CLASS: ParenthesizedExpression
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 44
+  LENGTH: 6
+
+ASSIGNMENT NODE COUNT: 2
+TEST RESULT: PASS
+
+----------------------------------------
+NESTED ASSIGNMENTS - TEST 4
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a, b; a = b += 10; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a=b+=10
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: Assignment
+  TEXT: b+=10
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 39
+  LENGTH: 11
+
+ASSIGNMENT NODE:
+TEXT: b+=10
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: b
+OPERATOR:
+  CLASS: Operator
+  VALUE: +=
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 10
+PARENT:
+  CLASS: Assignment
+  PROPERTY: rightHandSide
+SOURCE RANGE:
+  START: 43
+  LENGTH: 7
+
+ASSIGNMENT NODE COUNT: 2
+TEST RESULT: PASS
+
+========================================
+ASSIGNMENT EXPRESSION POSITIONS
+========================================
+
+----------------------------------------
+ASSIGNMENT EXPRESSION POSITIONS - TEST 1
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a; if ((a = 10) > 0) {} } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a=10
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 10
+PARENT:
+  CLASS: ParenthesizedExpression
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 41
+  LENGTH: 6
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+ASSIGNMENT EXPRESSION POSITIONS - TEST 2
+----------------------------------------
+SOURCE:
+class Sample { int test() { int a; return (a = 10); } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a=10
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 10
+PARENT:
+  CLASS: ParenthesizedExpression
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 43
+  LENGTH: 6
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+ASSIGNMENT EXPRESSION POSITIONS - TEST 3
+----------------------------------------
+SOURCE:
+class Sample { void consume(int x) {} void test() { int a; consume(a = 20); } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a=20
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 20
+PARENT:
+  CLASS: MethodInvocation
+  PROPERTY: arguments
+SOURCE RANGE:
+  START: 67
+  LENGTH: 6
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+ASSIGNMENT EXPRESSION POSITIONS - TEST 4
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a, b, c; c = (a = 10) + (b = 20); } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: c=(a=10) + (b=20)
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: c
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: InfixExpression
+  TEXT: (a=10) + (b=20)
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 42
+  LENGTH: 23
+
+ASSIGNMENT NODE:
+TEXT: a=10
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 10
+PARENT:
+  CLASS: ParenthesizedExpression
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 47
+  LENGTH: 6
+
+ASSIGNMENT NODE:
+TEXT: b=20
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: b
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 20
+PARENT:
+  CLASS: ParenthesizedExpression
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 58
+  LENGTH: 6
+
+ASSIGNMENT NODE COUNT: 3
+TEST RESULT: PASS
+
+----------------------------------------
+ASSIGNMENT EXPRESSION POSITIONS - TEST 5
+----------------------------------------
+SOURCE:
+class Sample { void test(boolean flag) { int a; a = flag ? 10 : 20; } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a=flag ? 10 : 20
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: ConditionalExpression
+  TEXT: flag ? 10 : 20
+PARENT:
+  CLASS: ExpressionStatement
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 48
+  LENGTH: 18
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+ASSIGNMENT EXPRESSION POSITIONS - TEST 6
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a; for (a = 0; a < 10; a += 1) {} } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a=0
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 0
+PARENT:
+  CLASS: ForStatement
+  PROPERTY: initializers
+SOURCE RANGE:
+  START: 41
+  LENGTH: 5
+
+ASSIGNMENT NODE:
+TEXT: a+=1
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: +=
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 1
+PARENT:
+  CLASS: ForStatement
+  PROPERTY: updaters
+SOURCE RANGE:
+  START: 56
+  LENGTH: 6
+
+ASSIGNMENT NODE COUNT: 2
+TEST RESULT: PASS
+
+----------------------------------------
+ASSIGNMENT EXPRESSION POSITIONS - TEST 7
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a; while ((a = 0) < 1) { break; } } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a=0
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 0
+PARENT:
+  CLASS: ParenthesizedExpression
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 44
+  LENGTH: 5
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+----------------------------------------
+ASSIGNMENT EXPRESSION POSITIONS - TEST 8
+----------------------------------------
+SOURCE:
+class Sample { void test() { int a; boolean result = ((a = 5) == 5); } }
+
+PARSER ERRORS: 0
+PARSER WARNINGS: 0
+
+ASSIGNMENT NODE:
+TEXT: a=5
+LEFT HAND SIDE:
+  CLASS: SimpleName
+  TEXT: a
+OPERATOR:
+  CLASS: Operator
+  VALUE: =
+RIGHT HAND SIDE:
+  CLASS: NumberLiteral
+  TEXT: 5
+PARENT:
+  CLASS: ParenthesizedExpression
+  PROPERTY: expression
+SOURCE RANGE:
+  START: 55
+  LENGTH: 5
+
+ASSIGNMENT NODE COUNT: 1
+TEST RESULT: PASS
+
+========================================
+ASSIGNMENT STRUCTURAL PROPERTY METADATA
+========================================
+NODE: Assignment
+PROPERTY COUNT: 3
+
+PROPERTY ID: leftHandSide
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: true
+
+PROPERTY ID: operator
+PROPERTY CLASS: SimplePropertyDescriptor
+VALUE TYPE: Operator
+MANDATORY: true
+
+PROPERTY ID: rightHandSide
+PROPERTY CLASS: ChildPropertyDescriptor
+CHILD TYPE: Expression
+MANDATORY: true
+
+========================================
+FINAL SUMMARY
+========================================
+TOTAL TESTS: 36
+PASSED: 36
+FAILED: 0
+TOTAL ASSIGNMENT NODES: 44
+TOTAL PARSER ERRORS: 0
+TOTAL PARSER WARNINGS: 0
+
+FINAL RESULT: PASS
